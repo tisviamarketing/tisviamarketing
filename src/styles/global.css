@@ -244,3 +244,39 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- results screenshots: no drag, long-press or right-click save ----
+   The watermark is baked into the files; this only removes the easy ways
+   to save them. The image ignores the pointer, so a long press or right
+   click lands on its frame, which has no "Save image" menu. */
+.guard { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.guard img { pointer-events: none; -webkit-user-drag: none; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---- zoom view for a screenshot ---- */
+.zoom {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(1100px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: visible;
+}
+.zoom::backdrop { background: rgba(7, 11, 26, .86); }
+.zoom img { display: block; max-width: 100%; max-height: calc(100dvh - 24px); width: auto; height: auto; border-radius: 12px; }
+.zoom__x {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #0a0f1f;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+@media (max-width: 600px) { .zoom__x { top: -56px; right: 0; } }

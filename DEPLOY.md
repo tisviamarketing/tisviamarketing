@@ -238,3 +238,9 @@ npm run build
 - `Quiz.astro` + `src/data/quiz.ts`: a tap-to-answer quiz in a native `<dialog>`, once per visitor (localStorage `tv-quiz-agency` / `tv-quiz-academy`), after 6 s or the first scroll. It never opens for crawlers or test browsers (navigator.webdriver); add `?quiz` to force it. The end button opens WhatsApp with the answers (data-cta `agency-quiz` / `academy-quiz`).
 - Academy year-end offer: `ENROLMENT.offer` in academy.ts (ends 31 Dec 2026). The badge and the quiz banner turn off at the first build after the end date; then set the fee to the regular price.
 - Agency price counts down from `OFFER.agency` (what agencies typically charge, owner's figure). Never show a struck-through former price that was never charged (the audit has always been ₹1,999).
+
+## Screenshots and in-page links (16 Dec 2026)
+
+- Every results (public/r) and review (public/t) screenshot has a "TISVIA MARKETING" watermark and a tisviamarketing.in badge baked into the file. Any new screenshot must be watermarked the same way before it goes on the site.
+- Screenshots sit in `.guard` frames (no drag, long-press or right-click save) and open large in the zoom view (`data-zoom`). This only slows people down: a phone screenshot can't be blocked, which is why the watermark is in the image itself.
+- In-page links (`href="#..."`) are handled in Interact.astro: a section that fits on screen is centred below the sticky header, a taller one or a lone heading starts 24px under it.

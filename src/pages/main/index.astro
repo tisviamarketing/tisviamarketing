@@ -234,12 +234,12 @@ const floats = [
                     <li><span>{r.t}</span><b data-count>{r.r}</b></li>
                   ))}
                 </ul>
-                <a class="case__shot reveal" href={`${c.img.src}.jpg`} target="_blank" rel="noopener" data-cursor="Open" title="Open the Ads Manager screenshot">
+                <button type="button" class="case__shot guard reveal" data-zoom data-cursor="Zoom" aria-label={`Enlarge: ${c.img.alt}`}>
                   <picture>
                     <source srcset={`${c.img.src}-sm.webp 640w, ${c.img.src}.webp 900w`} sizes="(max-width: 860px) calc(100vw - 80px), 520px" type="image/webp" />
-                    <img src={`${c.img.src}.jpg`} width={c.img.w} height={c.img.h} alt={c.img.alt} loading="lazy" decoding="async" />
+                    <img src={`${c.img.src}.jpg`} draggable="false" width={c.img.w} height={c.img.h} alt={c.img.alt} loading="lazy" decoding="async" />
                   </picture>
-                </a>
+                </button>
               </div>
             </article>
           ))}
@@ -641,7 +641,7 @@ const floats = [
   .runs li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 15px; }
   .runs span { color: rgba(255, 255, 255, .74); }
   .runs b { color: #4ade80; font-weight: 700; }
-  .case__shot { display: block; margin-top: 18px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); }
+  .case__shot { display: block; width: 100%; padding: 0; background: none; cursor: zoom-in; margin-top: 18px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); }
   .case__shot img { width: 100%; height: auto; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
   .case__shot:hover img { transform: scale(1.03); }
   .results__note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }

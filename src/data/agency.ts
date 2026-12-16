@@ -92,7 +92,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is there a lock-in?',
-    a: "No. Either side can end a retainer with 15 days' written notice.",
+    a: "No. Stop any time with 15 days' written notice, and we refund what you paid for days after the notice ends. The fee is paid in advance each month.",
   },
 ];
 

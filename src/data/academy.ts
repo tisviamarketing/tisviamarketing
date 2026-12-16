@@ -145,7 +145,8 @@ export const TESTIMONIALS = [
     src: '/t/t3',
     w: 342,
     h: 605,
-    alt: 'WhatsApp message from a client reporting cost per result falling from ₹23 to ₹7 and 74 enquiries from ₹550 spent.',
-    cap: 'A client, on a campaign the mentor ran.',
+    // A student's chat (owner, Dec 2026), not an agency client. Academy only.
+    alt: 'WhatsApp chat with a student who used a creative the mentor suggested, reporting cost per result falling from ₹23 to ₹7 and 74 enquiries from ₹550 spent.',
+    cap: 'A student, after trying a creative the mentor suggested.',
   },
 ] as const;

@@ -20,19 +20,6 @@ export const STATS = [
   { n: '₹10 Cr', s: 'ad spend managed, up to' },
 ] as const;
 
-/** One verified client result: the WhatsApp screenshot in public/t/t3. */
-export const CASE = {
-  before: '₹23',
-  after: '₹7',
-  metric: 'Cost per result',
-  leads: '74',
-  spend: '₹550',
-  src: '/t/t3',
-  w: 342,
-  h: 605,
-  alt: 'WhatsApp message from a client reporting cost per result falling from ₹23 to ₹7 and 74 enquiries from ₹550 spent.',
-} as const;
-
 /** Problems a business owner recognises. Copy, not claims. */
 export const PAINS = [
   {

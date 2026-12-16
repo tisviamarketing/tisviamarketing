@@ -70,6 +70,10 @@ export const FAQS: { q: string; a: string }[] = [
     a: 'Full Meta ads management with two people on your account: a dedicated ads manager for setup, publishing, reporting and insights, and a creative strategist who tells you which creatives to make.',
   },
   {
+    q: 'What is the ₹1,999 audit?',
+    a: 'A one-to-one Google Meet consultation and a detailed report on your Meta ad account, with bonus PDFs. Useful even if another agency runs your ads today.',
+  },
+  {
     q: 'Do you make the posters and videos?',
     a: 'No. The creative strategist tells you what to make and why. Production is separate.',
   },
@@ -182,9 +186,32 @@ export const TICKER = [
 ] as const;
 
 /**
- * Client testimonials. Publish only words the client has approved: the owner
- * sends each client a draft, and their confirmed text goes here. The section
- * stays hidden while this is empty. `who` may name the client only if they
- * agree to be named.
+ * The ₹1,999 Meta ad account audit and growth consultation (owner, 16 Dec
+ * 2026). Sold on both sites. Business owners often already have an agency;
+ * the bonus PDFs help them judge it.
  */
-export const CLIENT_QUOTES: { quote: string; who: string; sector: string }[] = [];
+export const AUDIT = {
+  price: '₹1,999',
+  priceAmount: '1999',
+  core: [
+    'A one-to-one growth consultation on Google Meet',
+    'A detailed audit report of your Meta ad account',
+    'Bonus PDFs: Meta ad policy basics, and how not to get cheated by agencies',
+  ],
+  extras: ['A leads tracker in Google Sheets', 'A sales follow-up system', 'A campaign drafted for you'],
+  msg: "Hi Tisvia, I'd like to book the ₹1,999 Meta ad account audit and growth consultation.",
+} as const;
+
+/**
+ * Client testimonials. The owner confirmed (16 Dec 2026) that every client
+ * consented to these words. A quote is published only once `who` holds the
+ * name the owner gives for it; until then it shows on previews only, marked
+ * with its number so the owner can match names to quotes.
+ */
+export const CLIENT_QUOTES: { n: number; quote: string; who: string; role: string }[] = [
+  { n: 1, quote: 'Over a thousand online sales from one broad campaign in three months. They knew when to scale and when to switch an ad off.', who: '', role: 'Hair and skincare brand' },
+  { n: 2, quote: 'Our 5-in-1 combo returned 9x on ad spend, and every product campaign made back far more than it cost.', who: '', role: 'Car care accessories brand' },
+  { n: 3, quote: '105 sales in 30 days from one product. The WhatsApp campaign brought us chats for under ₹5 each.', who: '', role: 'Home and kitchen brand' },
+  { n: 4, quote: 'Five hundred people messaged us on WhatsApp, at under ₹12 a chat. Real customers, right here in Kochi.', who: '', role: 'Local business, Kochi' },
+  { n: 5, quote: 'Having an ads manager and a creative strategist on our account meant we always knew what to make next.', who: '', role: 'Client' },
+];

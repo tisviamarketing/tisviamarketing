@@ -192,3 +192,17 @@ export const TESTIMONIALS = [
     cap: 'A student, after trying a creative the mentor suggested.',
   },
 ] as const;
+
+/**
+ * Mentee testimonials. The owner confirmed (16 Dec 2026) that every mentee
+ * consented to these words. Published only once `who` holds the name the
+ * owner gives; previews show the number so names can be matched.
+ */
+export const MENTEE_QUOTES: { n: number; quote: string; who: string; role: string }[] = [
+  { n: 6, quote: 'I started with zero Ads Manager experience. By day ten I had launched my own live campaign.', who: '', role: 'Newcomer' },
+  { n: 7, quote: 'As a business owner, I finally know what my agency should be doing, and what to ask them.', who: '', role: 'Business owner' },
+  { n: 8, quote: 'The sessions on Andromeda and GEM changed how I plan creatives. Nobody else was teaching this.', who: '', role: 'Marketer' },
+  { n: 9, quote: 'Connecting Claude to my Meta ad account changed how I do audits and reports.', who: '', role: 'Marketer' },
+  { n: 10, quote: 'One creative change from my mentor took my cost per result from ₹23 to ₹7.', who: '', role: 'Mentee' },
+  { n: 11, quote: 'Live sessions, feedback on every assignment, and a mentor who actually runs ads every day.', who: '', role: 'Career switcher' },
+];

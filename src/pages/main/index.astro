@@ -14,10 +14,12 @@ import Footer from '../../components/Footer.astro';
 import Reveal from '../../components/Reveal.astro';
 import Interact from '../../components/Interact.astro';
 import Placeholder from '../../components/Placeholder.astro';
+import Quotes from '../../components/Quotes.astro';
+import Audit from '../../components/Audit.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
-  CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
+  AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
 } from '../../data/agency';
 
 const title = 'Tisvia Marketing | Performance Marketing Agency in Kerala';
@@ -79,6 +81,16 @@ const schema = [
             priceCurrency: 'INR',
             unitCode: 'MON',
           },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Meta ad account audit and growth consultation',
+            description: [...AUDIT.core, ...AUDIT.extras].join('. '),
+          },
+          price: AUDIT.priceAmount,
+          priceCurrency: 'INR',
         },
       ],
     },
@@ -226,21 +238,7 @@ const floats = [
         </div>
         <p class="results__more reveal">Our full client list? <b>We share it on the discovery call.</b></p>
 
-        {CLIENT_QUOTES.length > 0 && (
-          <div class="quotes reveal stagger">
-            {CLIENT_QUOTES.map((q) => (
-              <figure class="quote spot">
-                <blockquote>{q.quote}</blockquote>
-                <figcaption><b>{q.who}</b><span>{q.sector}</span></figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-        {CLIENT_QUOTES.length === 0 && SHOW_PLACEHOLDERS && (
-          <div style="margin-top:28px">
-            <Placeholder dark label="A testimonial from each client" need="Approved words from each client go here (drafts were sent in the thread). Hidden on the live site until there is at least one." />
-          </div>
-        )}
+        <Quotes quotes={CLIENT_QUOTES} dark />
       </div>
     </section>
 
@@ -286,6 +284,7 @@ const floats = [
             <Icon name="whatsapp" /> Book a discovery call
           </a>
         </div>
+        <div class="offer__audit"><Audit dark cta="agency-audit" /></div>
       </div>
     </section>
 
@@ -614,12 +613,6 @@ const floats = [
   .nudge :global(.btn--solid) { background: #fff; color: var(--ink); flex: none; }
   .nudge :global(.btn--solid:hover) { background: #e8ecff; }
 
-  .quotes { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .quote { --spot-c: rgba(140, 160, 255, .12); margin: 0; padding: 24px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); }
-  .quote blockquote { margin: 0; color: #fff; font-size: 17px; line-height: 1.55; }
-  .quote figcaption { margin-top: 14px; display: flex; flex-direction: column; font-size: 14px; }
-  .quote figcaption b { color: #fff; }
-
   /* ---- pricing ---- */
   .offer {
     position: relative;
@@ -657,6 +650,7 @@ const floats = [
   .role li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: #4ade80; }
   .fine { margin: 28px auto 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: 14px; color: rgba(255, 255, 255, .64); }
   .fine li::before { content: '· '; color: #a9bcff; }
+  .offer__audit { max-width: 900px; margin-inline: auto; }
   .offer__cta { margin-top: 32px; display: flex; justify-content: center; }
   .offer__cta :global(.btn--solid), .hero__cta :global(.btn--solid) { background: #fff; color: var(--ink); }
   .offer__cta :global(.btn--solid:hover) { background: #e8ecff; }

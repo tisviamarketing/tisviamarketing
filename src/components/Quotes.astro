@@ -1,0 +1,57 @@
+---
+/**
+ * Testimonial cards. A quote goes live only once it has a name (`who`).
+ * Unnamed quotes show on previews only, tagged with their number so the
+ * owner can say which name goes with which quote.
+ */
+import { SHOW_PLACEHOLDERS } from '../data/site';
+
+interface Q { n: number; quote: string; who: string; role: string }
+interface Props { quotes: Q[]; dark?: boolean }
+const { quotes, dark = false } = Astro.props;
+const shown = quotes.filter((q) => q.who || SHOW_PLACEHOLDERS);
+---
+{shown.length > 0 && (
+  <div class:list={['qs reveal stagger', { 'qs--dark': dark }]}>
+    {shown.map((q) => (
+      <figure class="q spot" data-placeholder={q.who ? undefined : ''}>
+        <span class="q__mark" aria-hidden="true">“</span>
+        <blockquote>{q.quote}</blockquote>
+        <figcaption>
+          <b>{q.who || `Name needed for #${q.n}`}</b>
+          <span>{q.role}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+)}
+
+<style>
+  .qs { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .q {
+    --spot-c: rgba(61, 90, 254, .08);
+    margin: 0;
+    padding: 26px 24px 22px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .q:hover { transform: translateY(-4px); border-color: #c7d0ff; }
+  .q__mark { font-size: 54px; line-height: .6; font-weight: 800; color: var(--blue); height: 26px; }
+  .q blockquote { margin: 10px 0 0; flex: 1; color: var(--ink); font-size: 17px; line-height: 1.55; font-weight: 500; }
+  .q figcaption { margin-top: 16px; display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .q figcaption b { color: var(--ink); }
+  .q[data-placeholder] { border-style: dashed; border-color: #f59e0b; }
+  .q[data-placeholder] figcaption b { color: #b45309; }
+
+  .qs--dark .q { --spot-c: rgba(140, 160, 255, .12); border-color: rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); }
+  .qs--dark .q:hover { border-color: rgba(169, 188, 255, .5); }
+  .qs--dark .q__mark { color: #4ade80; }
+  .qs--dark .q blockquote, .qs--dark .q figcaption b { color: #fff; }
+  .qs--dark .q figcaption { color: rgba(255, 255, 255, .64); }
+  .qs--dark .q[data-placeholder] { border-color: #f59e0b; }
+  .qs--dark .q[data-placeholder] figcaption b { color: #fcd34d; }
+</style>

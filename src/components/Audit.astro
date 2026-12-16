@@ -1,0 +1,67 @@
+---
+/**
+ * The ₹1,999 Meta ad account audit and growth consultation, on both sites.
+ */
+import Icon from './Icon.astro';
+import { wa } from '../data/site';
+import { AUDIT } from '../data/agency';
+
+interface Props { dark?: boolean; cta: string; lead?: string }
+const { dark = false, cta, lead = 'Not ready for monthly management?' } = Astro.props;
+---
+<div class:list={['audit reveal', { 'audit--dark': dark }]}>
+  <div class="audit__head">
+    <p class="audit__lead">{lead}</p>
+    <h3>Meta ad account audit and growth consultation</h3>
+    <p class="audit__price"><b data-count>{AUDIT.price}</b><span>one time</span></p>
+    <a class="btn btn--solid magnet" href={wa(AUDIT.msg)} data-cta={cta} target="_blank" rel="noopener">
+      <Icon name="whatsapp" /> Book the audit
+    </a>
+  </div>
+  <div class="audit__body">
+    <ul class="audit__core">
+      {AUDIT.core.map((c) => <li><Icon name="check" />{c}</li>)}
+    </ul>
+    <p class="audit__k">And where you need it</p>
+    <ul class="audit__extra">
+      {AUDIT.extras.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .audit {
+    --spot-c: rgba(61, 90, 254, .08);
+    margin-top: clamp(36px, 5vw, 56px);
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: clamp(22px, 4vw, 48px);
+    padding: clamp(24px, 3.5vw, 40px);
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--blue-wash), #fff 60%);
+  }
+  @media (max-width: 760px) { .audit { grid-template-columns: 1fr; } }
+  .audit__lead { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-deep); }
+  .audit h3 { margin-top: 10px; font-size: clamp(21px, 2.6vw, 27px); line-height: 1.2; color: var(--ink); }
+  .audit__price { margin: 16px 0 20px; display: flex; align-items: baseline; gap: 10px; }
+  .audit__price b { font-size: clamp(36px, 5vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+  .audit__price span { font-size: 14px; color: var(--muted); }
+  .audit__core { display: grid; gap: 10px; }
+  .audit__core li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--ink); font-weight: 500; }
+  .audit__core :global(svg) { width: 16px; height: 16px; margin-top: 4px; color: var(--blue); }
+  .audit__k { margin-top: 20px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .audit__extra { margin-top: 8px; display: grid; gap: 6px; }
+  .audit__extra li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.5; }
+  .audit__extra li::before { content: ''; position: absolute; left: 0; top: .7em; width: 8px; height: 2px; background: var(--blue); }
+
+  .audit--dark { --spot-c: rgba(140, 160, 255, .12); border-color: rgba(255, 255, 255, .14); background: linear-gradient(160deg, rgba(61, 90, 254, .2), rgba(255, 255, 255, .03) 60%); }
+  .audit--dark .audit__lead { color: #a9bcff; }
+  .audit--dark h3, .audit--dark .audit__price b, .audit--dark .audit__core li { color: #fff; }
+  .audit--dark .audit__price span, .audit--dark .audit__k { color: rgba(255, 255, 255, .64); }
+  .audit--dark .audit__extra li { color: rgba(255, 255, 255, .78); }
+  .audit--dark .audit__core :global(svg) { color: #4ade80; }
+  .audit--dark .audit__extra li::before { background: #a9bcff; }
+  .audit--dark :global(.btn--solid) { background: #fff; color: var(--ink); }
+  .audit--dark :global(.btn--solid:hover) { background: #e8ecff; }
+</style>

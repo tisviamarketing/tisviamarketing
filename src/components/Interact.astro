@@ -137,14 +137,16 @@
         if (!m) return;
         var pre = m[1], raw = m[2], post = m[3];
         var target = parseFloat(raw.replace(/,/g, ''));
+        // data-count="35000" starts from that real figure and counts down to the price
+        var from = parseFloat(el.getAttribute('data-count')) || 0;
         var dec = (raw.split('.')[1] || '').length;
         var comma = raw.indexOf(',') !== -1;
-        var t0 = null, dur = 1300;
+        var t0 = null, dur = from ? 1700 : 1300;
         el.setAttribute('aria-label', final);
         var step = function (t) {
           if (t0 === null) t0 = t;
           var p = Math.min(1, (t - t0) / dur);
-          var v = target * (1 - Math.pow(1 - p, 3));
+          var v = from + (target - from) * (1 - Math.pow(1 - p, 3));
           var s = v.toFixed(dec);
           if (comma) s = Number(s).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
           el.textContent = p < 1 ? pre + s + post : final;

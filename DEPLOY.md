@@ -55,9 +55,10 @@ sends people to WhatsApp for it; once set, the hero shows it and the Course
 schema gets a `courseSchedule`.
 
 ## Enquiries and tracking
-- Every WhatsApp link carries a `(ref: …)` last line naming the page and
-  button (`agency-hero`, `academy-fee`, `agency-form`, …), built by `wa()`.
-  A chat can be traced to its button with no analytics at all.
+- WhatsApp messages are sent exactly as written, with no `(ref: …)` tag
+  (owner's request, 16 Dec 2026). Each link names its button with a
+  `data-cta` attribute (`agency-hero`, `academy-fee`, …), which the
+  analytics click events report. Give every new wa.me link one.
 - `EnquiryForm.astro` has no backend: it writes the answers into a WhatsApp
   message. Nothing is stored, which is what the privacy policies say.
 - `Analytics.astro` always ships a tiny click listener that pushes

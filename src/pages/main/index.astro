@@ -25,7 +25,7 @@ const description =
   'Performance marketing agency in Kerala. Meta ads (Facebook and Instagram) built for leads, sales and a measurable return on ad spend, plus Meta ads audits and growth consultations.';
 
 const hello = "Hi Tisvia, I'd like to talk about marketing for my business.";
-const cta = (ref: string) => wa(hello, `agency-${ref}`);
+const cta = wa(hello);
 
 const sections = [
   { href: '#services', label: 'Services' },
@@ -113,7 +113,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
       <nav class="bar__nav" aria-label="Sections" data-spy>
         {sections.map((s) => <a href={s.href}>{s.label}</a>)}
       </nav>
-      <a class="btn btn--solid bar__cta" href={cta('header')} target="_blank" rel="noopener" aria-label="Talk to us on WhatsApp">
+      <a class="btn btn--solid bar__cta" href={cta} data-cta="agency-header" target="_blank" rel="noopener" aria-label="Talk to us on WhatsApp">
         <Icon name="whatsapp" /> <span>Talk to us</span>
       </a>
     </div>
@@ -132,10 +132,10 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           </p>
 
           <div class="actions hero__cta">
-            <a class="btn btn--solid btn--lg magnet" href={cta('hero')} target="_blank" rel="noopener">
+            <a class="btn btn--solid btn--lg magnet" href={cta} data-cta="agency-hero" target="_blank" rel="noopener">
               <Icon name="whatsapp" /> Talk about your business
             </a>
-            <a class="btn btn--line btn--lg" href={wa("Hi Tisvia, I'd like to book a Meta ads audit and growth consultation.", 'agency-hero-audit')} target="_blank" rel="noopener">Book a Meta ads audit</a>
+            <a class="btn btn--line btn--lg" href={wa("Hi Tisvia, I'd like to book a Meta ads audit and growth consultation.")} data-cta="agency-hero-audit" target="_blank" rel="noopener">Book a Meta ads audit</a>
           </div>
           <p class="hero__micro">Message us on WhatsApp. Scope and fees are agreed in writing before any work starts.</p>
         </div>
@@ -209,7 +209,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
               <p class="svc__d">{s.d}</p>
               <a
                 class="svc__link"
-                href={wa(`Hi Tisvia, I'd like to know more about ${s.t} for my business.`, `agency-service-${s.k}`)}
+                href={wa(`Hi Tisvia, I'd like to know more about ${s.t} for my business.`)} data-cta={`agency-service-${s.k}`}
                 target="_blank"
                 rel="noopener"
               >
@@ -259,7 +259,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           Past results for specific businesses. Performance depends on your offer, market and
           follow-up, and no result is guaranteed.
         </p>
-        <a class="inline-link reveal" href={cta('results')} target="_blank" rel="noopener">
+        <a class="inline-link reveal" href={cta} data-cta="agency-results" target="_blank" rel="noopener">
           Talk about results for your business <Icon name="arrow" />
         </a>
 
@@ -365,7 +365,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
             questions that matter for your account, and what working together would look like.
           </p>
           <ul class="contact__alt">
-            <li><a href={cta('contact')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Rather just chat? Message us on WhatsApp</a></li>
+            <li><a href={cta} data-cta="agency-contact" target="_blank" rel="noopener"><Icon name="whatsapp" /> Rather just chat? Message us on WhatsApp</a></li>
             <li><a href={`mailto:${CONTACT.email}`} data-cta="agency-contact"><Icon name="mail" /> {CONTACT.email}</a></li>
           </ul>
         </div>
@@ -394,7 +394,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   <Footer site="agency" sections={sections} tagline="Performance marketing agency. Meta ads for leads and sales." />
 
   <!-- phone-only: a WhatsApp button that is always one tap away -->
-  <a class="dock" href={cta('dock')} target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+  <a class="dock" href={cta} data-cta="agency-dock" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
     <Icon name="whatsapp" /> Talk to us on WhatsApp
   </a>
 

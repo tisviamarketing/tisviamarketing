@@ -16,7 +16,7 @@ const description =
   'A 10-day live performance marketing course on Meta ads. Two hours a day, on a real ad account, in Malayalam and English. Learn to run ads that bring leads and sales. ₹9,999.';
 
 const hello = "Hi, I'm interested in the performance marketing course.";
-const enquiry = (ref: string) => wa(hello, `academy-${ref}`);
+const enquiry = wa(hello);
 
 const sections = [
   { href: '#course', label: 'Course' },
@@ -126,7 +126,7 @@ const schema = [
         <a href="#fee">Fee</a>
         <a href="#faq">Questions</a>
       </nav>
-      <a class="btn btn--solid bar__cta" href={enquiry('header')} target="_blank" rel="noopener">Enquire</a>
+      <a class="btn btn--solid bar__cta" href={enquiry} data-cta="academy-header" target="_blank" rel="noopener">Enquire</a>
     </div>
   </header>
 
@@ -148,7 +148,7 @@ const schema = [
         </p>
 
         <div class="hero__cta">
-          <a class="btn btn--solid magnet" href={enquiry('hero')} target="_blank" rel="noopener">
+          <a class="btn btn--solid magnet" href={enquiry} data-cta="academy-hero" target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Ask for the next batch
           </a>
           <a class="btn btn--line" href="#course">See what you learn</a>
@@ -285,7 +285,7 @@ const schema = [
             ))}
           </ul>
 
-          <a class="btn btn--solid price__btn" href={enquiry('fee')} target="_blank" rel="noopener">
+          <a class="btn btn--solid price__btn" href={enquiry} data-cta="academy-fee" target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Enquire on WhatsApp
           </a>
           <p class="price__fine">
@@ -327,7 +327,7 @@ const schema = [
   <!-- phone-only: the price and the button never leave the screen -->
   <a
     class="dock"
-    href={enquiry('dock')}
+    href={enquiry} data-cta="academy-dock"
     target="_blank"
     rel="noopener"
     aria-hidden="true"

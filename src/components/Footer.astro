@@ -18,8 +18,8 @@ const { site, sections = [], tagline } = Astro.props;
 const isAcademy = site === 'academy';
 const brand = isAcademy ? 'Tisvia Marketing Academy' : 'Tisvia Marketing';
 const enquiry = isAcademy
-  ? wa("Hi, I'm interested in the performance marketing course.", 'academy-footer')
-  : wa("Hi Tisvia, I'd like to talk about marketing for my business.", 'agency-footer');
+  ? wa("Hi, I'm interested in the performance marketing course.")
+  : wa("Hi Tisvia, I'd like to talk about marketing for my business.");
 const other = isAcademy
   ? { href: SITES.agency, label: 'Tisvia Marketing agency', note: 'Hire us to run your ads' }
   : { href: SITES.academy, label: 'Tisvia Marketing Academy', note: 'Learn to run ads yourself' };

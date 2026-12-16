@@ -79,11 +79,9 @@ const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: ANALYTICS.pixel, o
       }
     };
 
-    // which button: an explicit data-cta, else the "(ref: …)" in the message
+    // which button: its data-cta label
     function ctaOf(a) {
-      if (a.dataset.cta) return a.dataset.cta;
-      var m = decodeURIComponent(a.getAttribute('href') || '').match(/\(ref: ([\w-]+)\)/);
-      return m ? m[1] : 'unlabelled';
+      return a.dataset.cta || 'unlabelled';
     }
 
     document.addEventListener('click', function (e) {

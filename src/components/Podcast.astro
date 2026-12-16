@@ -1,0 +1,59 @@
+---
+/**
+ * The founder's HACA podcast. A thumbnail until someone presses play, so the
+ * page loads nothing from YouTube on its own.
+ */
+import Placeholder from './Placeholder.astro';
+import { PODCAST } from '../data/site';
+
+interface Props { dark?: boolean; hero?: boolean }
+const { dark = false, hero = false } = Astro.props;
+const id = PODCAST.id;
+const start = PODCAST.start || 0;
+---
+{id ? (
+  <figure class:list={['pod', { 'pod--dark': dark, 'pod--hero': hero, reveal: !hero }]} id="podcast">
+    <button class="pod__play" type="button" data-yt={id} data-start={start} data-cursor="Play" aria-label={`Play: ${PODCAST.title}`}>
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} width="480" height="360" alt="" loading={hero ? 'eager' : 'lazy'} decoding="async" />
+      <span class="pod__tag" aria-hidden="true">Podcast</span>
+      <span class="pod__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+    </button>
+    <figcaption>{PODCAST.title}<span>Plays from YouTube.</span></figcaption>
+  </figure>
+) : (
+  <div id="podcast"><Placeholder dark={dark} label="HACA podcast video" need="Send the YouTube link and it appears here, with a play button." /></div>
+)}
+
+<script is:inline>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-yt]');
+    if (!b) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0' + (+b.getAttribute('data-start') > 0 ? '&start=' + b.getAttribute('data-start') : '');
+    f.title = b.getAttribute('aria-label').replace(/^Play: /, '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    f.className = 'pod__frame';
+    b.replaceWith(f);
+  });
+</script>
+
+<style>
+  .pod { margin: 28px 0 0; }
+  .pod__play, .pod :global(.pod__frame) { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 18px; overflow: hidden; background: #000; cursor: pointer; }
+  .pod__play img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .pod__play:hover img { transform: scale(1.04); }
+  .pod__btn { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: #3d5afe; color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .25s ease; }
+  .pod__btn svg { width: 30px; height: 30px; margin-left: 4px; }
+  .pod__play:hover .pod__btn { transform: scale(1.1); }
+  .pod__tag { position: absolute; left: 12px; top: 12px; padding: 5px 10px; border-radius: 8px; background: rgba(7, 11, 26, .78); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .pod--hero { margin: 26px 0 0; max-width: 380px; }
+  .pod--hero .pod__btn { width: 58px; height: 58px; }
+  .pod--hero .pod__btn::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(61, 90, 254, .6); animation: pod-ring 2s ease-out infinite; }
+  @keyframes pod-ring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pod--hero .pod__btn::after { animation: none; } }
+  .pod figcaption { margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--ink); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .pod figcaption span { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+  .pod--dark figcaption { color: #fff; }
+  .pod--dark figcaption span { color: rgba(255, 255, 255, .6); }
+</style>

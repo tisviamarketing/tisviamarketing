@@ -1,12 +1,18 @@
 ---
 /**
- * Small interactions shared by both home pages. One inline script, no
- * dependencies, nothing that runs per frame unless the pointer is moving.
+ * Interactions shared by both home pages. One inline script, no
+ * dependencies. Scroll work is batched into one requestAnimationFrame;
+ * pointer work only runs while the pointer moves.
  *
  *   data-count        number counts up from 0 the first time it is seen
+ *   .split            heading words rise in one after another when seen
+ *   data-par="0.15"   parallax: drifts against the scroll by that factor
+ *   data-depth="1"    inside .scene: drifts with the pointer (hero layers)
+ *   data-scrub        gets --p from 0 to 1 as it scrolls through the screen
  *   .spot             a soft light follows the pointer across the card
  *   .tilt             the card leans a few degrees toward the pointer
  *   .magnet           the button drifts a few pixels toward the pointer
+ *   data-cursor="Open" the cursor ring shows that word over the element
  *   [data-spy] a      header link for the section on screen gets .is-active
  *   .progress         reading-progress bar at the very top
  *
@@ -18,39 +24,23 @@
 
 <script is:inline>
   (function () {
+    var doc = document.documentElement;
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var io = 'IntersectionObserver' in window;
-
-    /* ---- reading progress ---- */
-    var bar = document.querySelector('.progress span');
-    if (bar) {
-      var ticking = false;
-      var paint = function () {
-        var h = document.documentElement;
-        var max = h.scrollHeight - h.clientHeight;
-        bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
-        ticking = false;
-      };
-      window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(paint); }
-      }, { passive: true });
-      paint();
-    }
+    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
     /* ---- section highlight in the header ---- */
-    var links = document.querySelectorAll('[data-spy] a[href^="#"]');
+    var links = $$('[data-spy] a[href^="#"]');
     if (links.length && io) {
       var byId = {};
-      for (var i = 0; i < links.length; i++) byId[links[i].getAttribute('href').slice(1)] = links[i];
+      links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
       var spy = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           var a = byId[e.target.id];
-          if (!a) return;
-          if (e.isIntersecting) {
-            for (var k in byId) byId[k].classList.remove('is-active');
-            a.classList.add('is-active');
-          }
+          if (!a || !e.isIntersecting) return;
+          for (var k in byId) byId[k].classList.remove('is-active');
+          a.classList.add('is-active');
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
       Object.keys(byId).forEach(function (id) {
@@ -59,10 +49,83 @@
       });
     }
 
+    /* ---- one scroll loop: progress bar, parallax, scrub ---- */
+    var bar = document.querySelector('.progress span');
+    var par = calm ? [] : $$('[data-par]');
+    var scrub = $$('[data-scrub]');
+    var ticking = false;
+    var frame = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      var max = doc.scrollHeight - doc.clientHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? doc.scrollTop / max : 0) + ')';
+      for (var i = 0; i < par.length; i++) {
+        var el = par[i];
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        var off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute('data-par'));
+        el.style.translate = '0 ' + off.toFixed(1) + 'px';
+      }
+      for (var j = 0; j < scrub.length; j++) {
+        var s = scrub[j].getBoundingClientRect();
+        // 0 when its top reaches 85% of the screen, 1 when its bottom reaches 55%
+        var p = (vh * 0.85 - s.top) / (s.height + vh * 0.3);
+        scrub[j].style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
+      }
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    }, { passive: true });
+    window.addEventListener('resize', frame);
+    frame();
+
     if (calm) return;
 
+    /* ---- words rise in ---- */
+    var heads = $$('.split');
+    if (heads.length && io) {
+      heads.forEach(function (h) {
+        var i = 0;
+        var walk = function (node) {
+          Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+            if (c.nodeType === 3) {
+              var frag = document.createDocumentFragment();
+              c.textContent.split(/(\s+)/).forEach(function (w) {
+                if (!w) return;
+                if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+                var o = document.createElement('span');
+                o.className = 'w';
+                var n = document.createElement('span');
+                n.textContent = w;
+                n.style.setProperty('--i', i++);
+                o.appendChild(n);
+                frag.appendChild(o);
+              });
+              c.parentNode.replaceChild(frag, c);
+            } else if (c.nodeType === 1 && c.tagName === 'EM') {
+              // gradient text (background-clip: text) goes blank in Safari
+              // when its own children move, so an <em> rises as one piece
+              var box = document.createElement('span');
+              box.className = 'w';
+              c.parentNode.replaceChild(box, c);
+              box.appendChild(c);
+              c.style.setProperty('--i', i++);
+            } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+          });
+        };
+        walk(h);
+        h.classList.add('split--on');
+      });
+      var rise = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); rise.unobserve(e.target); }
+        });
+      }, { threshold: 0.2 });
+      heads.forEach(function (h) { rise.observe(h); });
+    }
+
     /* ---- count-up ---- */
-    var nums = document.querySelectorAll('[data-count]');
+    var nums = $$('[data-count]');
     if (nums.length && io) {
       var run = function (el) {
         var final = el.textContent;
@@ -72,7 +135,7 @@
         var target = parseFloat(raw.replace(/,/g, ''));
         var dec = (raw.split('.')[1] || '').length;
         var comma = raw.indexOf(',') !== -1;
-        var t0 = null, dur = 1100;
+        var t0 = null, dur = 1300;
         el.setAttribute('aria-label', final);
         var step = function (t) {
           if (t0 === null) t0 = t;
@@ -90,41 +153,78 @@
           if (e.isIntersecting) { seen.unobserve(e.target); run(e.target); }
         });
       }, { threshold: 0.6 });
-      for (var n = 0; n < nums.length; n++) seen.observe(nums[n]);
+      nums.forEach(function (n) { seen.observe(n); });
     }
 
     if (!fine) return;
 
     /* ---- pointer effects, mouse and trackpad only ---- */
     var follow = function (sel, fn, reset) {
-      var els = document.querySelectorAll(sel);
-      for (var i = 0; i < els.length; i++) (function (el) {
+      $$(sel).forEach(function (el) {
         var raf = 0, ev = null;
         el.addEventListener('pointermove', function (e) {
           ev = e;
           if (!raf) raf = requestAnimationFrame(function () {
             raf = 0;
             var r = el.getBoundingClientRect();
-            fn(el, (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height, r);
+            fn(el, (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height);
           });
         });
         if (reset) el.addEventListener('pointerleave', function () { reset(el); });
-      })(els[i]);
+      });
     };
 
     follow('.spot', function (el, x, y) {
       el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
       el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
     });
-
     follow('.tilt', function (el, x, y) {
       el.style.transform =
-        'perspective(900px) rotateY(' + ((x - 0.5) * 6).toFixed(2) + 'deg) rotateX(' + ((0.5 - y) * 6).toFixed(2) + 'deg)';
+        'perspective(900px) rotateY(' + ((x - 0.5) * 7).toFixed(2) + 'deg) rotateX(' + ((0.5 - y) * 7).toFixed(2) + 'deg)';
     }, function (el) { el.style.transform = ''; });
-
     follow('.magnet', function (el, x, y) {
-      el.style.transform = 'translate(' + ((x - 0.5) * 8).toFixed(1) + 'px,' + ((y - 0.5) * 6).toFixed(1) + 'px)';
+      el.style.transform = 'translate(' + ((x - 0.5) * 10).toFixed(1) + 'px,' + ((y - 0.5) * 8).toFixed(1) + 'px)';
     }, function (el) { el.style.transform = ''; });
+    // hero layers float toward the pointer, each at its own depth
+    follow('.scene', function (el, x, y) {
+      el.querySelectorAll('[data-depth]').forEach(function (d) {
+        var k = parseFloat(d.getAttribute('data-depth')) * 26;
+        d.style.translate = ((x - 0.5) * k).toFixed(1) + 'px ' + ((y - 0.5) * k).toFixed(1) + 'px';
+      });
+      el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    }, function (el) {
+      el.querySelectorAll('[data-depth]').forEach(function (d) { d.style.translate = ''; });
+    });
+
+    /* ---- cursor ring ---- */
+    var ring = document.createElement('div');
+    ring.className = 'cursor';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<span></span>';
+    document.body.appendChild(ring);
+    var label = ring.firstChild;
+    var tx = -100, ty = -100, cx = -100, cy = -100, moving = false;
+    var loop = function () {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      ring.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) requestAnimationFrame(loop);
+      else moving = false;
+    };
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      ring.classList.add('cursor--on');
+      if (!moving) { moving = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { ring.classList.remove('cursor--on'); });
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target.closest && e.target.closest('[data-cursor], a, button, summary, label');
+      ring.classList.toggle('cursor--big', !!t);
+      var word = t && t.getAttribute('data-cursor');
+      label.textContent = word || '';
+      ring.classList.toggle('cursor--label', !!word);
+    });
   })();
 </script>
 
@@ -160,6 +260,47 @@
   .spot:hover::after { opacity: 1; }
 
   .tilt, .magnet { transition: transform .35s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
+  [data-depth] { transition: translate .6s cubic-bezier(.22, .61, .36, 1); }
+  [data-par] { will-change: translate; }
+
+  /* words rise in */
+  .split--on .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .split--on .w > span, .split--on .w > em { display: inline-block; transform: translateY(105%); }
+  .split--on.is-in .w > span, .split--on.is-in .w > em {
+    transform: none;
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: calc(var(--i) * 55ms);
+  }
+
+  /* cursor ring: an extra, never a replacement for the system cursor */
+  .cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .cursor--on { opacity: 1; }
+  .cursor span {
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px solid #8ea2ff;
+    font-size: 0;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: #fff;
+    transition: width .3s ease, height .3s ease, left .3s ease, top .3s ease, background-color .3s ease, border-color .3s ease;
+  }
+  .cursor--big span { left: -26px; top: -26px; width: 52px; height: 52px; background: rgba(61, 90, 254, .12); }
+  .cursor--label span { left: -38px; top: -38px; width: 76px; height: 76px; background: #3d5afe; border-color: #3d5afe; font-size: 12.5px; }
 
   [data-spy] a { position: relative; }
   [data-spy] a::after {
@@ -177,16 +318,23 @@
   [data-spy] a.is-active::after, [data-spy] a:hover::after { transform: scaleX(1); }
 
   /* children of a revealed list arrive one after another */
-  .js-reveal .stagger > * { opacity: 0; transform: translateY(16px); }
+  .js-reveal .stagger > * { opacity: 0; transform: translateY(22px); }
   .js-reveal .stagger.is-in > * {
     opacity: 1;
     transform: none;
-    transition: opacity .55s cubic-bezier(.22, .61, .36, 1), transform .55s cubic-bezier(.22, .61, .36, 1);
+    transition: opacity .6s cubic-bezier(.22, .61, .36, 1), transform .6s cubic-bezier(.22, .61, .36, 1);
   }
-  .js-reveal .stagger.is-in > :nth-child(2) { transition-delay: .07s; }
-  .js-reveal .stagger.is-in > :nth-child(3) { transition-delay: .14s; }
-  .js-reveal .stagger.is-in > :nth-child(4) { transition-delay: .21s; }
-  .js-reveal .stagger.is-in > :nth-child(5) { transition-delay: .28s; }
-  .js-reveal .stagger.is-in > :nth-child(6) { transition-delay: .35s; }
-  .js-reveal .stagger.is-in > :nth-child(n+7) { transition-delay: .42s; }
+  .js-reveal .stagger.is-in > :nth-child(2) { transition-delay: .08s; }
+  .js-reveal .stagger.is-in > :nth-child(3) { transition-delay: .16s; }
+  .js-reveal .stagger.is-in > :nth-child(4) { transition-delay: .24s; }
+  .js-reveal .stagger.is-in > :nth-child(5) { transition-delay: .32s; }
+  .js-reveal .stagger.is-in > :nth-child(6) { transition-delay: .4s; }
+  .js-reveal .stagger.is-in > :nth-child(n+7) { transition-delay: .48s; }
+
+  /* an endless strip; pauses on hover, still under reduced motion */
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
 </style>

@@ -58,3 +58,16 @@ export const ANALYTICS = {
   pixel: pick(process.env.PUBLIC_META_PIXEL_ID, /^\d{8,20}$/),
 };
 export const TRACKING_ON = Boolean(ANALYTICS.ga4 || ANALYTICS.pixel);
+
+/**
+ * The founder's podcast with HACA on YouTube. Paste the video id (the part
+ * after v= or youtu.be/) when the owner sends the link; until then the
+ * section shows on previews only. The player loads from YouTube only when
+ * someone presses play.
+ */
+/**
+ * start: seconds into the video where playback begins (the part where Tismin,
+ * on the left of the frame, speaks). 0 plays from the beginning.
+ */
+export const PODCAST = { id: 'VM0BM-9alHQ', start: 0, title: 'Tismin Manoj on the HACA podcast' };
+

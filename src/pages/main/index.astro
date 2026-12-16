@@ -1,39 +1,43 @@
 ---
 /**
- * tisviamarketing.in — the agency.
+ * tisviamarketing.in, the agency.
  *
- * Audience: business owners who want leads and sales from paid ads and are
- * deciding who to trust with their budget. The page answers, in order:
- * can you get results (proof), for a business like mine (pains, services),
- * how does it work (process, terms), who are you (founder), and how do I
- * start (form + WhatsApp). Every CTA is a tagged WhatsApp link.
+ * Audience: business owners deciding who to trust with their Meta ads.
+ * Owner's brief (16 Dec 2026): very little copy, one-line sentences, a
+ * reason to say "wow" on every scroll. The page answers, in order:
+ * can you get results (cases), what does it cost (the ₹25,000 two-person
+ * plan), how do we start (the journey), who are you, and how do I start.
  */
 import Layout from '../../components/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import Footer from '../../components/Footer.astro';
 import Reveal from '../../components/Reveal.astro';
 import Interact from '../../components/Interact.astro';
-import Placeholder from '../../components/Placeholder.astro';
+import Quotes from '../../components/Quotes.astro';
+import Audit from '../../components/Audit.astro';
+import Podcast from '../../components/Podcast.astro';
+import Clip from '../../components/Clip.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
-  CASES, ENQUIRY_FIELDS, FAQS, PAINS, PROCESS, SERVICES, STATS, TERMS,
+  AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
 } from '../../data/agency';
 
 const title = 'Tisvia Marketing | Performance Marketing Agency in Kerala';
 const description =
-  'Performance marketing agency in Kerala. Meta ads (Facebook and Instagram) built for leads, sales and a measurable return on ad spend, plus Meta ads audits and growth consultations.';
+  'Meta ads agency in Kerala. Full Meta ads management for ₹25,000 a month, with a dedicated ads manager and a creative strategist on every account.';
 
 const hello = "Hi Tisvia, I'd like to talk about marketing for my business.";
 const cta = wa(hello);
 
 const sections = [
-  { href: '#services', label: 'Services' },
   { href: '#results', label: 'Results' },
+  { href: '#pricing', label: 'Pricing' },
   { href: '#process', label: 'How it works' },
   { href: '#about', label: 'About' },
   { href: '#faq', label: 'FAQ' },
 ];
+const callMsg = wa("Hi Tisvia, I'd like to book a discovery call for my business.");
 
 const schema = [
   {
@@ -63,11 +67,33 @@ const schema = [
     knowsAbout: ['Meta Ads', 'Facebook Ads', 'Instagram Ads', 'Performance marketing', 'Lead generation', 'Return on ad spend'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Performance marketing services',
-      itemListElement: SERVICES.map((s) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: s.t, description: s.d },
-      })),
+      name: 'Meta ads management',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Full Meta ads management',
+            description: ROLES.map((r) => `${r.t}: ${r.lines.join(' ')}`).join(' '),
+          },
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: OFFER.priceAmount,
+            priceCurrency: 'INR',
+            unitCode: 'MON',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Meta ad account audit and growth consultation',
+            description: [...AUDIT.core, ...AUDIT.extras].join('. '),
+          },
+          price: AUDIT.priceAmount,
+          priceCurrency: 'INR',
+        },
+      ],
     },
     subOrganization: { '@type': 'EducationalOrganization', name: 'Tisvia Marketing Academy', url: `${SITES.academy}/` },
   },
@@ -89,9 +115,14 @@ const schema = [
   },
 ];
 
-// clients stay anonymous: a result is credited to its sector
-const who = (c: (typeof CASES)[number]) => c.sector;
-const heroCases = [CASES[0], CASES[1], CASES[3]];
+// floating proof in the hero: real figures from the cases below
+// each card turns over on hover to show whose result it is, and jumps to it
+const floats = [
+  { n: '1,014', s: 'online sales', c: 'f1', d: 1.4, p: -0.10, to: 1, back: 'Skincare brand' },
+  { n: '9.0x', s: 'return on ad spend', c: 'f2', d: 2.2, p: -0.18, to: 2, back: 'Car care brand' },
+  { n: '₹11.88', s: 'per WhatsApp chat', c: 'f3', d: 1.0, p: -0.06, to: 4, back: 'Local business, Kochi' },
+  { n: '2.3M', s: 'people reached', c: 'f4', d: 1.8, p: -0.14, to: 1, back: 'Skincare brand' },
+];
 ---
 
 <Layout
@@ -121,214 +152,196 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
 
   <main id="main">
     <!-- ───────── hero ───────── -->
-    <section class="hero" id="top">
+    <section class="hero scene" id="top">
+      <div class="hero__orb hero__orb--a" data-par="-0.25" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--b" data-par="0.2" aria-hidden="true"></div>
       <div class="wrap hero__inner">
         <div class="hero__copy">
-          <p class="hero__eyebrow">Performance marketing agency · Kerala, India</p>
-          <h1>Turning marketing into <em>leads and sales.</em></h1>
-          <p class="hero__lede">
-            We plan, run and optimise Meta ads on Facebook and Instagram, and we are judged on the
-            numbers that matter to you: cost per lead, cost per sale and return on ad spend.
-          </p>
-
+          <p class="hero__eyebrow">Meta ads agency · Kerala, India</p>
+          <h1 class="split">Turning marketing into <em>leads and sales.</em></h1>
+          <p class="hero__lede">Two dedicated experts for your account. One monthly fee.</p>
           <div class="actions hero__cta">
-            <a class="btn btn--solid btn--lg magnet" href={cta} data-cta="agency-hero" target="_blank" rel="noopener">
-              <Icon name="whatsapp" /> Talk about your business
+            <a class="btn btn--solid btn--lg magnet" href={callMsg} data-cta="agency-hero" target="_blank" rel="noopener">
+              <Icon name="whatsapp" /> Book a discovery call
             </a>
-            <a class="btn btn--line btn--lg" href={wa("Hi Tisvia, I'd like to book a Meta ads audit and growth consultation.")} data-cta="agency-hero-audit" target="_blank" rel="noopener">Book a Meta ads audit</a>
+            <a class="btn btn--line btn--lg" href="#results">See the results</a>
           </div>
-          <p class="hero__micro">Message us on WhatsApp. Scope and fees are agreed in writing before any work starts.</p>
         </div>
-
-        <figure class="proof tilt spot" aria-labelledby="proof-cap">
-          <p class="proof__tag">Client results · Meta Ads Manager</p>
-          <ul class="proof__list">
-            {heroCases.map((c) => (
-              <li>
-                <b data-count>{c.stats[0].n}</b>
-                <span class="proof__s">{`${c.stats[0].s} · ${c.stats[1].n} ${c.stats[1].s}`}</span>
-                <span class="proof__who">{who(c)}</span>
-              </li>
-            ))}
-          </ul>
-          <a class="proof__more" href="#results">See all four case studies <Icon name="arrow" /></a>
-          <figcaption id="proof-cap">
-            Figures from the clients' ad accounts. Past results for specific businesses, not a promise of yours.
-          </figcaption>
-        </figure>
+        <div class="hero__media" data-depth="0.6"><Podcast hero dark /></div>
       </div>
 
       <div class="wrap">
+        <ul class="floats" aria-label="Results from client campaigns">
+          {floats.map((f) => (
+            <li class:list={['float', f.c]}>
+              <a class="float__in" data-depth={f.d} href={`#case-${f.to}`} data-cursor="See it">
+                <span class="float__card">
+                  <span class="float__face">
+                    <i class="float__live" aria-hidden="true"></i>
+                    <b data-count>{f.n}</b>
+                    <span>{f.s}</span>
+                  </span>
+                  <span class="float__face float__face--back">
+                    <span>{f.back}</span>
+                    <em>See campaign <Icon name="arrow" /></em>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <ul class="stats" aria-label="Track record">
           {STATS.map((s) => (
             <li><b data-count>{s.n}</b><span>{s.s}</span></li>
           ))}
-          <li><b>Meta ads</b><span>Facebook, Instagram, WhatsApp</span></li>
         </ul>
       </div>
-    </section>
 
-
-    <!-- ───────── pains ───────── -->
-    <section class="section" id="why">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="eyebrow">Sound familiar?</p>
-          <h2>Ads should bring customers. Not just reach.</h2>
-          <p class="lede">
-            Most businesses that come to us are already spending on ads. What they are missing is a
-            clear line from spend to enquiries to sales.
-          </p>
-        </div>
-        <ul class="pains reveal stagger">
-          {PAINS.map((p) => (
-            <li class="spot">
-              <h3>{p.t}</h3>
-              <p>{p.d}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- ───────── services ───────── -->
-    <section class="section section--soft" id="services">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="eyebrow">Services</p>
-          <h2>Everything between your ad budget and your sales team.</h2>
-          <p class="lede">One team runs the strategy, the campaigns and the tracking, so the numbers you see are the numbers you can trust.</p>
-        </div>
-
-        <ol class="services reveal stagger">
-          {SERVICES.map((s, i) => (
-            <li class:list={['svc spot', { 'svc--lead': i === 0 }]}>
-              <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.t}</h3>
-              <p class="svc__s">{s.s}</p>
-              <p class="svc__d">{s.d}</p>
-              <a
-                class="svc__link"
-                href={wa(`Hi Tisvia, I'd like to know more about ${s.t} for my business.`)} data-cta={`agency-service-${s.k}`}
-                target="_blank"
-                rel="noopener"
-              >
-                Ask about this <Icon name="arrow" />
-              </a>
-            </li>
-          ))}
-        </ol>
-
-        <div class="reveal" style="margin-top:20px">
-          <Placeholder label="Confirm the service list" need="Is this list right? Add or remove services (e.g. landing pages, social media management, creative production)." />
+      <div class="marquee ticker" aria-hidden="true">
+        <div class="marquee__track">
+          {[...TICKER, ...TICKER].map((t) => <span>{t}</span>)}
         </div>
       </div>
     </section>
 
     <!-- ───────── results ───────── -->
-    <section class="section section--defer" id="results">
+    <section class="results" id="results">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="eyebrow">Results</p>
-          <h2>Judged on sales and enquiries, not on likes.</h2>
-          <p class="lede">Four client campaigns, with the numbers read straight from Meta Ads Manager.</p>
+        <div class="sec-head">
+          <p class="eyebrow eyebrow--dark">Results</p>
+          <h2 class="split">Real campaigns. Real numbers.</h2>
+          <p class="lede">Straight from Meta Ads Manager. Client names stay private.</p>
         </div>
 
-        <div class="cases reveal stagger">
-          {CASES.map((c) => (
-            <article class="cs spot">
-              <p class="cs__tag">{who(c)} · {c.goal}</p>
-              <h3>{c.headline}</h3>
-              <dl class="cs__nums">
-                {c.stats.map((x) => (
-                  <div><dd data-count>{x.n}</dd><dt>{x.s}</dt></div>
-                ))}
-              </dl>
-              <p class="cs__period">{c.period}</p>
-              <a class="cs__shot" href={`${c.img.src}.jpg`} target="_blank" rel="noopener" title="Open the Ads Manager screenshot">
-                <picture>
-                  <source srcset={`${c.img.src}.webp`} type="image/webp" />
-                  <img src={`${c.img.src}.jpg`} width={c.img.w} height={c.img.h} alt={c.img.alt} loading="lazy" decoding="async" />
-                </picture>
-              </a>
-              <p class="cs__note">{c.note}</p>
+        <div class="stack">
+          {CASES.map((c, i) => (
+            <article class="case spot" id={`case-${i + 1}`} style={`--i:${i}`} data-scrub>
+              <div class="case__main">
+                <p class="case__tag">{String(i + 1).padStart(2, '0')} · {c.sector}</p>
+                <p class="case__big"><b data-count>{c.big}</b></p>
+                <h3 class="reveal">{c.unit}</h3>
+                <p class="case__line reveal">{c.line}</p>
+                <i class="case__meter" aria-hidden="true"></i>
+              </div>
+              <div class="case__side">
+                <p class="case__label">Campaigns we ran</p>
+                <ul class="runs reveal stagger">
+                  {c.runs.map((r) => (
+                    <li><span>{r.t}</span><b>{r.r}</b></li>
+                  ))}
+                </ul>
+                <a class="case__shot reveal" href={`${c.img.src}.jpg`} target="_blank" rel="noopener" data-cursor="Open" title="Open the Ads Manager screenshot">
+                  <picture>
+                    <source srcset={`${c.img.src}.webp`} type="image/webp" />
+                    <img src={`${c.img.src}.jpg`} width={c.img.w} height={c.img.h} alt={c.img.alt} loading="lazy" decoding="async" />
+                  </picture>
+                </a>
+              </div>
             </article>
           ))}
         </div>
-        <p class="note reveal">
-          Past results for specific businesses. Performance depends on your offer, market and
-          follow-up, and no result is guaranteed.
-        </p>
-        <a class="inline-link reveal" href={cta} data-cta="agency-results" target="_blank" rel="noopener">
-          Talk about results for your business <Icon name="arrow" />
-        </a>
 
-        {SHOW_PLACEHOLDERS && (
-          <div style="margin-top:24px">
-            <Placeholder label="Client testimonials" need="2 to 4 quotes or screenshots from business owners. They can be anonymous (e.g. 'Owner, skincare brand, Kerala')." />
-          </div>
-        )}
+        <p class="results__note">Past results for specific businesses. Not a promise of yours.</p>
+        <div class="nudge reveal">
+          <p><b>Every week on the wrong setup costs you money.</b> Let's look at yours.</p>
+          <a class="btn btn--solid magnet" href={callMsg} data-cta="agency-results" target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Book a discovery call
+          </a>
+        </div>
+        <p class="results__more reveal">Our full client list? <b>We share it on the discovery call.</b></p>
+
+        <Quotes quotes={CLIENT_QUOTES} dark />
       </div>
     </section>
 
-    <!-- ───────── process ───────── -->
-    <section class="section section--soft" id="process">
+    <!-- ───────── pricing ───────── -->
+    <section class="offer" id="pricing">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="eyebrow">How it works</p>
-          <h2>From first message to measurable results.</h2>
+        <div class="sec-head sec-head--center">
+          <p class="eyebrow eyebrow--dark">Pricing</p>
+          <h2 class="split">Two experts. <em>One fee.</em></h2>
         </div>
 
-        <ol class="steps reveal stagger">
-          {PROCESS.map((p, i) => (
-            <li class="spot">
-              <span class="steps__n">{i + 1}</span>
-              <h3>{p.t}</h3>
-              <p>{p.d}</p>
+        <div class="versus reveal">
+          <div class="vs vs--them">
+            <p class="vs__k">Hire one professional performance marketer, 3+ years’ experience</p>
+            <p class="vs__n">{OFFER.hire}</p>
+            <p class="vs__per">a month, for one person</p>
+          </div>
+          <span class="vs__or" aria-hidden="true">vs</span>
+          <div class="vs vs--us tilt spot">
+            <p class="vs__k">Tisvia Marketing</p>
+            <p class="vs__n"><span data-count>{OFFER.price}</span></p>
+            <p class="vs__per">{OFFER.per}, for <b>two specialists</b></p>
+          </div>
+        </div>
+
+        <div class="roles reveal stagger">
+          {ROLES.map((r, i) => (
+            <article class="role spot">
+              <span class="role__n">{i + 1}</span>
+              <h3>{r.t}</h3>
+              <ul>
+                {r.lines.map((l) => <li><Icon name="check" />{l}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <ul class="fine reveal">
+          {FINE.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="offer__cta reveal">
+          <a class="btn btn--solid btn--lg magnet" href={callMsg} data-cta="agency-pricing" target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Book a discovery call
+          </a>
+        </div>
+        <div class="offer__audit">
+          <Audit dark cta="agency-audit" />
+          <div class="offer__clip reveal">
+            <Clip name="audit" title="A real Meta ad account audit and its results" length="0:45" />
+            <p>A real audit, and what happened after it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── journey ───────── -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">How it works</p>
+          <h2 class="split">From hello to live campaigns.</h2>
+        </div>
+        <ol class="journey" data-scrub>
+          {JOURNEY.map((j, i) => (
+            <li style={`--k:${i / (JOURNEY.length - 1)}`}>
+              <span class="journey__n">{i + 1}</span>
+              <h3>{j.t}</h3>
+              <p>{j.d}</p>
             </li>
           ))}
         </ol>
-
-        <div class="terms reveal">
-          <h3>Working with us</h3>
-          <ul>
-            {TERMS.map((t) => (
-              <li><Icon name="check" /><div><b>{t.t}</b><span>{t.d}</span></div></li>
-            ))}
-          </ul>
-          <Placeholder label="Pricing" need="How fees work: monthly retainer, setup fee, a 'starting from' price, or quote only." />
+        <div class="journey__cta reveal">
+          <a class="btn btn--solid btn--lg magnet" href={callMsg} data-cta="agency-process" target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Start with step 1
+          </a>
+          <span>Your discovery call is one message away.</span>
         </div>
       </div>
     </section>
 
     <!-- ───────── founder ───────── -->
-    <section class="section section--defer" id="about">
+    <section class="section section--soft" id="about">
       <div class="wrap about">
-        <picture class="about__photo reveal">
-          <source srcset="/tismin-sm.webp 560w, /tismin.webp 900w" sizes="(max-width: 860px) min(100vw - 36px, 360px), 380px" type="image/webp" />
-          <img
-            src="/tismin.jpg"
-            srcset="/tismin-sm.jpg 560w, /tismin.jpg 900w"
-            sizes="(max-width: 860px) min(100vw - 36px, 360px), 380px"
-            width="900"
-            height="1125"
-            alt="Tismin Manoj, founder of Tisvia Marketing"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-        <div class="about__text reveal">
+        <div class="about__photo reveal">
+          <Clip name="founder" title="Tismin Manoj, founder of Tisvia Marketing" auto />
+        </div>
+        <div class="about__text">
           <p class="eyebrow">About</p>
-          <h2>Run by a performance marketer, not a generalist.</h2>
-          <p class="lede">
-            Tisvia Marketing was founded by Tismin Manoj, a performance marketer who has spent four
-            years running Meta ads for clients in India and abroad.
-          </p>
-          <p class="about__p">
-            He also teaches the same account work at Tisvia Marketing Academy, so the methods used on
-            your account are the ones he is explaining, step by step, every week.
-          </p>
-          <Placeholder label="Founder story" need="3 to 5 lines: how Tisvia started, what you believe about marketing, certifications or notable brands worked with." />
+          <h2 class="split">Run by a performance marketer.</h2>
+          <p class="lede reveal">Founded by Tismin Manoj. Four years of live Meta ad accounts.</p>
+          <p class="about__p reveal">Guest lecturer and Meta ads mentor at HACA Marketing School. He teaches the same playbook at Tisvia Marketing Academy.</p>
           <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
             Tismin on LinkedIn <Icon name="arrow" />
           </a>
@@ -337,11 +350,11 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
     </section>
 
     <!-- ───────── faq ───────── -->
-    <section class="section section--soft" id="faq">
+    <section class="section" id="faq">
       <div class="wrap faq-wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head">
           <p class="eyebrow">FAQ</p>
-          <h2>Questions business owners ask first.</h2>
+          <h2 class="split">Quick answers.</h2>
         </div>
         <div class="faq reveal">
           {FAQS.map((f) => (
@@ -359,11 +372,8 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
       <div class="wrap contact__inner">
         <div class="contact__copy">
           <p class="hero__eyebrow">Start here</p>
-          <h2>Tell us about your business.</h2>
-          <p class="contact__lede">
-            Four quick answers and WhatsApp opens with everything filled in. We reply with the
-            questions that matter for your account, and what working together would look like.
-          </p>
+          <h2 class="split">Tell us about your business.</h2>
+          <p class="contact__lede">Four quick answers. WhatsApp opens, ready to send.</p>
           <ul class="contact__alt">
             <li><a href={cta} data-cta="agency-contact" target="_blank" rel="noopener"><Icon name="whatsapp" /> Rather just chat? Message us on WhatsApp</a></li>
             <li><a href={`mailto:${CONTACT.email}`} data-cta="agency-contact"><Icon name="mail" /> {CONTACT.email}</a></li>
@@ -385,13 +395,13 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
     <!-- ───────── academy cross-link ───────── -->
     <aside class="xsell" aria-label="Tisvia Marketing Academy">
       <div class="wrap xsell__inner">
-        <p><b>Want to run ads yourself?</b> Tisvia Marketing Academy teaches performance marketing in a 10-day live course.</p>
+        <p><b>Want to run ads yourself?</b> Join our 10-day live Meta ads mentorship program.</p>
         <a class="inline-link" href={SITES.academy}>Visit the academy <Icon name="arrow" /></a>
       </div>
     </aside>
   </main>
 
-  <Footer site="agency" sections={sections} tagline="Performance marketing agency. Meta ads for leads and sales." />
+  <Footer site="agency" sections={sections} tagline="Meta ads agency. Two experts on every account." />
 
   <!-- phone-only: a WhatsApp button that is always one tap away -->
   <a class="dock" href={cta} data-cta="agency-dock" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
@@ -419,17 +429,16 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
     })();
   </script>
 </Layout>
-
 <style>
   /* the agency is dark ink and data; the academy is the bright blue gradient */
-  .bar, .hero, .contact { --ink-bg: #070b1a; --bar-h: 64px; }
+  .bar, .hero, .results, .offer, .contact { --ink-bg: #070b1a; --bar-h: 64px; }
 
   /* ---- bar ---- */
   .bar {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(7, 11, 26, .94);
+    background: #070b1a;
     border-bottom: 1px solid rgba(255, 255, 255, .08);
   }
   @media (min-width: 881px) {
@@ -450,36 +459,38 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   /* ---- hero ---- */
   .hero {
     position: relative;
-    background:
-      radial-gradient(60vmax 40vmax at 85% 0%, rgba(61, 90, 254, .32), transparent 70%),
-      radial-gradient(40vmax 30vmax at 0% 100%, rgba(61, 90, 254, .16), transparent 70%),
-      var(--ink-bg);
+    background: var(--ink-bg);
     color: #fff;
-    padding-block: clamp(56px, 9vw, 112px) clamp(40px, 5vw, 64px);
+    padding-block: clamp(56px, 9vw, 112px) 0;
     overflow: hidden;
     isolation: isolate;
   }
-  /* a quiet grid: graph paper, because this agency is about the numbers */
+  /* graph paper that lights up under the pointer */
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
     background-image:
-      linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
     background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 85%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), #000, transparent 75%);
+    -webkit-mask-image: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), #000, transparent 75%);
   }
+  .hero__orb { position: absolute; z-index: -2; border-radius: 50%; pointer-events: none; }
+  .hero__orb--a { width: 70vmax; height: 70vmax; right: -25vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(61, 90, 254, .42), transparent); }
+  .hero__orb--b { width: 50vmax; height: 50vmax; left: -22vmax; bottom: -26vmax; background: radial-gradient(closest-side, rgba(74, 222, 128, .14), transparent); }
 
   .hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
-    gap: clamp(36px, 6vw, 80px);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(32px, 5vw, 64px);
     align-items: center;
   }
-  @media (max-width: 900px) { .hero__inner { grid-template-columns: 1fr; } }
+  .hero__media :global(.pod--hero) { max-width: none; margin: 0; }
+  .hero__media :global(.pod__play) { box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .12); }
+  @media (max-width: 900px) { .hero__inner { grid-template-columns: 1fr; gap: 28px; } }
 
   .hero__eyebrow {
     display: inline-block;
@@ -492,7 +503,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   }
   .hero h1 {
     color: #fff;
-    font-size: clamp(38px, 6vw, 70px);
+    font-size: clamp(40px, 5.2vw, 70px);
     font-weight: 800;
     letter-spacing: -0.022em;
     line-height: 1.06;
@@ -502,8 +513,8 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   .hero__lede {
     margin-top: clamp(20px, 2.6vw, 28px);
     max-width: 52ch;
-    font-size: clamp(16.5px, 1.8vw, 19px);
-    line-height: 1.65;
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.5;
     color: rgba(255, 255, 255, .8);
   }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 3.4vw, 36px); }
@@ -513,41 +524,53 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   .hero__cta :global(.btn--line:hover) { border-color: #fff; background: rgba(255, 255, 255, .08); }
   .hero__micro { margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, .6); max-width: 50ch; }
 
-  /* ---- proof card ---- */
-  .proof {
-    --spot-c: rgba(140, 160, 255, .14);
-    margin: 0;
-    padding: clamp(22px, 3vw, 30px);
-    border: 1px solid rgba(255, 255, 255, .12);
-    border-radius: 20px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03));
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+  .hero h1 em { background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+  /* floating proof */
+  .floats { margin-top: clamp(36px, 5vw, 56px); list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .float, .float__in, .float__card { height: 100%; }
+  .float__in { display: block; perspective: 900px; animation: bob 6s ease-in-out infinite; }
+  .float__card { display: grid; position: relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .float__in:hover .float__card, .float__in:focus-visible .float__card { transform: rotateY(180deg); }
+  .float__face {
+    grid-area: 1 / 1;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 18px 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: linear-gradient(160deg, #1b2347, #0e1430);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
-  .proof__tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, .7);
+  .float__face--back { position: absolute; inset: 0; padding: 14px 18px; min-width: 0; transform: rotateY(180deg); background: linear-gradient(160deg, #4ade80, #16a34a); border-color: transparent; }
+  .float__face.float__face--back span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #052e16; }
+  .float__face.float__face--back em { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 13px; font-weight: 600; color: #052e16; }
+  .float__face--back em :global(svg) { width: 13px; height: 13px; }
+  .float__live { position: absolute; top: 12px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); animation: live 2s ease-out infinite; }
+  @keyframes live { to { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } }
+  .float b { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: #fff; }
+  .float__face > span { font-size: 13.5px; color: rgba(255, 255, 255, .72); }
+  .f2 .float__face:not(.float__face--back) { background: linear-gradient(160deg, #3d5afe, #2340d9); border-color: transparent; }
+  .f2 .float__in { animation-delay: -2s; }
+  .f3 .float__in { animation-delay: -4s; }
+  .f3 b { color: #4ade80; }
+  .f4 .float__in { animation-delay: -1s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  @media (max-width: 900px) {
+    .floats { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .float__in { animation: none; }
   }
-  .proof__tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .18); }
-  .proof__list { margin-top: 14px; display: grid; }
-  .proof__list li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-  .proof__list li:last-child { border-bottom: 0; }
-  .proof__list b { grid-row: span 2; align-self: center; min-width: 4.2ch; font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: #4ade80; }
-  .proof__s { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.35; }
-  .proof__who { font-size: 13px; color: rgba(255, 255, 255, .6); line-height: 1.35; }
-  .proof__more { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 14px; font-weight: 600; color: #a9bcff; transition: gap .2s ease; }
-  .proof__more:hover { gap: 11px; color: #fff; }
-  .proof__more :global(svg) { width: 14px; height: 14px; }
-  .proof figcaption { margin-top: 16px; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .58); }
 
   /* ---- stats ---- */
   .stats {
-    margin-top: clamp(48px, 7vw, 84px);
+    margin-top: clamp(40px, 6vw, 72px);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     border-top: 1px solid rgba(255, 255, 255, .14);
@@ -555,87 +578,141 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   .stats li { padding: 22px 20px 4px 0; display: flex; flex-direction: column; gap: 4px; }
   .stats b { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
   .stats span { font-size: 13.5px; color: rgba(255, 255, 255, .64); line-height: 1.4; }
-  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
-
-  .ph-strip { padding-block: 20px; }
-
-  /* ---- pains ---- */
-  .pains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  @media (max-width: 1000px) { .pains { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .pains { grid-template-columns: 1fr; } }
-  .pains li { padding: 22px; border: 1px solid var(--line); border-radius: 16px; border-top: 3px solid var(--blue); }
-  .pains h3 { font-size: 17.5px; margin-bottom: 8px; }
-  .pains p { font-size: 15px; line-height: 1.6; }
-
-  /* ---- services ---- */
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  @media (max-width: 960px) { .services { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .services { grid-template-columns: 1fr; } }
-  .svc {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(22px, 2.6vw, 28px);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: #fff;
-    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats li { padding: 18px 12px 14px 0; }
+    .stats li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .1); }
   }
-  .svc:hover, .cs:hover, .pains li:hover, .steps li:hover { border-color: #c7d0ff; box-shadow: 0 14px 34px rgba(35, 64, 217, .08); }
-  .pains li, .cs, .steps li { transition: border-color .2s ease, box-shadow .2s ease; }
-  .svc--lead { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
-  .svc--lead .svc__s { color: var(--blue-deep); }
-  .svc__n { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-deep); }
-  .svc h3 { margin-top: 14px; font-size: 20px; }
-  .svc__s { margin-top: 2px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-  .svc__d { margin-top: 12px; font-size: 15.5px; line-height: 1.6; flex: 1; }
-  .svc__link { margin-top: 18px; display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--blue-deep); transition: gap .2s ease; }
-  .svc__link:hover { gap: 11px; }
-  .svc__link :global(svg) { width: 14px; height: 14px; }
 
-  /* ---- results ---- */
-  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-  @media (max-width: 820px) { .cases { grid-template-columns: 1fr; } }
-  .cs { display: flex; flex-direction: column; padding: clamp(22px, 2.8vw, 30px); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
-  .cs__tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-deep); }
-  .cs__ph { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #b45309; background: #fef3c7; border-radius: 6px; padding: 4px 8px; align-self: flex-start; }
-  .cs h3 { margin-top: 10px; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.2; }
-  .cs__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; }
-  .cs__nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }
-  .cs__nums dd { margin: 0; font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
-  .cs__nums div:first-child dd { color: #15803d; }
-  .cs__nums dt { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
-  .cs__period { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  .cs__shot { display: block; margin-top: 16px; }
-  .cs__shot:hover img { border-color: var(--blue); }
-  .cs__shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-soft); }
-  .cs__note { margin-top: 14px; font-size: 14.5px; line-height: 1.55; }
-  .ph-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  @media (max-width: 860px) { .ph-grid { grid-template-columns: 1fr; } }
+
+  .ticker { margin-top: clamp(36px, 5vw, 56px); border-block: 1px solid rgba(255, 255, 255, .1); padding-block: 16px; }
+  .ticker span { display: inline-flex; align-items: center; gap: 18px; padding-right: 18px; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: rgba(255, 255, 255, .62); }
+  .ticker span::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #3d5afe; }
+
+  .eyebrow--dark { color: #a9bcff; }
+
+  /* ---- results: cards stack as you scroll ---- */
+  .results { background: var(--ink-bg); color: rgba(255, 255, 255, .78); padding-block: var(--sec); scroll-margin-top: 64px; }
+  .results h2, .offer h2 { color: #fff; }
+  .results .lede, .offer .lede { color: rgba(255, 255, 255, .72); }
+  .stack { display: grid; gap: 22px; }
+  .case {
+    --spot-c: rgba(140, 160, 255, .12);
+    position: sticky;
+    top: calc(84px + var(--i) * 18px);
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(24px, 4vw, 56px);
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: linear-gradient(160deg, #121a36, #0b1127 60%);
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, .35);
+  }
+  @media (max-width: 860px) { .case { position: relative; top: 0; grid-template-columns: 1fr; } }
+  /* each card rises, sharpens and lights up as it scrolls in (--p from data-scrub) */
+  .case {
+    --q: min(1, calc(var(--p, 1) * 2.4));
+    scale: calc(.9 + .1 * var(--q));
+    opacity: calc(.35 + .65 * var(--q));
+    transform-origin: 50% 0;
+    will-change: scale, opacity;
+  }
+  .case__meter { display: block; margin-top: 22px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; position: relative; }
+  .case__meter::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #3d5afe, #4ade80); transform-origin: 0 50%; transform: scaleX(var(--q)); }
+  @media (prefers-reduced-motion: reduce) {
+    .case { scale: none; opacity: 1; }
+    .case__meter::after { transform: none; }
+  }
+  @media (max-height: 640px) { .case { position: relative; top: 0; } }
+  .case__tag { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a9bcff; }
+  .case__big { margin-top: 18px; }
+  .case__big b { font-size: clamp(64px, 10vw, 128px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; padding-bottom: .06em; background: linear-gradient(180deg, #fff, #a9bcff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .case h3 { margin-top: 10px; color: #fff; font-size: clamp(20px, 2.4vw, 26px); }
+  .case__line { margin-top: 10px; font-size: 16.5px; color: rgba(255, 255, 255, .74); }
+  .case__label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+  .runs { margin-top: 10px; }
+  .runs li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 15px; }
+  .runs span { color: rgba(255, 255, 255, .74); }
+  .runs b { color: #4ade80; font-weight: 700; }
+  .case__shot { display: block; margin-top: 18px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); }
+  .case__shot img { width: 100%; height: auto; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+  .case__shot:hover img { transform: scale(1.03); }
+  .results__note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }
+  .results__more { margin-top: 30px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; color: rgba(255, 255, 255, .74); letter-spacing: -0.01em; }
+  .results__more b { color: #fff; }
+
+  .nudge { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: clamp(20px, 3vw, 28px) clamp(22px, 3vw, 32px); border-radius: 20px; background: linear-gradient(135deg, #3d5afe, #2340d9); color: rgba(255, 255, 255, .9); font-size: clamp(16.5px, 1.9vw, 19px); }
+  .nudge b { color: #fff; }
+  .nudge :global(.btn--solid) { background: #fff; color: var(--ink); flex: none; }
+  .nudge :global(.btn--solid:hover) { background: #e8ecff; }
+
+  /* ---- pricing ---- */
+  .offer {
+    position: relative;
+    background:
+      radial-gradient(60vmax 40vmax at 50% 0%, rgba(61, 90, 254, .3), transparent 70%),
+      var(--ink-bg);
+    color: rgba(255, 255, 255, .78);
+    padding-block: var(--sec);
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    scroll-margin-top: 64px;
+  }
+  .offer h2 { font-size: clamp(36px, 6vw, 72px); }
+  .offer h2 em { font-style: normal; color: #4ade80; }
+  .versus { display: grid; grid-template-columns: 1fr auto 1.2fr; align-items: center; gap: clamp(14px, 3vw, 32px); max-width: 900px; margin-inline: auto; }
+  @media (max-width: 720px) { .versus { grid-template-columns: 1fr; } .vs__or { justify-self: center; } }
+  .vs { padding: clamp(22px, 3vw, 34px); border-radius: 24px; text-align: center; }
+  .vs--them { border: 1px dashed rgba(255, 255, 255, .22); }
+  .vs--them .vs__n { color: rgba(255, 255, 255, .62); }
+  .vs--us { --spot-c: rgba(255, 255, 255, .16); background: linear-gradient(160deg, #3d5afe, #2340d9); box-shadow: 0 30px 80px rgba(61, 90, 254, .35); color: #fff; }
+  .vs__k { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .vs--us .vs__k { color: #fff; }
+  .vs__n { margin-top: 8px; font-size: clamp(40px, 6vw, 68px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .vs__per { margin-top: 8px; font-size: 15.5px; }
+  .vs--us .vs__per { color: rgba(255, 255, 255, .9); }
+  .vs__or { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: rgba(255, 255, 255, .6); }
+
+  .roles { margin: clamp(40px, 6vw, 64px) auto 0; max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .roles { grid-template-columns: 1fr; } }
+  .role { --spot-c: rgba(140, 160, 255, .14); padding: clamp(22px, 3vw, 32px); border-radius: 22px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); transition: border-color .25s ease, transform .25s ease; }
+  .role:hover { border-color: rgba(169, 188, 255, .5); transform: translateY(-4px); }
+  .role__n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; }
+  .role h3 { margin-top: 16px; color: #fff; font-size: 21px; }
+  .role ul { margin-top: 14px; display: grid; gap: 10px; }
+  .role li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15.5px; line-height: 1.5; }
+  .role li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: #4ade80; }
+  .fine { margin: 28px auto 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: 14px; color: rgba(255, 255, 255, .64); }
+  .fine li::before { content: '· '; color: #a9bcff; }
+  .offer__audit { max-width: 1000px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+  .offer__clip p { margin-top: 10px; text-align: center; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  @media (max-width: 860px) { .offer__audit { grid-template-columns: 1fr; } .offer__clip { width: min(100%, 300px); margin-inline: auto; } }
+  .offer__cta { margin-top: 32px; display: flex; justify-content: center; }
+  .offer__cta :global(.btn--solid), .hero__cta :global(.btn--solid) { background: #fff; color: var(--ink); }
+  .offer__cta :global(.btn--solid:hover) { background: #e8ecff; }
+
+  .journey__cta { margin-top: clamp(32px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .journey__cta span { font-size: 15px; color: var(--muted); }
+
+  /* ---- journey: the line fills as you scroll ---- */
+  .journey { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding-top: 8px; --p: 0; }
+  .journey::before, .journey::after { content: ''; position: absolute; left: 20px; right: calc((100% - 70px) / 6 - 20px); top: 27px; height: 3px; border-radius: 3px; background: var(--line); }
+  .journey::after { background: linear-gradient(90deg, var(--blue), #4ade80); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+  .journey li { position: relative; z-index: 1; }
+  .journey__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 2px solid var(--line-strong); color: var(--ink); font-weight: 800; font-size: 15px; transition: background-color .35s ease, border-color .35s ease, color .35s ease, transform .35s ease; }
+  .journey h3 { margin-top: 16px; font-size: 18px; }
+  .journey p { margin-top: 6px; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .journey { grid-template-columns: 1fr; gap: 22px; padding-left: 58px; }
+    .journey::before, .journey::after { left: 19px; right: auto; top: 8px; bottom: 8px; width: 3px; height: auto; }
+    .journey::after { transform: scaleY(var(--p)); transform-origin: 50% 0; }
+    .journey__n { position: absolute; left: -58px; top: 0; }
+    .journey h3 { margin-top: 6px; }
+  }
 
   .inline-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; font-size: 15px; font-weight: 600; color: var(--blue-deep); transition: gap .2s ease; }
   .inline-link :global(svg) { width: 15px; height: 15px; }
   .inline-link:hover { gap: 11px; }
-
-  /* ---- process ---- */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
-  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
-  .steps li { position: relative; padding: 24px 22px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
-  .steps__n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; }
-  .steps h3 { margin-top: 16px; font-size: 18.5px; }
-  .steps li:hover .steps__n { transform: scale(1.12); }
-  .steps__n { transition: transform .25s ease; }
-  .steps p { margin-top: 8px; font-size: 15px; line-height: 1.6; }
-
-  .terms { margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 18px; }
-  .terms h3 { font-size: 20px; }
-  .terms ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px; }
-  @media (max-width: 960px) { .terms ul { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .terms ul { grid-template-columns: 1fr; } }
-  .terms li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15px; line-height: 1.5; }
-  .terms li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: var(--blue); }
-  .terms b { display: block; color: var(--ink); }
-  .terms span { color: var(--body); }
 
   /* ---- about ---- */
   .about { display: grid; grid-template-columns: 380px 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
@@ -643,7 +720,9 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   .about__photo img { width: 100%; height: auto; border-radius: 20px; background: var(--bg-soft); }
   .about h2 { font-size: clamp(28px, 3.6vw, 40px); }
   .about .lede { margin-top: 18px; max-width: 52ch; }
-  .about__p { margin: 16px 0 20px; max-width: 58ch; }
+  .about__p { margin: 12px 0 20px; max-width: 58ch; }
+
+  .about__photo { overflow: hidden; border-radius: 20px; }
 
   /* ---- faq ---- */
   .faq-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
@@ -719,4 +798,10 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
     .bar__cta span { display: none; }
     .bar__cta { width: 46px; padding: 0; }
   }
+
+  /* a step lights up as the line reaches it (--p from the scroll, --k per step) */
+  .journey li { --on: clamp(0, calc((var(--p) - var(--k)) * 12 + .2), 1); }
+  .journey__n { isolation: isolate; position: relative; color: color-mix(in srgb, #fff calc(var(--on) * 100%), var(--ink)); border-color: color-mix(in srgb, var(--blue) calc(var(--on) * 100%), var(--line-strong)); }
+  .journey__n::before { content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: 50%; background: var(--blue); opacity: var(--on); transform: scale(calc(.6 + var(--on) * .4)); }
+  @media (max-width: 900px) { .journey__n { position: absolute; } }
 </style>

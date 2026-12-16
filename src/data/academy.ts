@@ -1,47 +1,100 @@
 /**
- * Academy page content.
+ * Academy page content. Always "10-day live Meta ads mentorship program",
+ * never "course": mentor and mentee, not tutor and student (owner, 16 Dec 2026).
  *
  * The page is deliberately short: every block is a few lines. Keep it that way
  * when editing — long copy is a regression here, not an improvement.
  *
  * Legal qualifiers in this file are deliberate and must survive edits:
  *  - live ad spend is separate from the fee,
- *  - the certificate is conditional on assignments and assessment,
+ *  - the certificate is conditional on completing the program,
  *  - post-programme support is *proposed*, not promised,
  *  - no result, income or placement is guaranteed.
  */
 
-/** The ten days, one line each. This is the syllabus the page shows. */
-export const DAYS = [
-  { n: '01', t: 'Meta ads and the funnel' },
-  { n: '02', t: 'Business Manager and tracking' },
-  { n: '03', t: 'Objectives and audiences' },
-  { n: '04', t: 'Creative and ad copy' },
-  { n: '05', t: 'Lead gen and WhatsApp' },
-  { n: '06', t: 'Sales and e-commerce' },
-  { n: '07', t: 'Live campaign launch' },
-  { n: '08', t: 'Performance and optimisation' },
-  { n: '09', t: 'Scaling strategies' },
-  { n: '10', t: 'Campaign audit and career' },
+/**
+ * What you learn, in stages (owner, 16 Dec 2026: rearrange the curriculum
+ * around Meta's AI systems and connecting Claude with Meta). One line each.
+ * The order of days inside the 10 days is the owner's program PDF; until that
+ * is matched, the page shows stages, not day numbers.
+ *   Andromeda  Meta's ad retrieval engine (the owner teaches it as Andromeda 2.0).
+ *   GEM        Meta's Generative Ads Recommendation Model.
+ *   Lattice    Meta's unified ads ranking model architecture.
+ *   Claude     Meta's official ads AI connector (MCP) works with Claude.
+ */
+export const MODULES = [
+  {
+    k: 'base',
+    t: 'Foundations',
+    tag: 'Most owners miss this',
+    items: [
+      'Meta ads and the sales funnel',
+      'Meta Business Portfolio: who really owns your ad account',
+      'Getting access back from an agency, the right way',
+      'Pixel and Conversions API',
+    ],
+  },
+  {
+    k: 'ai',
+    t: "Inside Meta's AI",
+    tag: 'The new rules',
+    items: [
+      'Andromeda 2.0: how Meta picks which ad each person sees',
+      "Meta GEM: the generative ads model, and why creative is the new targeting",
+      'Meta Lattice: how Meta ranks ads and learns from every result',
+    ],
+  },
+  {
+    k: 'build',
+    t: 'Build campaigns',
+    tag: 'Set up right, built properly',
+    items: ['Campaign setup done properly, step by step', 'Objectives and broad audiences', 'Creative and copy the algorithm can work with', 'Lead generation and WhatsApp', 'Sales and e-commerce'],
+  },
+  {
+    k: 'live',
+    t: 'Launch and scale',
+    tag: 'Where most marketers fail',
+    items: ['Launch a live campaign', 'Read the numbers and optimise', 'Scale what works, without breaking it'],
+  },
+  {
+    k: 'claude',
+    t: 'Claude with Meta',
+    tag: 'Built live, from scratch',
+    items: [
+      'Screen shared, step by step: connect the Meta Ads MCP to Claude',
+      'Link it to your ad account and set it up from zero',
+      'Automate audits, reports and next steps',
+    ],
+  },
+  {
+    k: 'career',
+    t: 'Audit and career',
+    tag: 'Audit any account, plan your path',
+    items: [
+      'Businesses need audits: find what is wasting their money',
+      'Marketers running campaigns need audits too: check your own accounts',
+      'New to marketing or switching careers: your options, from clients to a job to your own brand',
+    ],
+  },
 ] as const;
-
-
-
 
 export const INCLUDED = [
   '10 live sessions, 2 hours a day',
   '20 hours of live Ads Manager training',
-  '10 assignments with individual feedback',
   'Recordings, case studies, templates and checklists',
-  'A final campaign project and a Certificate of Completion',
+  'A Certificate of Completion',
 ];
 
-/** Who the course is for, from the FAQ answer. One line each. */
+/**
+ * Who the program is for, in the owner's order of priority (16 Dec 2026):
+ * business owners first, then marketers upskilling, newcomers and career
+ * switchers. One line each, no promises of income or jobs.
+ */
 export const AUDIENCE = [
-  { t: 'Beginners', d: 'No experience needed. It starts at zero.' },
-  { t: 'Freelancers', d: 'Add paid ads to the services you can sell.' },
-  { t: 'Business owners', d: 'Run your own ads, or judge the people who do.' },
-  { t: 'Working marketers', d: 'Move from boosting posts to running campaigns on numbers.' },
+  { t: 'Business owners', d: 'Stop guessing. Know exactly what your ads, or your agency, should be doing.' },
+  { t: 'Marketers', d: 'Get ahead on Meta’s AI and Claude with Meta before the rest catch up.' },
+  { t: 'Newcomers', d: 'Start at zero. Finish running live campaigns.' },
+  { t: 'Career switchers', d: 'Every business needs Meta ads. Build a new career on a skill in demand.' },
 ] as const;
 
 /**
@@ -61,7 +114,7 @@ export const ENQUIRY_FIELDS = [
     label: 'I am a',
     type: 'choice',
     required: true,
-    options: ['Student', 'Freelancer', 'Business owner', 'Working marketer', 'Other'],
+    options: ['Business owner', 'Marketer', 'New to marketing', 'Switching careers', 'Other'],
   },
   {
     name: 'batch',
@@ -76,11 +129,11 @@ export const ENQUIRY_FIELDS = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Do I need any experience?',
-    a: 'No. It starts at zero and ends with live campaigns. Beginners, freelancers, business owners and working marketers all sit in the same room.',
+    a: 'No. It starts at zero and ends with live campaigns. Business owners, marketers, newcomers and career switchers learn side by side.',
   },
   {
     q: 'Are the sessions live?',
-    a: 'Yes. Ten live online sessions, two hours each, with Ads Manager on screen. Every session is recorded and the recordings are yours.',
+    a: 'Yes. Ten live sessions on Google Meet, two hours each, with Ads Manager on screen. Every session is recorded and the recordings are yours.',
   },
   {
     q: 'What language are they in?',
@@ -88,24 +141,29 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Will I run real ads?',
-    a: 'You build and launch campaigns in class. Any live advertising spend is separate from the programme fee.',
+    a: 'Yes, you build and launch campaigns during the program. Live ad spend is separate from the fee.',
+  },
+  {
+    q: 'How do I pay?',
+    a: 'One single payment, by bank transfer, UPI or card. There is no EMI or instalment option.',
   },
   {
     q: 'When does the next batch start?',
-    a: 'Message us on WhatsApp for the next start date and the session times.',
+    a: 'Message us on WhatsApp for the next start date and session times. Seats in each batch are limited.',
   },
   {
     q: 'Do I get a certificate?',
-    a: 'A Certificate of Completion from Tisvia Marketing Academy, once the assignments and the final assessment are done.',
+    a: 'A Certificate of Completion from Tisvia Marketing Academy, once you complete the program.',
   },
   {
     q: 'Are results guaranteed?',
-    a: 'No. You get training, practice and feedback. Campaign performance, income and clients depend on your own execution.',
+    a: 'No. You get mentoring, practice and feedback. Campaign performance, income and clients depend on your own execution.',
   },
 ];
 
 /** Enrolment terms. Morning and evening batches exist but are not published yet. */
 export const ENROLMENT = {
+  pay: 'One single payment by bank transfer, UPI or card. No EMI or instalments.',
   fee: '₹9,999',
   feeUnit: 'per person',
   feeAmount: '9999',
@@ -116,7 +174,7 @@ export const MENTOR_STATS = [
   { n: '4+', s: 'Years on live accounts' },
   { n: '100+', s: 'Clients worked with' },
   { n: '₹10 Cr', s: 'Ad spend managed, up to' },
-  { n: '100+', s: 'Students trained' },
+  { n: '100+', s: 'People mentored' },
 ] as const;
 
 /**
@@ -132,7 +190,7 @@ export const TESTIMONIALS = [
     alt: 'LinkedIn message from a performance marketing student: "I am one of your performance marketing student from HACA, your classes are interesting and happy to to learn from you."',
     // This student studied with the mentor at HACA, another institute, not
     // at Tisvia Marketing Academy. The caption has to say so.
-    cap: 'A student from the mentor’s classes at HACA (another institute), on LinkedIn.',
+    cap: 'A student from the mentor’s Meta ads classes at HACA Marketing School, on LinkedIn.',
   },
   {
     src: '/t/t2',
@@ -150,3 +208,17 @@ export const TESTIMONIALS = [
     cap: 'A student, after trying a creative the mentor suggested.',
   },
 ] as const;
+
+/**
+ * Mentee testimonials. The owner confirmed (16 Dec 2026) that every mentee
+ * consented to these words. Published only once `who` holds the name the
+ * owner gives; previews show the number so names can be matched.
+ */
+export const MENTEE_QUOTES: { n: number; quote: string; who: string; role: string }[] = [
+  { n: 6, quote: 'I started with zero Ads Manager experience. By day ten I had launched my own live campaign.', who: 'Joshua Vijayan', role: 'Newcomer' },
+  { n: 7, quote: 'As a business owner, I finally know what my agency should be doing, and what to ask them.', who: 'Anees Fithan', role: 'Business owner' },
+  { n: 8, quote: 'The sessions on Andromeda and GEM changed how I plan creatives. Nobody else was teaching this.', who: 'Sandra', role: 'Marketer' },
+  { n: 9, quote: 'Connecting Claude to my Meta ad account changed how I do audits and reports.', who: 'Shabin', role: 'Marketer' },
+  { n: 10, quote: 'One creative change from my mentor took my cost per result from ₹23 to ₹7.', who: 'Afrin Sulthana', role: 'Mentee' },
+  { n: 11, quote: 'Live sessions, feedback on my own campaigns, and a mentor who actually runs ads every day.', who: 'Rida', role: 'Career switcher' },
+];

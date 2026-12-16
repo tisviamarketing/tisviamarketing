@@ -38,9 +38,27 @@ it is an exact string match.
 Agency copy lives in `src/data/agency.ts`, academy copy in
 `src/data/academy.ts`, contact details and build flags in `src/data/site.ts`.
 
-The agency page is a full landing page (services, a client result, process,
-founder, FAQ, enquiry form). Its facts come only from the policies, the
-academy page and the client screenshots — see the header of `agency.ts`.
+The agency page (owner's brief, 16 Dec 2026: one-line copy, few sections,
+a "wow" on every scroll) runs: hero, four anonymous case studies with the
+campaigns behind each, the ₹25,000 two-person plan, the six-step journey,
+founder, FAQ, enquiry form. Facts come only from the owner, the policies
+and the client screenshots; see the header of `agency.ts`. Never write
+"24/7" for the ads manager: it is working hours.
+
+Academy naming: always "10-day live Meta ads mentorship program", never
+"course" (mentor and mentee). Sessions run on Google Meet. Payment is one
+single payment by bank transfer, UPI or card, with no EMI.
+
+Testimonials: `CLIENT_QUOTES` in `agency.ts` holds only words a client has
+approved; the section is hidden while it is empty.
+
+The academy curriculum is `MODULES` in `academy.ts`, in stages (including
+Meta's Andromeda, GEM and Lattice, and Claude with Meta). Match it to the
+owner's course PDF before adding day numbers.
+
+Motion lives in `Interact.astro` (word reveals, parallax, cursor ring,
+scroll-scrubbed lines, count-ups). It all switches off under reduced motion,
+and the pointer effects only run with a mouse or trackpad.
 
 ### Placeholders
 Content the owner still has to send is wrapped in `Placeholder.astro` or
@@ -82,7 +100,8 @@ regression here.
 Legal qualifiers are deliberate and must survive edits:
 - Ad spend is *"up to ₹10 crore managed"*.
 - Live advertising spend is **separate from the programme fee**.
-- The certificate is conditional on assignments and assessment.
+- The certificate is conditional on completing the program (no assignments
+  or final project since 16 Dec 2026, owner's decision).
 - Post-programme support is *proposed*, not promised.
 - No campaign result, income or client is guaranteed.
 
@@ -169,7 +188,7 @@ before day 1, none once the first session is delivered, one free transfer with
 
 Legal qualifiers sit under the academy price box, in the FAQ and in
 `/terms/` — live ad spend is separate from the fee, and the certificate is
-conditional on the assignments and the final assessment.
+conditional on completing the program.
 
 ## Accessibility rules that are load-bearing
 - `--muted` is `#6b7284`: 4.81:1 on white and 4.53:1 on `--bg-soft`. The old
@@ -202,3 +221,14 @@ npm install
 npm run dev      # http://localhost:4321/main/  and  /academy/
 npm run build
 ```
+
+## Round 4 (16 Dec 2026)
+
+- The founder pill is gone from both heroes. The HACA podcast sits in both heroes instead (`PODCAST` in `src/data/site.ts`). Set `PODCAST.start` to the second where Tismin (left of frame) starts speaking. Nothing loads from YouTube until someone presses play.
+- Hero result cards flip to a short back: the sector and "See campaign". Keep the back to a few words so it never crops on phones.
+
+## Round 5 (16 Dec 2026)
+
+- Heroes: text left, podcast right on desktop; stacked on phones. Agency result cards sit in a row under the hero.
+- Self-hosted videos in `public/v/` (H.264 720x1280, 30 fps, faststart, with a .webp poster), shown by `Clip.astro`. Only posters load with the page; a video downloads when tapped. `founder` (8 s) plays muted on a loop while on screen and restarts with sound on tap; `audit` (agency ₹1,999 audit section) and `mentor` (academy Mentor section) are tap to play. Re-encode new clips the same way (ffmpeg libx264 crf 26 to 27, maxrate 1600k, aac 96k, +faststart). Never ship HEVC: Chrome on many phones can't play it.
+- The Instagram reels, the founder story block and the founder pill were removed at the owner's request.

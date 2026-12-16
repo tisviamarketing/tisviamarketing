@@ -273,7 +273,7 @@ const floats = [
           <span class="vs__or" aria-hidden="true">vs</span>
           <div class="vs vs--us tilt spot">
             <p class="vs__k">Tisvia Marketing</p>
-            <p class="vs__was">Agencies typically charge <s>{OFFER.agency}</s></p>
+            <p class="vs__was">Agencies typically charge <b>{OFFER.agency}</b></p>
             <p class="vs__n"><span data-count={OFFER.agency.replace(/\D/g, '')}>{OFFER.price}</span></p>
             <p class="vs__per">{OFFER.per}, for <b>two specialists</b></p>
           </div>
@@ -668,7 +668,7 @@ const floats = [
   .vs { padding: clamp(22px, 3vw, 34px); border-radius: 24px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
   .vs__or { align-self: center; }
   .vs__was { margin-top: 10px; font-size: 14.5px; color: rgba(255, 255, 255, .85); }
-  .vs__was s { text-decoration-thickness: 2px; font-weight: 700; }
+  .vs__was b { font-weight: 700; }
   .vs--them { border: 1px dashed rgba(255, 255, 255, .22); }
   .vs--them .vs__n { color: rgba(255, 255, 255, .62); }
   .vs--us { --spot-c: rgba(255, 255, 255, .16); background: linear-gradient(160deg, #3d5afe, #2340d9); box-shadow: 0 30px 80px rgba(61, 90, 254, .35); color: #fff; }

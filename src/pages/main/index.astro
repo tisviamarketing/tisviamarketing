@@ -16,7 +16,7 @@ import Placeholder from '../../components/Placeholder.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
-  CASE, CASES, CLIENTS, ENQUIRY_FIELDS, FAQS, NAMES_CONFIRMED, PAINS, PROCESS, SERVICES, STATS, TERMS,
+  CASE, CASES, ENQUIRY_FIELDS, FAQS, PAINS, PROCESS, SERVICES, STATS, TERMS,
 } from '../../data/agency';
 
 const title = 'Tisvia Marketing — Performance Marketing Agency in Kerala';
@@ -88,8 +88,8 @@ const schema = [
   },
 ];
 
-// who a result is credited to: the client once names are confirmed, else the sector
-const who = (c: (typeof CASES)[number]) => (NAMES_CONFIRMED ? c.client : c.sector);
+// clients stay anonymous: a result is credited to its sector
+const who = (c: (typeof CASES)[number]) => c.sector;
 const heroCases = [CASES[0], CASES[1], CASES[3]];
 ---
 
@@ -167,18 +167,6 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
       </div>
     </section>
 
-    {NAMES_CONFIRMED ? (
-      <div class="clients">
-        <div class="wrap clients__inner">
-          <span>Brands we run Meta ads for</span>
-          <ul>{CLIENTS.map((c) => <li>{c}</li>)}</ul>
-        </div>
-      </div>
-    ) : SHOW_PLACEHOLDERS && (
-      <div class="wrap ph-strip">
-        <Placeholder label={`Client list: ${CLIENTS.join(' · ')}`} need="Confirm the exact spelling and that each client can be named. Then they appear here and on their case studies. Also send your Google rating and review count." />
-      </div>
-    )}
 
     <!-- ───────── pains ───────── -->
     <section class="section" id="why">
@@ -249,7 +237,6 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           {CASES.map((c) => (
             <article class="cs reveal">
               <p class="cs__tag">{who(c)} · {c.goal}</p>
-              {!NAMES_CONFIRMED && SHOW_PLACEHOLDERS && <p class="cs__ph">Preview only — client: {c.client}? Confirm the match and naming.</p>}
               <h3>{c.headline}</h3>
               <dl class="cs__nums">
                 {c.stats.map((x) => (
@@ -293,7 +280,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
 
         {SHOW_PLACEHOLDERS && (
           <div style="margin-top:24px">
-            <Placeholder label="Client testimonials" need="2–4 quotes or screenshots from business owners (e.g. Henzocare, Woodova), with name, business and permission." />
+            <Placeholder label="Client testimonials" need="2–4 quotes or screenshots from business owners. They can be anonymous (e.g. 'Owner, skincare brand, Kerala')." />
           </div>
         )}
       </div>

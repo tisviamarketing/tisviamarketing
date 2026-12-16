@@ -86,7 +86,10 @@ Legal qualifiers are deliberate and must survive edits:
 - No campaign result, income or client is guaranteed.
 
 The message screenshots in `public/t/` are cropped and redacted: a student's
-phone number is blurred in `t2`. Do not re-crop from the originals on the
+phone number is blurred in `t2`, and the client's name is blurred in `t3`.
+Clients are kept anonymous on both sites (owner's decision, Dec 2026): the
+case studies in `src/data/agency.ts` and the crops in `public/r/` name the
+sector only. Never add a client name, logo or identifying ad name. Do not re-crop from the originals on the
 client's machine without redacting again.
 
 ## Still needed before this is advertised

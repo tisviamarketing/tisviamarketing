@@ -187,21 +187,13 @@ export const ENQUIRY_FIELDS = [
 ] as const;
 
 /**
- * Client names. Shown, and matched to the results below, only once the owner
- * confirms the spelling and that each client may be named. Until then
- * production shows the sector instead, and previews show the names for review.
- */
-export const NAMES_CONFIRMED = false;
-export const CLIENTS = ['Henzocare', 'Race Grid Kochi', 'Woodova', 'Topper Car Care'] as const;
-
-/**
  * Case studies, read straight off Meta Ads Manager screenshots the owner sent
- * (16 Dec 2026). Only figures visible in the screenshots are used. The
- * `client` match is inferred from the products and still needs confirming.
+ * (16 Dec 2026). Only figures visible in the screenshots are used.
+ * Clients stay anonymous (owner's decision, 16 Dec 2026): describe each by
+ * sector only, never by name, here or in the screenshots.
  */
 export const CASES = [
   {
-    client: 'Henzocare',
     sector: 'Hair and skincare brand',
     goal: 'Online sales',
     headline: '1,014 online sales in three months',
@@ -215,7 +207,6 @@ export const CASES = [
     img: { src: '/r/r1', w: 900, h: 402, alt: 'Meta Ads Manager performance overview: 1,014 website purchases at ₹93.67 per purchase, ₹94,982.12 spent between 2 June and 29 August 2026.' },
   },
   {
-    client: 'Topper Car Care',
     sector: 'Car care accessories',
     goal: 'Online sales',
     headline: '9x return on ad spend',
@@ -229,7 +220,6 @@ export const CASES = [
     img: { src: '/r/r2', w: 900, h: 318, alt: 'Meta Ads Manager results: 99 website purchases at ₹60.25 each, ₹5,964.74 spent, purchase ROAS 9.00, 77,030 people reached.' },
   },
   {
-    client: 'Woodova',
     sector: 'Home and kitchen products',
     goal: 'Online sales',
     headline: '105 sales in 30 days at 4.46x ROAS',
@@ -243,7 +233,6 @@ export const CASES = [
     img: { src: '/r/r3', w: 900, h: 661, alt: 'Meta Ads Manager performance overview: 105 website purchases, ₹11,858.97 spent, purchase ROAS 4.46, between 2 September and 1 October 2026.' },
   },
   {
-    client: 'Race Grid Kochi',
     sector: 'Local business, Kochi',
     goal: 'WhatsApp enquiries',
     headline: '500 WhatsApp enquiries at ₹11.88 each',

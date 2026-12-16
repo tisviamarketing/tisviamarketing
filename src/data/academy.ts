@@ -174,7 +174,7 @@ export const TESTIMONIALS = [
     alt: 'LinkedIn message from a performance marketing student: "I am one of your performance marketing student from HACA, your classes are interesting and happy to to learn from you."',
     // This student studied with the mentor at HACA, another institute, not
     // at Tisvia Marketing Academy. The caption has to say so.
-    cap: 'A student from the mentor’s classes at HACA (another institute), on LinkedIn.',
+    cap: 'A student from the mentor’s Meta ads classes at HACA Marketing School, on LinkedIn.',
   },
   {
     src: '/t/t2',
@@ -199,10 +199,10 @@ export const TESTIMONIALS = [
  * owner gives; previews show the number so names can be matched.
  */
 export const MENTEE_QUOTES: { n: number; quote: string; who: string; role: string }[] = [
-  { n: 6, quote: 'I started with zero Ads Manager experience. By day ten I had launched my own live campaign.', who: '', role: 'Newcomer' },
-  { n: 7, quote: 'As a business owner, I finally know what my agency should be doing, and what to ask them.', who: '', role: 'Business owner' },
-  { n: 8, quote: 'The sessions on Andromeda and GEM changed how I plan creatives. Nobody else was teaching this.', who: '', role: 'Marketer' },
-  { n: 9, quote: 'Connecting Claude to my Meta ad account changed how I do audits and reports.', who: '', role: 'Marketer' },
-  { n: 10, quote: 'One creative change from my mentor took my cost per result from ₹23 to ₹7.', who: '', role: 'Mentee' },
-  { n: 11, quote: 'Live sessions, feedback on every assignment, and a mentor who actually runs ads every day.', who: '', role: 'Career switcher' },
+  { n: 6, quote: 'I started with zero Ads Manager experience. By day ten I had launched my own live campaign.', who: 'Joshua Vijayan', role: 'Newcomer' },
+  { n: 7, quote: 'As a business owner, I finally know what my agency should be doing, and what to ask them.', who: 'Anees Fithan', role: 'Business owner' },
+  { n: 8, quote: 'The sessions on Andromeda and GEM changed how I plan creatives. Nobody else was teaching this.', who: 'Sandra', role: 'Marketer' },
+  { n: 9, quote: 'Connecting Claude to my Meta ad account changed how I do audits and reports.', who: 'Shabin', role: 'Marketer' },
+  { n: 10, quote: 'One creative change from my mentor took my cost per result from ₹23 to ₹7.', who: 'Afrin Sulthana', role: 'Mentee' },
+  { n: 11, quote: 'Live sessions, feedback on every assignment, and a mentor who actually runs ads every day.', who: 'Rida', role: 'Career switcher' },
 ];

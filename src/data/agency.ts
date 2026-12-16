@@ -127,7 +127,8 @@ export const ENQUIRY_FIELDS = [
  * lists the campaigns behind it (the owner asked for the campaign types to be
  * shown: broad, retargeting, product combos, WhatsApp).
  * Clients stay anonymous (owner's decision, 16 Dec 2026): describe each by
- * sector only, never by name, here or in the screenshots.
+ * sector only on the case cards and never in the screenshots. Named
+ * testimonials (owner's choice, 16 Dec 2026) are the only place names appear.
  */
 export const CASES = [
   {
@@ -209,9 +210,9 @@ export const AUDIT = {
  * with its number so the owner can match names to quotes.
  */
 export const CLIENT_QUOTES: { n: number; quote: string; who: string; role: string }[] = [
-  { n: 1, quote: 'Over a thousand online sales from one broad campaign in three months. They knew when to scale and when to switch an ad off.', who: '', role: 'Hair and skincare brand' },
-  { n: 2, quote: 'Our 5-in-1 combo returned 9x on ad spend, and every product campaign made back far more than it cost.', who: '', role: 'Car care accessories brand' },
-  { n: 3, quote: '105 sales in 30 days from one product. The WhatsApp campaign brought us chats for under ₹5 each.', who: '', role: 'Home and kitchen brand' },
-  { n: 4, quote: 'Five hundred people messaged us on WhatsApp, at under ₹12 a chat. Real customers, right here in Kochi.', who: '', role: 'Local business, Kochi' },
-  { n: 5, quote: 'Having an ads manager and a creative strategist on our account meant we always knew what to make next.', who: '', role: 'Client' },
+  { n: 1, quote: 'Over a thousand online sales from one broad campaign in three months. They knew when to scale and when to switch an ad off.', who: 'Badusha', role: 'Owner, Henzo Care' },
+  { n: 2, quote: 'Our 5-in-1 combo returned 9x on ad spend, and every product campaign made back far more than it cost.', who: 'Althaf', role: 'Owner, Topper Car Care' },
+  { n: 3, quote: '105 sales in 30 days from one product. The WhatsApp campaign brought us chats for under ₹5 each.', who: 'Ashique', role: 'Owner, Woodova' },
+  { n: 4, quote: 'Five hundred people messaged us on WhatsApp, at under ₹12 a chat. Real customers, right here in Kochi.', who: 'Kiran', role: 'Race Grid Kochi' },
+  { n: 5, quote: 'Having an ads manager and a creative strategist on our account meant we always knew what to make next.', who: 'Sahal', role: 'Owner, Solinify' },
 ];

@@ -3,21 +3,17 @@
  * The ₹1,999 Meta ad account audit and growth consultation, on both sites.
  */
 import Icon from './Icon.astro';
-import { wa, SHOW_PLACEHOLDERS } from '../data/site';
+import { wa } from '../data/site';
 import { AUDIT } from '../data/agency';
 
 interface Props { dark?: boolean; cta: string; lead?: string }
-const showRegular = AUDIT.regularConfirmed || SHOW_PLACEHOLDERS;
 const { dark = false, cta, lead = 'Not ready for monthly management? Start here' } = Astro.props;
 ---
 <div class:list={['audit reveal', { 'audit--dark': dark }]}>
   <div class="audit__head">
     <p class="audit__lead">{lead}</p>
     <h3>Meta ad account audit and growth consultation</h3>
-    <p class="audit__price">
-      {showRegular && <s class="audit__was" aria-label={`Regular price ${AUDIT.regular}`}>{AUDIT.regular}</s>}
-      <b data-count={showRegular ? AUDIT.regular.replace(/\D/g, '') : undefined}>{AUDIT.price}</b><span>one time</span>
-    </p>
+    <p class="audit__price"><b data-count>{AUDIT.price}</b><span>one time</span></p>
     <a class="btn btn--solid magnet" href={wa(AUDIT.msg)} data-cta={cta} target="_blank" rel="noopener">
       <Icon name="whatsapp" /> Book the audit
     </a>
@@ -63,8 +59,6 @@ const { dark = false, cta, lead = 'Not ready for monthly management? Start here'
 
   .audit--dark { --spot-c: rgba(140, 160, 255, .12); border-color: rgba(255, 255, 255, .14); background: linear-gradient(160deg, rgba(61, 90, 254, .2), rgba(255, 255, 255, .03) 60%); }
   .audit--dark .audit__lead { color: #a9bcff; }
-  .audit__was { display: block; font-size: 18px; font-weight: 600; color: var(--muted); text-decoration-thickness: 2px; margin-bottom: 2px; }
-  .audit--dark .audit__was { color: rgba(255, 255, 255, .55); }
   .audit--dark h3, .audit--dark .audit__price b, .audit--dark .audit__core li { color: #fff; }
   .audit--dark .audit__price span, .audit--dark .audit__k { color: rgba(255, 255, 255, .64); }
   .audit--dark .audit__extra li { color: rgba(255, 255, 255, .78); }

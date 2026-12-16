@@ -33,6 +33,8 @@ export const OFFER = {
   priceAmount: '25000',
   per: 'a month',
   hire: '₹35,000+',
+  /** What agencies typically charge for the same service (owner, 16 Dec 2026). The price counts down from it. */
+  agency: '₹65,000',
 } as const;
 
 export const ROLES = [
@@ -198,14 +200,6 @@ export const TICKER = [
 export const AUDIT = {
   price: '₹1,999',
   priceAmount: '1999',
-  /**
-   * The audit's regular price, shown struck through with the price counting
-   * down from it. Publish it only if it is a price the audit really sells at:
-   * set `regularConfirmed` to true once the owner confirms. Until then it shows
-   * on previews only.
-   */
-  regular: '₹4,999',
-  regularConfirmed: false,
   core: [
     'A one-to-one growth consultation on Google Meet',
     'A report with an action plan: what is failing, where your funnel leaks, the campaign structure and budget to run, and how to track ROAS and ROI',

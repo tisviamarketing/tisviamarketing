@@ -174,7 +174,7 @@ export const ENROLMENT = {
    * end date it shows on previews only. After the end date, set fee to the
    * regular price, since a permanent "50% off" is not a real discount.
    */
-  offer: { regular: '₹19,999', label: 'Year-end offer: 50% off', ends: '', endsLabel: '' },
+  offer: { regular: '₹19,999', label: 'Year-end offer: 50% off', ends: '2026-12-31', endsLabel: '31 December 2026' },
 } as const;
 
 export const MENTOR_STATS = [

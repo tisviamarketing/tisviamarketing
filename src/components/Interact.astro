@@ -71,24 +71,40 @@
       var y = !lone && h + 48 <= room ? top - hb - (room - h) / 2 : top - hb - 24;
       return Math.max(0, Math.round(y));
     }
-    var landJob = 0;
+    /* The glide: our own eased scroll, the same on every browser (iOS
+       Safari's native smooth scroll is quick and abrupt). Slow start, slow
+       finish; longer trips take a little longer, never more than 1.8 s.
+       The end point is re-measured every frame, so images or reveals that
+       settle on the way never leave it short. A touch, wheel or key stops
+       it at once, so the visitor is never fighting the page. */
+    var glideId = 0;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function glide(target) {
+      var id = ++glideId;
+      var start = window.scrollY;
+      var dist = Math.abs(target() - start);
+      if (calm || dist < 2) { window.scrollTo(0, target()); return; }
+      var dur = Math.min(1800, Math.max(900, 600 + Math.sqrt(dist) * 12));
+      var t0 = null;
+      doc.style.scrollBehavior = 'auto';
+      function stop() {
+        glideId++;
+        doc.style.scrollBehavior = '';
+        ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stop); });
+      }
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+      requestAnimationFrame(function step(now) {
+        if (id !== glideId) return;
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var end = Math.min(target(), doc.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(start + (end - start) * ease(p)));
+        if (p < 1) requestAnimationFrame(step); else stop();
+      });
+    }
     function land(el, smooth) {
-      var job = ++landJob, last = -1, still = 0, tries = 0;
-      window.scrollTo({ top: spot(el), behavior: smooth && !calm ? 'smooth' : 'auto' });
-      // content above can still settle while the page glides (images,
-      // reveals): once the scroll stops, nudge to the final spot
-      (function check() {
-        if (job !== landJob || ++tries > 40) return;
-        var now = window.scrollY;
-        still = Math.abs(now - last) < 1 ? still + 1 : 0;
-        last = now;
-        if (still >= 2) {
-          var y = Math.min(spot(el), doc.scrollHeight - window.innerHeight);
-          if (Math.abs(y - now) > 3) window.scrollTo({ top: y, behavior: 'auto' });
-          return;
-        }
-        setTimeout(check, 100);
-      })();
+      if (smooth) glide(function () { return spot(el); });
+      else window.scrollTo(0, spot(el));
     }
     document.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -99,7 +115,7 @@
       var el = document.getElementById(id);
       if (!el) return;
       e.preventDefault();
-      if (id === 'top') window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+      if (id === 'top') glide(function () { return 0; });
       else land(el, true);
       if (history.pushState) history.pushState(null, '', '#' + id);
       if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');

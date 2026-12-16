@@ -47,12 +47,14 @@ export const MODULES = [
   {
     k: 'build',
     t: 'Build campaigns',
-    items: ['Objectives and broad audiences', 'Creative and copy the algorithm can work with', 'Lead generation and WhatsApp', 'Sales and e-commerce'],
+    tag: 'Set up right, built properly',
+    items: ['Campaign setup done properly, step by step', 'Objectives and broad audiences', 'Creative and copy the algorithm can work with', 'Lead generation and WhatsApp', 'Sales and e-commerce'],
   },
   {
     k: 'live',
     t: 'Launch and scale',
-    items: ['Launch a live campaign', 'Read the numbers and optimise', 'Scale what works'],
+    tag: 'Where most marketers fail',
+    items: ['Launch a live campaign', 'Read the numbers and optimise', 'Scale what works, without breaking it'],
   },
   {
     k: 'claude',
@@ -67,7 +69,11 @@ export const MODULES = [
   {
     k: 'career',
     t: 'Audit and career',
-    items: ['Audit any ad account', 'Plan your next step: clients, a job or your own brand'],
+    items: [
+      'Businesses need audits: find what is wasting their money',
+      'Marketers running campaigns need audits too: check your own accounts',
+      'New to marketing or switching careers: your options, from clients to a job to your own brand',
+    ],
   },
 ] as const;
 

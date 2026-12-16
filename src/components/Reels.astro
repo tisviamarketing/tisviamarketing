@@ -1,0 +1,74 @@
+---
+/**
+ * The founder's Instagram reels. Each card is drawn here and loads nothing
+ * from Instagram until someone presses play; then Instagram's own player
+ * takes its place.
+ */
+import Icon from './Icon.astro';
+import { REELS, FOUNDER } from '../data/site';
+
+interface Props { dark?: boolean; title?: string }
+const { dark = false, title = 'Watch on Instagram' } = Astro.props;
+---
+{REELS.length > 0 && (
+  <div class:list={['reels', { 'reels--dark': dark }]}>
+    <p class="reels__h reveal">{title}</p>
+    <ul class="reels__list reveal stagger">
+      {REELS.map((id, i) => (
+        <li class="reel">
+          <button class="reel__play spot tilt" type="button" data-ig={id} data-cursor="Play" aria-label={`Play reel ${i + 1} by ${FOUNDER.name} from Instagram`}>
+            <span class="reel__face" aria-hidden="true">
+              <picture>
+                <source srcset="/tismin-face.webp" type="image/webp" />
+                <img src="/tismin-face.jpg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              </picture>
+              <b>{FOUNDER.name}</b>
+            </span>
+            <span class="reel__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+            <span class="reel__foot" aria-hidden="true">Reel {i + 1}<small>Tap to play</small></span>
+          </button>
+          <a class="reel__link" href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener">Open on Instagram <Icon name="arrow" /></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<script is:inline>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ig]');
+    if (!b) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.instagram.com/reel/' + b.getAttribute('data-ig') + '/embed/';
+    f.title = b.getAttribute('aria-label').replace(/^Play /, '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    f.setAttribute('scrolling', 'no');
+    f.className = 'reel__frame';
+    b.replaceWith(f);
+  });
+</script>
+
+<style>
+  .reels { margin-top: 34px; }
+  .reels__h { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 14px; }
+  .reels__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 400px; }
+  .reel { display: flex; flex-direction: column; gap: 8px; }
+  .reel__play, .reel :global(.reel__frame) { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: 18px; overflow: hidden; cursor: pointer; }
+  .reel :global(.reel__frame) { aspect-ratio: auto; height: 560px; background: #fff; }
+  .reel__play { background: radial-gradient(120% 80% at 20% 0%, #6c7dff 0%, transparent 60%), radial-gradient(90% 70% at 100% 100%, #e1306c 0%, transparent 65%), #0f1530; color: #fff; text-align: left; box-shadow: 0 14px 34px rgba(15, 21, 48, .25); transition: transform .3s ease, box-shadow .3s ease; }
+  .reel__play:hover { box-shadow: 0 20px 44px rgba(15, 21, 48, .35); }
+  .reel__face { position: absolute; left: 12px; top: 12px; right: 12px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .reel__face picture { flex: none; }
+  .reel__face img { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; display: block; }
+  .reel__btn { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .95); color: #0f1530; transition: transform .25s ease; }
+  .reel__btn svg { width: 24px; height: 24px; margin-left: 3px; }
+  .reel__play:hover .reel__btn { transform: scale(1.1); }
+  .reel__foot { position: absolute; left: 14px; bottom: 14px; font-size: 18px; font-weight: 800; display: flex; flex-direction: column; }
+  .reel__foot small { font-size: 12.5px; font-weight: 500; opacity: .8; }
+  .reel__link { font-size: 13.5px; font-weight: 600; color: var(--blue-deep); display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .reel__link :global(svg) { width: 14px; height: 14px; }
+  .reels--dark .reels__h { color: #fff; }
+  .reels--dark .reel__link { color: #a9b6ff; }
+  @media (max-width: 480px) { .reel :global(.reel__frame) { height: 480px; } }
+</style>

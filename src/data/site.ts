@@ -65,10 +65,24 @@ export const TRACKING_ON = Boolean(ANALYTICS.ga4 || ANALYTICS.pixel);
  * section shows on previews only. The player loads from YouTube only when
  * someone presses play.
  */
-export const PODCAST = { id: '', title: 'Tismin Manoj on the HACA podcast' };
+/**
+ * start: seconds into the video where playback begins (the part where Tismin,
+ * on the left of the frame, speaks). 0 plays from the beginning.
+ */
+export const PODCAST = { id: 'VM0BM-9alHQ', start: 0, title: 'Tismin Manoj on the HACA podcast' };
+
+/** The founder's Instagram reels, played in place only when someone presses play. */
+export const REELS = ['DWOf3rxkQ-D', 'DWBULxuEZii'] as const;
 
 /** One line of founder credibility, shown near the top of both sites. */
 export const FOUNDER = {
   name: 'Tismin Manoj',
   facts: ['4+ years on live Meta ad accounts', 'Guest lecturer and Meta ads mentor, HACA Marketing School'],
+  /** In the founder's own words (owner brief, 16 Dec 2026). */
+  story: [
+    'Marketing is about one thing: return. ROI and ROAS.',
+    'I do not chase reach, impressions or awareness. Traffic that never buys is a cost, not a result.',
+    'I want the right people clicking your ad, with a proper strategy behind it, and turning into sales.',
+    'Conversion is what I focus on. Every campaign we run is judged by it.',
+  ],
 } as const;

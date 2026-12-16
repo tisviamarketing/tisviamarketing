@@ -221,3 +221,10 @@ npm install
 npm run dev      # http://localhost:4321/main/  and  /academy/
 npm run build
 ```
+
+## Round 4 (16 Dec 2026)
+
+- The founder pill is gone from both heroes. The HACA podcast sits in both heroes instead (`PODCAST` in `src/data/site.ts`). Set `PODCAST.start` to the second where Tismin (left of frame) starts speaking. Nothing loads from YouTube until someone presses play.
+- The two Instagram reels (`REELS` in `site.ts`) show in the agency About section and the academy Mentor section. Instagram's player loads only on play.
+- The founder story lives in `FOUNDER.story` in `site.ts` and shows on both sites. Keep it 3 to 5 short lines about conversion, ROI and ROAS.
+- Hero result cards flip to a short back: the sector and "See campaign". Keep the back to a few words so it never crops on phones.

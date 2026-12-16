@@ -7,9 +7,9 @@ import Interact from '../../components/Interact.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import Quotes from '../../components/Quotes.astro';
 import Podcast from '../../components/Podcast.astro';
-import FounderLine from '../../components/FounderLine.astro';
+import Reels from '../../components/Reels.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
-import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
+import { CONTACT, SITES, SHOW_PLACEHOLDERS, FOUNDER, wa } from '../../data/site';
 import {
   AUDIENCE, ENQUIRY_FIELDS, MENTEE_QUOTES, MODULES, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
 } from '../../data/academy';
@@ -161,7 +161,7 @@ const schema = [
           </a>
           <a class="btn btn--line" href="#learn">See what you learn</a>
         </div>
-        <FounderLine center to="#mentor" />
+        <div class="hero__pod"><Podcast hero dark /></div>
 
         <p class="hero__batch">
           {NEXT_BATCH.date
@@ -263,7 +263,10 @@ const schema = [
             <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
               LinkedIn <Icon name="arrow" />
             </a>
-            <Podcast />
+            <blockquote class="story reveal stagger">
+              {FOUNDER.story.map((l) => <p>{l}</p>)}
+            </blockquote>
+            <Reels />
           </div>
         </div>
 
@@ -462,6 +465,7 @@ const schema = [
     /* pull the hero up under the sticky bar so the gradient runs edge to edge */
     margin-top: calc(-1 * var(--bar-h));
     min-height: 100svh;
+    padding: calc(var(--bar-h) + 36px) 0 56px;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -571,6 +575,13 @@ const schema = [
     scroll-margin-top: 76px;
   }
 
+
+  .story { margin: 4px 0 22px; padding: 4px 0 4px 18px; border-left: 3px solid var(--blue); max-width: 58ch; }
+  .story p { margin: 0 0 8px; font-size: 17px; line-height: 1.55; color: var(--ink); }
+  .story p:first-child { font-size: 20px; font-weight: 700; }
+  .story footer { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .hero__pod { display: flex; justify-content: center; }
+  .hero__pod :global(.pod--hero) { width: 100%; max-width: 400px; }
   .hero__batch { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .72); }
   .hero__batch b { color: #fff; }
   .hero__ph { max-width: 520px; margin: 16px auto 0; text-align: left; }

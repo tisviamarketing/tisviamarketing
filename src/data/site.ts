@@ -58,3 +58,17 @@ export const ANALYTICS = {
   pixel: pick(process.env.PUBLIC_META_PIXEL_ID, /^\d{8,20}$/),
 };
 export const TRACKING_ON = Boolean(ANALYTICS.ga4 || ANALYTICS.pixel);
+
+/**
+ * The founder's podcast with HACA on YouTube. Paste the video id (the part
+ * after v= or youtu.be/) when the owner sends the link; until then the
+ * section shows on previews only. The player loads from YouTube only when
+ * someone presses play.
+ */
+export const PODCAST = { id: '', title: 'Tismin Manoj on the HACA podcast' };
+
+/** One line of founder credibility, shown near the top of both sites. */
+export const FOUNDER = {
+  name: 'Tismin Manoj',
+  facts: ['4+ years on live Meta ad accounts', 'Guest lecturer and Meta ads mentor, HACA Marketing School'],
+} as const;

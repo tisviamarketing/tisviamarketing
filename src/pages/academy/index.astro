@@ -6,7 +6,8 @@ import Reveal from '../../components/Reveal.astro';
 import Interact from '../../components/Interact.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import Quotes from '../../components/Quotes.astro';
-import Audit from '../../components/Audit.astro';
+import Podcast from '../../components/Podcast.astro';
+import FounderLine from '../../components/FounderLine.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
@@ -40,11 +41,11 @@ const schema = [
     teaches: [
       'Meta Ads campaign structure',
       'Meta Pixel and Conversions API tracking',
-      'Meta Andromeda, GEM and Lattice',
+      'Meta Andromeda 2.0, GEM and Lattice',
       'Creative strategy for Meta ads',
       'Lead generation and WhatsApp campaigns',
       'Optimisation and scaling',
-      'Connecting Claude with Meta Ads',
+      'Connecting Claude with Meta Ads through MCP',
     ],
     provider: {
       '@type': 'Organization',
@@ -151,7 +152,7 @@ const schema = [
         <h1 class="split">Learn performance marketing.<br />Run ads that bring sales.</h1>
 
         <p class="hero__sub">
-          A 10-day live Meta ads mentorship program. Learn Meta's new AI from a mentor who runs it every day.
+          A 10-day live Meta ads mentorship program. Andromeda 2.0, GEM, Lattice and Claude with Meta, from a mentor who runs ads every day.
         </p>
 
         <div class="hero__cta">
@@ -160,6 +161,7 @@ const schema = [
           </a>
           <a class="btn btn--line" href="#learn">See what you learn</a>
         </div>
+        <FounderLine center to="#mentor" />
 
         <p class="hero__batch">
           {NEXT_BATCH.date
@@ -261,6 +263,7 @@ const schema = [
             <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
               LinkedIn <Icon name="arrow" />
             </a>
+            <Podcast />
           </div>
         </div>
 
@@ -313,8 +316,8 @@ const schema = [
             <Icon name="whatsapp" /> Enquire on WhatsApp
           </a>
           <p class="price__fine">
-            Live ad spend is separate from the fee. The certificate is given once the assignments
-            and final assessment are done. <a href="/refund/">Refund policy</a>
+            Live ad spend is separate from the fee. The certificate is given once you complete
+            the program. <a href="/refund/">Refund policy</a>
           </p>
           <p class="price__pay">{ENROLMENT.pay}</p>
         </div>
@@ -332,8 +335,6 @@ const schema = [
         </div>
 
         </div>
-
-        <Audit cta="academy-audit" lead="Business owner? Start with your own ad account" />
 
         <h3 class="sub-h reveal" id="faq">Questions</h3>
         <div class="faq reveal">

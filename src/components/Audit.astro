@@ -7,7 +7,7 @@ import { wa } from '../data/site';
 import { AUDIT } from '../data/agency';
 
 interface Props { dark?: boolean; cta: string; lead?: string }
-const { dark = false, cta, lead = 'Not ready for monthly management?' } = Astro.props;
+const { dark = false, cta, lead = 'Not ready for monthly management? Start here' } = Astro.props;
 ---
 <div class:list={['audit reveal', { 'audit--dark': dark }]}>
   <div class="audit__head">
@@ -22,10 +22,10 @@ const { dark = false, cta, lead = 'Not ready for monthly management?' } = Astro.
     <ul class="audit__core">
       {AUDIT.core.map((c) => <li><Icon name="check" />{c}</li>)}
     </ul>
-    <p class="audit__k">And where you need it</p>
     <ul class="audit__extra">
       {AUDIT.extras.map((c) => <li>{c}</li>)}
     </ul>
+    <p class="audit__note">{AUDIT.note}</p>
   </div>
 </div>
 
@@ -51,7 +51,9 @@ const { dark = false, cta, lead = 'Not ready for monthly management?' } = Astro.
   .audit__core li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--ink); font-weight: 500; }
   .audit__core :global(svg) { width: 16px; height: 16px; margin-top: 4px; color: var(--blue); }
   .audit__k { margin-top: 20px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .audit__extra { margin-top: 8px; display: grid; gap: 6px; }
+  .audit__note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .audit--dark .audit__note { border-color: rgba(255, 255, 255, .14); color: #fff; }
+  .audit__extra { margin-top: 14px; display: grid; gap: 6px; }
   .audit__extra li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.5; }
   .audit__extra li::before { content: ''; position: absolute; left: 0; top: .7em; width: 8px; height: 2px; background: var(--blue); }
 

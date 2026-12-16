@@ -38,7 +38,7 @@ export const ROLES = [
   {
     k: 'manager',
     t: 'Dedicated Meta ads manager',
-    lines: ['Sets up your campaigns end to end.', 'Publishes and manages them every working day.', 'Reports results and shares what they mean.'],
+    lines: ['Sets up your campaigns end to end.', 'Publishes and manages them, focused on ROAS and ROI.', 'Reports results and shares what they mean.'],
   },
   {
     k: 'creative',
@@ -71,7 +71,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What is the ₹1,999 audit?',
-    a: 'A one-to-one Google Meet consultation and a detailed report on your Meta ad account, with bonus PDFs. Useful even if another agency runs your ads today.',
+    a: 'A one-to-one Google Meet consultation, a report with an action plan for your Meta ads, and up to 90 days of support. You can book it even if an agency or freelancer runs your ads today.',
   },
   {
     q: 'Do you make the posters and videos?',
@@ -182,24 +182,28 @@ export const CASES = [
 
 /** The strip under the hero: what every client gets (owner, 16 Dec 2026). */
 export const TICKER = [
-  'Dedicated Meta ads manager', 'Creative strategist', 'Full campaign setup', 'Publishing every working day',
-  'Reporting and insights', 'Creative direction', 'Hooks and angles that sell', 'Meta ads only',
+  'Full Meta ads management', 'Dedicated Meta ads manager', 'Creative strategist', 'Reports and insights',
+  'Creative direction', 'Hooks and angles', 'Focused on ROAS and ROI', 'Fast replies, no delays',
 ] as const;
 
 /**
  * The ₹1,999 Meta ad account audit and growth consultation (owner, 16 Dec
- * 2026). Sold on both sites. Business owners often already have an agency;
- * the bonus PDFs help them judge it.
+ * 2026). Agency site only: the academy stays on the mentorship program.
+ * For businesses that do not need monthly management, and the natural step
+ * before it. Bookable even when an agency, freelancer or in-house marketer
+ * runs the ads today. The bonus PDFs are a surprise at the end of the call,
+ * so the page only hints at them.
  */
 export const AUDIT = {
   price: '₹1,999',
   priceAmount: '1999',
   core: [
     'A one-to-one growth consultation on Google Meet',
-    'A detailed audit report of your Meta ad account',
-    'Bonus PDFs: Meta ad policy basics, and how not to get cheated by agencies',
+    'A report with an action plan: what is failing, where your funnel leaks, the campaign structure and budget to run, and how to track ROAS and ROI',
+    'Up to 90 days of support after the call',
   ],
-  extras: ['A leads tracker in Google Sheets', 'A sales follow-up system', 'A campaign drafted for you'],
+  extras: ['A campaign drafted for you, if you want one', 'And a little surprise at the end of the call'],
+  note: 'Book it even if an agency, a freelancer or your own marketer runs your ads today.',
   msg: "Hi Tisvia, I'd like to book the ₹1,999 Meta ad account audit and growth consultation.",
 } as const;
 

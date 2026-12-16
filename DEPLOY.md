@@ -100,7 +100,8 @@ regression here.
 Legal qualifiers are deliberate and must survive edits:
 - Ad spend is *"up to ₹10 crore managed"*.
 - Live advertising spend is **separate from the programme fee**.
-- The certificate is conditional on assignments and assessment.
+- The certificate is conditional on completing the program (no assignments
+  or final project since 16 Dec 2026, owner's decision).
 - Post-programme support is *proposed*, not promised.
 - No campaign result, income or client is guaranteed.
 
@@ -187,7 +188,7 @@ before day 1, none once the first session is delivered, one free transfer with
 
 Legal qualifiers sit under the academy price box, in the FAQ and in
 `/terms/` — live ad spend is separate from the fee, and the certificate is
-conditional on the assignments and the final assessment.
+conditional on completing the program.
 
 ## Accessibility rules that are load-bearing
 - `--muted` is `#6b7284`: 4.81:1 on white and 4.53:1 on `--bg-soft`. The old

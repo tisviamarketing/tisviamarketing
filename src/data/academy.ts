@@ -7,7 +7,7 @@
  *
  * Legal qualifiers in this file are deliberate and must survive edits:
  *  - live ad spend is separate from the fee,
- *  - the certificate is conditional on assignments and assessment,
+ *  - the certificate is conditional on completing the program,
  *  - post-programme support is *proposed*, not promised,
  *  - no result, income or placement is guaranteed.
  */
@@ -17,7 +17,7 @@
  * around Meta's AI systems and connecting Claude with Meta). One line each.
  * The order of days inside the 10 days is the owner's program PDF; until that
  * is matched, the page shows stages, not day numbers.
- *   Andromeda  Meta's ad retrieval engine: picks which ads can be shown.
+ *   Andromeda  Meta's ad retrieval engine (the owner teaches it as Andromeda 2.0).
  *   GEM        Meta's Generative Ads Recommendation Model.
  *   Lattice    Meta's unified ads ranking model architecture.
  *   Claude     Meta's official ads AI connector (MCP) works with Claude.
@@ -26,16 +26,22 @@ export const MODULES = [
   {
     k: 'base',
     t: 'Foundations',
-    items: ['Meta ads and the sales funnel', 'Business Manager, Pixel and Conversions API'],
+    tag: 'Most owners miss this',
+    items: [
+      'Meta ads and the sales funnel',
+      'Meta Business Portfolio: who really owns your ad account',
+      'Getting access back from an agency, the right way',
+      'Pixel and Conversions API',
+    ],
   },
   {
     k: 'ai',
     t: "Inside Meta's AI",
     tag: 'The new rules',
     items: [
-      'Andromeda: how Meta picks which ad each person sees',
-      "GEM: Meta's generative ads model, and why creative is the new targeting",
-      'Lattice: how Meta ranks ads and learns from every result',
+      'Andromeda 2.0: how Meta picks which ad each person sees',
+      "Meta GEM: the generative ads model, and why creative is the new targeting",
+      'Meta Lattice: how Meta ranks ads and learns from every result',
     ],
   },
   {
@@ -51,8 +57,12 @@ export const MODULES = [
   {
     k: 'claude',
     t: 'Claude with Meta',
-    tag: 'AI workflow',
-    items: ['Connect Claude to your Meta ad account', 'Ask your account questions in plain English', 'Faster audits, reports and next steps'],
+    tag: 'Built live, from scratch',
+    items: [
+      'Screen shared, step by step: connect the Meta Ads MCP to Claude',
+      'Link it to your ad account and set it up from zero',
+      'Automate audits, reports and next steps',
+    ],
   },
   {
     k: 'career',
@@ -64,9 +74,8 @@ export const MODULES = [
 export const INCLUDED = [
   '10 live sessions, 2 hours a day',
   '20 hours of live Ads Manager training',
-  '10 assignments with individual feedback',
   'Recordings, case studies, templates and checklists',
-  'A final campaign project and a Certificate of Completion',
+  'A Certificate of Completion',
 ];
 
 /**
@@ -137,7 +146,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Do I get a certificate?',
-    a: 'A Certificate of Completion from Tisvia Marketing Academy, once the assignments and the final assessment are done.',
+    a: 'A Certificate of Completion from Tisvia Marketing Academy, once you complete the program.',
   },
   {
     q: 'Are results guaranteed?',
@@ -204,5 +213,5 @@ export const MENTEE_QUOTES: { n: number; quote: string; who: string; role: strin
   { n: 8, quote: 'The sessions on Andromeda and GEM changed how I plan creatives. Nobody else was teaching this.', who: 'Sandra', role: 'Marketer' },
   { n: 9, quote: 'Connecting Claude to my Meta ad account changed how I do audits and reports.', who: 'Shabin', role: 'Marketer' },
   { n: 10, quote: 'One creative change from my mentor took my cost per result from ₹23 to ₹7.', who: 'Afrin Sulthana', role: 'Mentee' },
-  { n: 11, quote: 'Live sessions, feedback on every assignment, and a mentor who actually runs ads every day.', who: 'Rida', role: 'Career switcher' },
+  { n: 11, quote: 'Live sessions, feedback on my own campaigns, and a mentor who actually runs ads every day.', who: 'Rida', role: 'Career switcher' },
 ];

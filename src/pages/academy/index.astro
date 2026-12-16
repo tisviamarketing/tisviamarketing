@@ -18,6 +18,8 @@ const title = '10-Day Live Meta Ads Mentorship Program | Tisvia Marketing Academ
 const description =
   'A 10-day live Meta ads mentorship program. Two hours a day on Google Meet, on a real ad account, in Malayalam and English. Meta\'s AI, Claude with Meta, and ads that bring leads and sales. ₹9,999.';
 
+// the offer switches itself off at the first build after its end date
+const offerOn = (Boolean(ENROLMENT.offer.ends) && new Date(`${ENROLMENT.offer.ends}T23:59:59+05:30`) >= new Date()) || SHOW_PLACEHOLDERS;
 const hello = "Hi, I'm interested in the 10-day live Meta ads mentorship program.";
 const enquiry = wa(hello);
 
@@ -287,8 +289,15 @@ const schema = [
 
         <div class="fee-grid">
         <div class="price reveal spot">
+          {offerOn && (
+            <p class="price__offer">
+              <span class="price__tag">{ENROLMENT.offer.label}</span>
+              {ENROLMENT.offer.endsLabel ? <>Ends {ENROLMENT.offer.endsLabel}</> : <em>End date needed before this goes live</em>}
+            </p>
+          )}
           <div class="price__head">
-            <b data-count>{ENROLMENT.fee}</b>
+            {offerOn && <s class="price__was" aria-label={`Regular fee ${ENROLMENT.offer.regular}`}>{ENROLMENT.offer.regular}</s>}
+            <b data-count={offerOn ? ENROLMENT.offer.regular.replace(/\D/g, '') : undefined}>{ENROLMENT.fee}</b>
             <span>{ENROLMENT.feeUnit}</span>
           </div>
 
@@ -760,6 +769,11 @@ const schema = [
     font-variant-numeric: tabular-nums;
   }
   .price__head span { font-size: 14px; color: var(--muted); }
+  .price__head { flex-wrap: wrap; }
+  .price__was { font-size: 20px; font-weight: 600; color: var(--muted); text-decoration-thickness: 2px; }
+  .price__offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; font-size: 14px; color: var(--body); }
+  .price__tag { padding: 6px 12px; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 700; font-size: 13.5px; }
+  .price__offer em { font-style: normal; color: #b45309; font-weight: 600; }
 
   .price__btn { margin-top: 24px; width: 100%; }
 

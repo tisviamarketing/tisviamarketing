@@ -168,6 +168,13 @@ export const ENROLMENT = {
   feeUnit: 'per person',
   feeAmount: '9999',
   currency: 'INR',
+  /**
+   * Year-end offer. The fee counts down from `regular` and shows "50% off"
+   * only while the offer runs: set `ends` (YYYY-MM-DD) and `endsLabel`. With no
+   * end date it shows on previews only. After the end date, set fee to the
+   * regular price, since a permanent "50% off" is not a real discount.
+   */
+  offer: { regular: '₹19,999', label: 'Year-end offer: 50% off', ends: '', endsLabel: '' },
 } as const;
 
 export const MENTOR_STATS = [

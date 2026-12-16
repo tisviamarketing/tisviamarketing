@@ -26,7 +26,7 @@ export const STATS = [
  * ₹25,000 a month, with two people assigned to every client. The ads manager
  * works in working hours (the owner asked that "24/7" never be said).
  * Posters and videos are not part of it. The comparison figure (one in-house
- * professional performance marketer with 3+ years' experience costs ₹35,000 or more a month) is the owner's.
+ * professional performance marketer with 4+ years' experience costs ₹35,000 or more a month) is the owner's.
  */
 export const OFFER = {
   price: '₹25,000',
@@ -198,6 +198,14 @@ export const TICKER = [
 export const AUDIT = {
   price: '₹1,999',
   priceAmount: '1999',
+  /**
+   * The audit's regular price, shown struck through with the price counting
+   * down from it. Publish it only if it is a price the audit really sells at:
+   * set `regularConfirmed` to true once the owner confirms. Until then it shows
+   * on previews only.
+   */
+  regular: '₹4,999',
+  regularConfirmed: false,
   core: [
     'A one-to-one growth consultation on Google Meet',
     'A report with an action plan: what is failing, where your funnel leaks, the campaign structure and budget to run, and how to track ROAS and ROI',

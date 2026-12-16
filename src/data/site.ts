@@ -21,13 +21,12 @@ export const SITES = {
 /**
  * Builds a wa.me link with a prefilled message.
  *
- * `ref` names the button that sent the visitor ("agency-hero", "academy-fee").
- * It is added as a short last line so a chat can be traced back to the page
- * and button it came from, even with no analytics running.
+ * The message is sent exactly as written: no tracking tag is added to it
+ * (the owner asked for that). Label the link with data-cta instead, which
+ * analytics reads to name the button.
  */
-export function wa(message: string, ref?: string): string {
-  const text = ref ? `${message}\n\n(ref: ${ref})` : message;
-  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+export function wa(message: string): string {
+  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 /**

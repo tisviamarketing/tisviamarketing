@@ -27,7 +27,7 @@ interface Props {
   id: string;
   /** First line of the WhatsApp message. */
   opener: string;
-  /** Names the form in the "(ref: …)" line and in analytics. */
+  /** Names the form in analytics. */
   cta: string;
   fields: Field[];
   submit: string;
@@ -111,7 +111,6 @@ const { id, opener, cta, fields, submit, dark = false } = Astro.props;
           var v = (el.value || '').trim();
           if (v) lines.push(label + ': ' + v);
         }
-        lines.push('', '(ref: ' + form.dataset.cta + ')');
         var url = 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
         if (window.tvTrack) window.tvTrack('generate_lead', { cta: form.dataset.cta });
         // no 'noopener' feature here: with it window.open always returns

@@ -220,4 +220,5 @@ export const CLIENT_QUOTES: { n: number; quote: string; who: string; role: strin
   { n: 3, quote: '105 sales in 30 days from one product. The WhatsApp campaign brought us chats for under ₹5 each.', who: 'Ashique', role: 'Owner, Woodova' },
   { n: 4, quote: 'Five hundred people messaged us on WhatsApp, at under ₹12 a chat. Real customers, right here in Kochi.', who: 'Kiran', role: 'Race Grid Kochi' },
   { n: 5, quote: 'Having an ads manager and a creative strategist on our account meant we always knew what to make next.', who: 'Sahal', role: 'Owner, Solinify' },
+  { n: 6, quote: 'The leads we get now are people who really want the treatment, and we get them without overspending.', who: 'Zayd', role: 'Non-surgical hair fixing, Kollam' },
 ];

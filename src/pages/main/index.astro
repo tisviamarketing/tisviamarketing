@@ -229,7 +229,7 @@ const floats = [
                 <p class="case__label">Campaigns we ran</p>
                 <ul class="runs reveal stagger">
                   {c.runs.map((r) => (
-                    <li><span>{r.t}</span><b>{r.r}</b></li>
+                    <li><span>{r.t}</span><b data-count>{r.r}</b></li>
                   ))}
                 </ul>
                 <a class="case__shot reveal" href={`${c.img.src}.jpg`} target="_blank" rel="noopener" data-cursor="Open" title="Open the Ads Manager screenshot">
@@ -267,13 +267,13 @@ const floats = [
         <div class="versus reveal">
           <div class="vs vs--them">
             <p class="vs__k">Hire one professional performance marketer, 3+ years’ experience</p>
-            <p class="vs__n">{OFFER.hire}</p>
+            <p class="vs__n"><span data-count>{OFFER.hire}</span></p>
             <p class="vs__per">a month, for one person</p>
           </div>
           <span class="vs__or" aria-hidden="true">vs</span>
           <div class="vs vs--us tilt spot">
             <p class="vs__k">Tisvia Marketing</p>
-            <p class="vs__n"><span data-count>{OFFER.price}</span></p>
+            <p class="vs__n"><span data-count={OFFER.hire.replace(/\D/g, '')}>{OFFER.price}</span></p>
             <p class="vs__per">{OFFER.per}, for <b>two specialists</b></p>
           </div>
         </div>

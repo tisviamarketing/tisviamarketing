@@ -220,7 +220,7 @@ export const CLIENT_QUOTES: { n: number; quote: string; who: string; role: strin
   { n: 1, quote: 'Over a thousand online sales from one broad campaign in three months. They knew when to scale and when to switch an ad off.', who: 'Badusha', role: 'Owner, Henzo Care' },
   { n: 2, quote: 'Our 5-in-1 combo returned 9x on ad spend, and every product campaign made back far more than it cost.', who: 'Althaf', role: 'Owner, Topper Car Care' },
   { n: 3, quote: '105 sales in 30 days from one product. The WhatsApp campaign brought us chats for under ₹5 each.', who: 'Ashique', role: 'Owner, Woodova' },
-  { n: 4, quote: 'Five hundred people messaged us on WhatsApp, at under ₹12 a chat. Real customers, right here in Kochi.', who: 'Kiran', role: 'Race Grid Kochi' },
+  { n: 4, quote: 'Five hundred people messaged us on WhatsApp, at under ₹12 a chat. Real customers, right here in Kochi.', who: 'Kiran', role: 'Owner, Race Grid Kochi' },
   { n: 5, quote: 'Having an ads manager and a creative strategist on our account meant we always knew what to make next.', who: 'Sahal', role: 'Owner, Solinify' },
-  { n: 6, quote: 'The leads we get now are people who really want the treatment, and we get them without overspending.', who: 'Zayd', role: 'Non-surgical hair fixing, Kollam' },
+  { n: 6, quote: 'The leads we get now are people who really want the treatment, and we get them without overspending.', who: 'Zayd', role: 'Owner, Hairloom' },
 ];

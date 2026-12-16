@@ -15,6 +15,8 @@
  *   data-cursor="Open" the cursor ring shows that word over the element
  *   [data-spy] a      header link for the section on screen gets .is-active
  *   .progress         reading-progress bar at the very top
+ *   a[href^="#"]      lands its section centred below the sticky header
+ *   [data-zoom]       tap opens the screenshot large; .guard blocks save
  *
  * Content is always in the HTML at its final value: with JS off, or with
  * reduced motion, nothing moves and nothing is hidden.
@@ -48,6 +50,110 @@
         if (el) spy.observe(el);
       });
     }
+
+    /* ---- in-page links land cleanly below the sticky header ----
+       A section that fits on screen is centred in the space between the
+       header and the bottom of the screen (or the phone dock); a taller one
+       starts just below the header, its heading first. offsetTop is used
+       so reveal transforms do not throw the sum off. */
+    var head = document.querySelector('.bar');
+    function absTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+    function spot(el) {
+      var cs = getComputedStyle(el);
+      var padT = parseFloat(cs.paddingTop) || 0, padB = parseFloat(cs.paddingBottom) || 0;
+      var top = absTop(el) + padT;
+      var h = el.offsetHeight - padT - padB;
+      var hb = head ? head.offsetHeight : 0;
+      var dockGap = window.innerWidth <= 720 ? 80 : 0;
+      var room = window.innerHeight - hb - dockGap;
+      // a heading on its own starts the block below it: put it at the top
+      var lone = /^H[1-6]$/.test(el.tagName) || h < 160;
+      var y = !lone && h + 48 <= room ? top - hb - (room - h) / 2 : top - hb - 24;
+      return Math.max(0, Math.round(y));
+    }
+    /* The glide: our own eased scroll, the same on every browser (iOS
+       Safari's native smooth scroll is quick and abrupt). Slow start, slow
+       finish; longer trips take a little longer, never more than 1.8 s.
+       The end point is re-measured every frame, so images or reveals that
+       settle on the way never leave it short. A touch, wheel or key stops
+       it at once, so the visitor is never fighting the page. */
+    var glideId = 0;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function glide(target) {
+      var id = ++glideId;
+      var start = window.scrollY;
+      var dist = Math.abs(target() - start);
+      if (calm || dist < 2) { window.scrollTo(0, target()); return; }
+      var dur = Math.min(1800, Math.max(900, 600 + Math.sqrt(dist) * 12));
+      var t0 = null;
+      doc.style.scrollBehavior = 'auto';
+      function stop() {
+        glideId++;
+        doc.style.scrollBehavior = '';
+        ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stop); });
+      }
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+      requestAnimationFrame(function step(now) {
+        if (id !== glideId) return;
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var end = Math.min(target(), doc.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(start + (end - start) * ease(p)));
+        if (p < 1) requestAnimationFrame(step); else stop();
+      });
+    }
+    function land(el, smooth) {
+      if (smooth) glide(function () { return spot(el); });
+      else window.scrollTo(0, spot(el));
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (!id || id === 'main') return; // the skip link keeps its native jump
+      var el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      if (id === 'top') glide(function () { return 0; });
+      else land(el, true);
+      if (history.pushState) history.pushState(null, '', '#' + id);
+      if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
+      try { el.focus({ preventScroll: true }); } catch (_) {}
+    });
+    if (location.hash.length > 1) {
+      window.addEventListener('load', function () {
+        var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (el && el.id !== 'top' && el.id !== 'main') land(el, false);
+      });
+    }
+
+    /* ---- screenshots: block the save menu, tap to see them large ---- */
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target.closest && e.target.closest('.guard, .zoom')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', function (e) {
+      if (e.target.closest && e.target.closest('.guard, .zoom')) e.preventDefault();
+    });
+    var zoom = null;
+    document.addEventListener('click', function (e) {
+      var z = e.target.closest && e.target.closest('[data-zoom]');
+      if (!z) return;
+      var img = z.querySelector('img');
+      if (!img || !window.HTMLDialogElement) return;
+      e.preventDefault();
+      if (!zoom) {
+        zoom = document.createElement('dialog');
+        zoom.className = 'zoom guard';
+        zoom.innerHTML = '<img alt="" draggable="false" /><button type="button" class="zoom__x" aria-label="Close">×</button>';
+        zoom.addEventListener('click', function (ev) { if (ev.target === zoom || ev.target.closest('.zoom__x')) zoom.close(); });
+        document.body.appendChild(zoom);
+      }
+      var big = zoom.querySelector('img');
+      big.src = (img.currentSrc || img.src).replace('-sm.webp', '.webp');
+      big.alt = img.alt;
+      zoom.showModal();
+    });
 
     /* ---- one scroll loop: progress bar, parallax, scrub ---- */
     var bar = document.querySelector('.progress span');

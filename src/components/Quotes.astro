@@ -12,7 +12,8 @@ const { quotes, dark = false } = Astro.props;
 const shown = quotes.filter((q) => q.who || SHOW_PLACEHOLDERS);
 ---
 {shown.length > 0 && (
-  <div class:list={['qs reveal stagger', { 'qs--dark': dark }]}>
+  <>
+  <div class:list={['qs reveal stagger', { 'qs--dark': dark }]} role="region" aria-label="Reviews" tabindex="0">
     {shown.map((q) => (
       <figure class="q spot" data-placeholder={q.who ? undefined : ''}>
         <span class="q__mark" aria-hidden="true">“</span>
@@ -24,17 +25,45 @@ const shown = quotes.filter((q) => q.who || SHOW_PLACEHOLDERS);
       </figure>
     ))}
   </div>
+  {shown.length > 1 && <p class:list={['qs__hint', { 'qs__hint--dark': dark }]} aria-hidden="true">Swipe for more reviews</p>}
+  </>
 )}
 
 <style>
+  /* phones: one swipeable row with the next review peeking in, instead of
+     a long stack of cards */
+  .qs__hint { display: none; }
+  @media (max-width: 600px) {
+    .qs {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 84%;
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--gut));
+      padding: 4px var(--gut) 8px;
+      scroll-padding-inline: var(--gut);
+      scrollbar-width: none;
+    }
+    .qs::-webkit-scrollbar { display: none; }
+    .q { scroll-snap-align: start; }
+    .q:hover { transform: none; }
+    .qs__hint { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .qs__hint::after { content: ' →'; }
+    .qs__hint--dark { color: rgba(255, 255, 255, .6); }
+  }
+  .qs:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
   .qs { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
   .q {
     --spot-c: rgba(61, 90, 254, .08);
     margin: 0;
     padding: 26px 24px 22px;
     border-radius: 20px;
-    border: 1px solid var(--line);
-    background: #fff;
+    border: 1px solid var(--glass-l-line);
+    background: var(--glass-l);
+    box-shadow: var(--glass-l-shadow);
     display: flex;
     flex-direction: column;
     transition: transform .25s ease, border-color .25s ease;
@@ -47,7 +76,7 @@ const shown = quotes.filter((q) => q.who || SHOW_PLACEHOLDERS);
   .q[data-placeholder] { border-style: dashed; border-color: #f59e0b; }
   .q[data-placeholder] figcaption b { color: #b45309; }
 
-  .qs--dark .q { --spot-c: rgba(140, 160, 255, .12); border-color: rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); }
+  .qs--dark .q { --spot-c: rgba(140, 160, 255, .12); border-color: var(--glass-d-line); background: var(--glass-d); box-shadow: var(--glass-d-shadow); }
   .qs--dark .q:hover { border-color: rgba(169, 188, 255, .5); }
   .qs--dark .q__mark { color: #4ade80; }
   .qs--dark .q blockquote, .qs--dark .q figcaption b { color: #fff; }

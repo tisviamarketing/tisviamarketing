@@ -232,3 +232,21 @@ npm run build
 - Heroes: text left, podcast right on desktop; stacked on phones. Agency result cards sit in a row under the hero.
 - Self-hosted videos in `public/v/` (H.264 720x1280, 30 fps, faststart, with a .webp poster), shown by `Clip.astro`. Only posters load with the page; a video downloads when tapped. `founder` (8 s) plays muted on a loop while on screen and restarts with sound on tap; `audit` (agency ₹1,999 audit section) and `mentor` (academy Mentor section) are tap to play. Re-encode new clips the same way (ffmpeg libx264 crf 26 to 27, maxrate 1600k, aac 96k, +faststart). Never ship HEVC: Chrome on many phones can't play it.
 - The Instagram reels, the founder story block and the founder pill were removed at the owner's request.
+
+## Entry quiz (16 Dec 2026)
+
+- `Quiz.astro` + `src/data/quiz.ts`: a tap-to-answer quiz in a native `<dialog>`, on every visit (Boss, 16 Dec: every time someone lands), once per page view, after 4 s or the first scroll. It never opens for crawlers or test browsers (navigator.webdriver); add `?quiz` to force it. The end button opens WhatsApp with the answers (data-cta `agency-quiz` / `academy-quiz`).
+- Academy year-end offer: `ENROLMENT.offer` in academy.ts (ends 31 Dec 2026). The badge and the quiz banner turn off at the first build after the end date; then set the fee to the regular price.
+- Agency price counts down from `OFFER.agency` (what agencies typically charge, owner's figure). Never show a struck-through former price that was never charged (the audit has always been ₹1,999).
+
+## Screenshots and in-page links (16 Dec 2026)
+
+- Every results (public/r) and review (public/t) screenshot has a "TISVIA MARKETING" watermark and a tisviamarketing.in badge baked into the file. Any new screenshot must be watermarked the same way before it goes on the site.
+- Screenshots sit in `.guard` frames (no drag, long-press or right-click save) and open large in the zoom view (`data-zoom`). This only slows people down: a phone screenshot can't be blocked, which is why the watermark is in the image itself.
+- In-page links (`href="#..."`) are handled in Interact.astro: a section that fits on screen is centred below the sticky header, a taller one or a lone heading starts 24px under it.
+
+## Glass look and menu glide (16 Dec 2026)
+
+- Surfaces use the glass tokens in global.css (--glass-d / --glass-l and their line and shadow). The look comes from translucent fills, a lit top edge and soft colour washes behind; there is no blur on cards.
+- Real backdrop blur (--frost) is allowed ONLY on the sticky header, the phone dock, the quiz and the zoom view. Never on cards, sections or anything animated: that is what made phones crawl before. The results cards stay opaque because they stack over each other.
+- Menu links use the glide in Interact.astro (eased, 0.9 to 1.8 s, stops on touch, wheel or key; instant under reduced motion).

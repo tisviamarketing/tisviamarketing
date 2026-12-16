@@ -26,13 +26,13 @@ export const STATS = [
  * ₹25,000 a month, with two people assigned to every client. The ads manager
  * works in working hours (the owner asked that "24/7" never be said).
  * Posters and videos are not part of it. The comparison figure (one in-house
- * performance marketer costs ₹20,000 or more a month) is the owner's.
+ * professional performance marketer with 3+ years' experience costs ₹35,000 or more a month) is the owner's.
  */
 export const OFFER = {
   price: '₹25,000',
   priceAmount: '25000',
   per: 'a month',
-  hire: '₹20,000+',
+  hire: '₹35,000+',
 } as const;
 
 export const ROLES = [

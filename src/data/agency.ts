@@ -54,22 +54,22 @@ export const PAINS = [
 ] as const;
 
 /**
- * What we do. Drawn from the skills the agency already lists (Meta Ads,
- * Google Ads, lead generation, ROAS) and the work taught in the academy.
- * Owner to confirm the exact list.
+ * What we do. Meta only: the owner asked for Google Ads to be removed
+ * (16 Dec 2026) and replaced with the audit and growth consultation, which
+ * leads the list as the low-commitment way in.
  */
 export const SERVICES = [
   {
-    k: 'meta',
-    t: 'Meta ads',
-    s: 'Facebook and Instagram',
-    d: 'Campaigns built around one goal — leads, messages or sales — with audiences, creative and budgets tested and moved to what works.',
+    k: 'audit',
+    t: 'Meta ads audit and growth consultation',
+    s: 'Start here',
+    d: 'A review of your ad account — structure, tracking, audiences, creative and spend — and a clear, prioritised plan to grow. Run it yourself, or have us run it.',
   },
   {
-    k: 'google',
-    t: 'Google ads',
-    s: 'Search and more',
-    d: 'Reach the people already searching for what you sell, at the moment they are ready to call or buy.',
+    k: 'meta',
+    t: 'Meta ads management',
+    s: 'Facebook and Instagram',
+    d: 'Campaigns built around one goal — leads, messages or sales — with audiences, creative and budgets tested and moved to what works.',
   },
   {
     k: 'leads',
@@ -120,7 +120,7 @@ export const PROCESS = [
 /** Terms of engagement, straight from the policies. */
 export const TERMS = [
   { t: 'Monthly retainers or one-off projects', d: 'Ongoing management, or a defined piece of work.' },
-  { t: 'Ad spend stays yours', d: 'You pay Meta or Google directly. It is separate from our fee.' },
+  { t: 'Ad spend stays yours', d: 'You pay Meta directly. It is separate from our fee.' },
   { t: 'No long lock-in', d: "End a retainer with 15 days' written notice." },
   { t: 'Your data, your accounts', d: 'Lead data belongs to you. Access is handed back when we finish.' },
 ] as const;
@@ -132,11 +132,15 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Who pays for the advertising?',
-    a: 'You do, directly to Meta, Google or the platform. Ad spend is separate from our fee and never passes through us unless we have agreed otherwise in writing.',
+    a: 'You do, directly to Meta. Ad spend is separate from our fee and never passes through us unless we have agreed otherwise in writing.',
   },
   {
     q: 'Which platforms do you work on?',
-    a: 'Meta (Facebook and Instagram) and Google.',
+    a: 'Meta — Facebook and Instagram ads, including click-to-WhatsApp campaigns. It is all we do, so it is what we are best at.',
+  },
+  {
+    q: 'What is the audit and growth consultation?',
+    a: 'A review of your Meta ad account — campaign structure, tracking, audiences, creative and spend — followed by a plan of what to fix and where to grow. You can run the plan yourself or hire us to run it. Message us on WhatsApp to book one.',
   },
   {
     q: 'Do you work with businesses outside Kerala?',
@@ -164,7 +168,7 @@ export const ENQUIRY_FIELDS = [
     label: 'Main goal',
     type: 'choice',
     required: true,
-    options: ['More leads', 'More online sales', 'More WhatsApp enquiries', 'Not sure yet'],
+    options: ['More leads', 'More online sales', 'More WhatsApp enquiries', 'An audit of my ads', 'Not sure yet'],
   },
   {
     name: 'budget',

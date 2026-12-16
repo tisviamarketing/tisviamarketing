@@ -19,7 +19,7 @@ import { CASE, ENQUIRY_FIELDS, FAQS, PAINS, PROCESS, SERVICES, STATS, TERMS } fr
 
 const title = 'Tisvia Marketing — Performance Marketing Agency in Kerala';
 const description =
-  'Performance marketing agency in Kerala. Meta and Google ads built for leads, sales and a measurable return on ad spend, for businesses across India and abroad.';
+  'Performance marketing agency in Kerala. Meta ads (Facebook and Instagram) built for leads, sales and a measurable return on ad spend, plus Meta ads audits and growth consultations.';
 
 const hello = "Hi Tisvia, I'd like to talk about marketing for my business.";
 const cta = (ref: string) => wa(hello, `agency-${ref}`);
@@ -56,8 +56,8 @@ const schema = [
       image: `${SITES.agency}/tismin.jpg`,
       sameAs: CONTACT.linkedin,
     },
-    sameAs: [CONTACT.instagram, CONTACT.linkedin],
-    knowsAbout: ['Meta Ads', 'Google Ads', 'Performance marketing', 'Lead generation', 'Return on ad spend'],
+    sameAs: [CONTACT.instagram, CONTACT.linkedin, CONTACT.gbp],
+    knowsAbout: ['Meta Ads', 'Facebook Ads', 'Instagram Ads', 'Performance marketing', 'Lead generation', 'Return on ad spend'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Performance marketing services',
@@ -123,7 +123,7 @@ const ratio = Math.round((7 / 23) * 100);
           <p class="hero__eyebrow">Performance marketing agency · Kerala, India</p>
           <h1>Turning marketing into <em>leads and sales.</em></h1>
           <p class="hero__lede">
-            We plan, run and optimise paid campaigns on Meta and Google, and we are judged on the
+            We plan, run and optimise Meta ads on Facebook and Instagram, and we are judged on the
             numbers that matter to you — cost per lead, cost per sale and return on ad spend.
           </p>
 
@@ -131,7 +131,7 @@ const ratio = Math.round((7 / 23) * 100);
             <a class="btn btn--solid btn--lg" href={cta('hero')} target="_blank" rel="noopener">
               <Icon name="whatsapp" /> Talk about your business
             </a>
-            <a class="btn btn--line btn--lg" href="#results">See a client result</a>
+            <a class="btn btn--line btn--lg" href={wa("Hi Tisvia, I'd like to book a Meta ads audit and growth consultation.", 'agency-hero-audit')} target="_blank" rel="noopener">Book a Meta ads audit</a>
           </div>
           <p class="hero__micro">Message us on WhatsApp. Scope and fees are agreed in writing before any work starts.</p>
         </div>
@@ -163,14 +163,14 @@ const ratio = Math.round((7 / 23) * 100);
           {STATS.map((s) => (
             <li><b>{s.n}</b><span>{s.s}</span></li>
           ))}
-          <li><b>Meta + Google</b><span>the two platforms we run</span></li>
+          <li><b>Meta ads</b><span>Facebook, Instagram, WhatsApp</span></li>
         </ul>
       </div>
     </section>
 
     {SHOW_PLACEHOLDERS && (
       <div class="wrap ph-strip">
-        <Placeholder label="Client logos" need="Logos (or names) of clients you have permission to show." />
+        <Placeholder label="Client logos and Google reviews" need="Logos (or names) of clients you have permission to show, and your Google rating and review count from your Business Profile." />
       </div>
     )}
 
@@ -207,7 +207,7 @@ const ratio = Math.round((7 / 23) * 100);
 
         <ol class="services">
           {SERVICES.map((s, i) => (
-            <li class="svc reveal">
+            <li class:list={['svc reveal', { 'svc--lead': i === 0 }]}>
               <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.t}</h3>
               <p class="svc__s">{s.s}</p>
@@ -322,7 +322,7 @@ const ratio = Math.round((7 / 23) * 100);
           <h2>Run by a performance marketer, not a generalist.</h2>
           <p class="lede">
             Tisvia Marketing was founded by Tismin Manoj, a performance marketer who has spent four
-            years running Meta and Google ads for clients in India and abroad.
+            years running Meta ads for clients in India and abroad.
           </p>
           <p class="about__p">
             He also teaches the same account work at Tisvia Marketing Academy, so the methods used on
@@ -391,7 +391,7 @@ const ratio = Math.round((7 / 23) * 100);
     </aside>
   </main>
 
-  <Footer site="agency" sections={sections} tagline="Performance marketing agency. Meta and Google ads for leads and sales." />
+  <Footer site="agency" sections={sections} tagline="Performance marketing agency. Meta ads for leads and sales." />
 
   <!-- phone-only: a WhatsApp button that is always one tap away -->
   <a class="dock" href={cta('dock')} target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
@@ -585,6 +585,8 @@ const ratio = Math.round((7 / 23) * 100);
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
   .svc:hover { border-color: #c7d0ff; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(35, 64, 217, .08); }
+  .svc--lead { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+  .svc--lead .svc__s { color: var(--blue-deep); }
   .svc__n { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-deep); }
   .svc h3 { margin-top: 14px; font-size: 20px; }
   .svc__s { margin-top: 2px; font-size: 13.5px; font-weight: 600; color: var(--muted); }

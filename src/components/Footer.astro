@@ -49,6 +49,7 @@ const other = isAcademy
       <b>Contact</b>
       <a href={enquiry} target="_blank" rel="noopener" data-cta={`${site}-footer`}>WhatsApp +{CONTACT.whatsapp.slice(0, 2)} {CONTACT.whatsapp.slice(2, 7)} {CONTACT.whatsapp.slice(7)}</a>
       <a href={`mailto:${CONTACT.email}`} data-cta={`${site}-footer`}>{CONTACT.email}</a>
+      {!isAcademy && <a href={CONTACT.gbp} target="_blank" rel="noopener">Find us on Google</a>}
       <a class="sf__other" href={other.href}>
         {other.label} <Icon name="arrow" />
         <small>{other.note}</small>

@@ -9,6 +9,8 @@ export const CONTACT = {
   instagram: 'https://www.instagram.com/tisviamarketing/',
   linkedin: 'https://www.linkedin.com/in/tisminmanoj/',
   location: 'Kerala, India',
+  /** The agency's Google Business Profile, as shared by the owner. */
+  gbp: 'https://share.google/NZ4V6SyCsB03i59zs',
 } as const;
 
 export const SITES = {

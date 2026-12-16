@@ -296,7 +296,7 @@ const schema = [
           {offerOn && (
             <p class="price__offer">
               <span class="price__tag">{ENROLMENT.offer.label}</span>
-              {ENROLMENT.offer.endsLabel ? <>Ends {ENROLMENT.offer.endsLabel}</> : <em>End date needed before this goes live</em>}
+              {ENROLMENT.offer.endsLabel ? <>{ENROLMENT.offer.note}. Ends {ENROLMENT.offer.endsLabel}.</> : <em>End date needed before this goes live</em>}
             </p>
           )}
           <div class="price__head">
@@ -365,7 +365,7 @@ const schema = [
   </a>
 
   <Reveal />
-  <Quiz config={ACADEMY_QUIZ} offer={offerOn && ENROLMENT.offer.endsLabel ? `${ENROLMENT.offer.label} until ${ENROLMENT.offer.endsLabel}` : ''} />
+  <Quiz config={ACADEMY_QUIZ} offer={offerOn && ENROLMENT.offer.endsLabel ? `${ENROLMENT.offer.label}: ${ENROLMENT.offer.regular} → ${ENROLMENT.fee}` : ''} />
   <Interact />
   <script is:inline>
     (function () {

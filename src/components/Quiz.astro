@@ -1,6 +1,6 @@
 ---
 /**
- * A playful entry quiz in a native <dialog>. It opens once per visitor, a few
+ * A playful entry quiz in a native <dialog>. It opens on every visit, a few
  * seconds after they arrive or on their first scroll, never for crawlers or
  * test browsers (add ?quiz to the URL to force it). Every answer is a big tap
  * target; the end screen opens WhatsApp with the answers written out.
@@ -26,11 +26,11 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   (function () {
     var d = document.getElementById('quiz');
     if (!d || !d.showModal) return;
-    var KEY = 'tv-quiz-' + data.site;
+    // Opens on every visit (the owner's choice): a few seconds in, or once
+    // the visitor starts scrolling, and only once per page view. Closing it
+    // is one tap. Automated browsers (crawlers, tests) never get it.
     var force = /[?&]quiz\b/.test(location.search);
-    var seen = false;
-    try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    if (!force && (seen || navigator.webdriver)) return;
+    if (!force && navigator.webdriver) return;
 
     var body = d.querySelector('.qz__body');
     var bar = d.querySelector('.qz__bar span');
@@ -50,7 +50,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
 
     var intro = function () {
       progress(0);
-      var off = data.offer ? '<p class="qz__offer">🎄 ' + esc(data.offer) + '</p>' : '';
+      var off = data.offer ? '<p class="qz__offer">' + esc(data.offer) + '</p>' : '';
       if (data.site === 'academy') { step(0, off); return; }
       swap(off + '<p class="qz__kicker">30-second quiz</p><h2 id="qz-title">' + esc(data.hello) + '</h2><p class="qz__p">' + esc(data.intro) + '</p>' +
         '<div class="qz__row"><button class="qz__go" type="button" data-go>' + esc(data.start) + ' →</button><button class="qz__skip" type="button" data-qz-close>Just looking</button></div>');
@@ -83,21 +83,18 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
       var lines = answers.map(function (x) { return '• ' + x.q + ' ' + x.a; }).join('\n');
       var href = 'https://wa.me/' + data.wa + '?text=' + encodeURIComponent(data.msg + '\n\n' + lines);
       track('quiz_complete', { result: key });
-      try { localStorage.setItem(KEY, '1'); } catch (err) {}
       swap('<p class="qz__kicker">Your result</p><div class="qz__burst" aria-hidden="true">🎉</div><h2 id="qz-title">' + esc(e.title) + '</h2><p class="qz__p">' + esc(e.body) + '</p>' +
-        (data.offer ? '<p class="qz__offer">🎄 ' + esc(data.offer) + '</p>' : '') +
+        (data.offer ? '<p class="qz__offer">' + esc(data.offer) + '</p>' : '') +
         '<a class="qz__go" href="' + href + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(e.cta) + '</a>' +
         '<button class="qz__skip" type="button" data-qz-close>Keep exploring the site</button>');
     };
 
     var close = function () {
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
       d.close();
     };
     d.addEventListener('click', function (e) {
       if (e.target.closest('[data-qz-close]') || e.target === d) close();
     });
-    d.addEventListener('cancel', function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} });
 
     var opened = false;
     var open = function () {
@@ -109,7 +106,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
     };
     var onScroll = function () { if (window.scrollY > 200) open(); };
     if (force) setTimeout(open, 300);
-    else { setTimeout(open, 6000); window.addEventListener('scroll', onScroll, { passive: true }); }
+    else { setTimeout(open, 4000); window.addEventListener('scroll', onScroll, { passive: true }); }
   })();
 </script>
 

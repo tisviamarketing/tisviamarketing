@@ -159,6 +159,7 @@ const floats = [
     <section class="hero scene" id="top">
       <div class="hero__orb hero__orb--a" data-par="-0.25" aria-hidden="true"></div>
       <div class="hero__orb hero__orb--b" data-par="0.2" aria-hidden="true"></div>
+      <div class="hero__fold">
       <div class="wrap hero__inner">
         <div class="hero__copy">
           <p class="hero__eyebrow">Meta ads agency · Kerala, India</p>
@@ -194,6 +195,10 @@ const floats = [
             </li>
           ))}
         </ul>
+      </div>
+      </div>
+
+      <div class="wrap">
         <ul class="stats" aria-label="Track record">
           {STATS.map((s) => (
             <li><b data-count>{s.n}</b><span>{s.s}</span></li>
@@ -468,9 +473,19 @@ const floats = [
     position: relative;
     background: var(--ink-bg);
     color: #fff;
-    padding-block: clamp(56px, 9vw, 112px) 0;
+    padding-block: 0;
     overflow: hidden;
     isolation: isolate;
+  }
+  /* The first screen: headline, podcast and the four result cards fill the
+     space under the header exactly and sit centred in it, so nothing is cut
+     off before the visitor scrolls. Track record and ticker follow below. */
+  .hero__fold {
+    min-height: calc(100svh - var(--bar-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(22px, 4.5vh, 56px);
   }
   /* graph paper that lights up under the pointer */
   .hero::before {
@@ -510,7 +525,7 @@ const floats = [
   }
   .hero h1 {
     color: #fff;
-    font-size: clamp(40px, 5.2vw, 70px);
+    font-size: min(clamp(40px, 5.2vw, 70px), 8.4vh);
     font-weight: 800;
     letter-spacing: -0.022em;
     line-height: 1.06;
@@ -535,7 +550,7 @@ const floats = [
   .hero h1 em { background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 
   /* floating proof */
-  .floats { margin-top: clamp(36px, 5vw, 56px); list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .floats { margin-top: clamp(22px, 4.5vh, 48px); list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .float, .float__in, .float__card { height: 100%; }
   .float__in { display: block; perspective: 900px; animation: bob 6s ease-in-out infinite; }
   .float__card { display: grid; position: relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
@@ -572,13 +587,33 @@ const floats = [
   .f4 .float__in { animation-delay: -1s; }
   @keyframes bob { 50% { transform: translateY(-10px); } }
   @media (max-width: 900px) {
-    .floats { grid-template-columns: 1fr 1fr; gap: 12px; }
     .float__in { animation: none; }
+    .hero__media { max-width: 560px; }
+  }
+  /* on touch screens a tap goes straight to the campaign: no flip */
+  @media (hover: none) {
+    .float__face--back { display: none; }
+    .float__in:hover .float__card { transform: none; }
+  }
+  /* phones: everything on the first screen, the four results in one row */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: clamp(28px, 8.3vw, 40px); max-width: none; }
+    .hero__fold { padding-block: 12px 16px; }
+    .hero__eyebrow { margin-bottom: 12px; font-size: 11px; }
+    .hero__lede { margin-top: 8px; font-size: 15.5px; line-height: 1.45; }
+    .hero__cta { margin-top: 16px; flex-wrap: nowrap; gap: 8px; }
+    .hero__cta :global(.btn) { width: auto; flex: 1 1 auto; min-height: 48px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+    .hero__inner { gap: 16px; }
+    .floats { margin-top: 14px; gap: 8px; }
+    .float__face { padding: 12px 8px 10px; border-radius: 14px; gap: 3px; }
+    .float b { font-size: clamp(17px, 5vw, 21px); }
+    .float__face > span { font-size: 11px; line-height: 1.25; }
+    .float__live { display: none; }
   }
 
   /* ---- stats ---- */
   .stats {
-    margin-top: clamp(40px, 6vw, 72px);
+    margin-top: clamp(8px, 2vw, 24px);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     border-top: 1px solid rgba(255, 255, 255, .14);
@@ -644,8 +679,11 @@ const floats = [
   .runs li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 15px; }
   .runs span { color: rgba(255, 255, 255, .74); }
   .runs b { color: #4ade80; font-weight: 700; }
-  .case__shot { display: block; width: 100%; padding: 0; background: none; cursor: zoom-in; margin-top: 18px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); }
-  .case__shot img { width: 100%; height: auto; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+  /* every screenshot sits in the same 2:1 glass frame, whatever its own
+     shape, so the four cards line up; tap opens it full size */
+  .case__shot { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 1; padding: 10px; cursor: zoom-in; margin-top: 18px; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-d-line); background: var(--glass-d), #0b1127; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+  .case__shot picture { display: contents; }
+  .case__shot img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
   .case__shot:hover img { transform: scale(1.03); }
   .results__note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }
   .results__more { margin-top: 30px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; color: rgba(255, 255, 255, .74); letter-spacing: -0.01em; }

@@ -235,7 +235,7 @@ npm run build
 
 ## Entry quiz (16 Dec 2026)
 
-- `Quiz.astro` + `src/data/quiz.ts`: a tap-to-answer quiz in a native `<dialog>`, once per visitor (localStorage `tv-quiz-agency` / `tv-quiz-academy`), after 6 s or the first scroll. It never opens for crawlers or test browsers (navigator.webdriver); add `?quiz` to force it. The end button opens WhatsApp with the answers (data-cta `agency-quiz` / `academy-quiz`).
+- `Quiz.astro` + `src/data/quiz.ts`: a tap-to-answer quiz in a native `<dialog>`, on every visit (Boss, 16 Dec: every time someone lands), once per page view, after 4 s or the first scroll. It never opens for crawlers or test browsers (navigator.webdriver); add `?quiz` to force it. The end button opens WhatsApp with the answers (data-cta `agency-quiz` / `academy-quiz`).
 - Academy year-end offer: `ENROLMENT.offer` in academy.ts (ends 31 Dec 2026). The badge and the quiz banner turn off at the first build after the end date; then set the fee to the regular price.
 - Agency price counts down from `OFFER.agency` (what agencies typically charge, owner's figure). Never show a struck-through former price that was never charged (the audit has always been ₹1,999).
 

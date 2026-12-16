@@ -1,0 +1,47 @@
+---
+/**
+ * The "What this website collects" section of both privacy policies.
+ *
+ * It follows the build: with no tracking IDs set it says the site records
+ * nothing; once PUBLIC_GA4_ID / PUBLIC_META_PIXEL_ID are set it describes
+ * exactly the tags that load, and that they wait for consent.
+ */
+import { ANALYTICS, TRACKING_ON } from '../data/site';
+---
+<h2>What this website collects</h2>
+<p>
+  The enquiry form on this site does not send anything to us or store anything. When you press
+  the button, it opens WhatsApp with your answers written into a message, and nothing reaches us
+  unless you choose to send that message.
+</p>
+{TRACKING_ON ? (
+  <>
+    <p>
+      With your permission, this site uses
+      {ANALYTICS.ga4 && ANALYTICS.pixel ? ' Google Analytics 4 and the Meta Pixel' : ANALYTICS.ga4 ? ' Google Analytics 4' : ' the Meta Pixel'}
+      to understand how visitors use the site and to measure our own advertising. They record the
+      pages you view, the buttons you press (for example "WhatsApp" or "Send on WhatsApp"), your
+      approximate location, device and browser, and how you reached the site. They set cookies
+      in your browser to do this.
+    </p>
+    <p>
+      None of this loads until you press <strong>Allow</strong> on the cookie banner. If you press
+      <strong>Decline</strong>, nothing is loaded and no cookies are set. You can change your
+      choice at any time with "Cookie settings" at the foot of any page.
+    </p>
+    <ul>
+      {ANALYTICS.ga4 && (
+        <li>Google Analytics is provided by Google. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+      )}
+      {ANALYTICS.pixel && (
+        <li>The Meta Pixel is provided by Meta Platforms. See <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's privacy policy</a>. Meta may use this data to show you our ads on Facebook and Instagram.</li>
+      )}
+    </ul>
+    <p>We use this data only in aggregate and for our own marketing. We do not sell it.</p>
+  </>
+) : (
+  <p>
+    There is no login, no advertising pixel and no analytics script. The site sets no cookies,
+    and nothing you do on the page is recorded by us.
+  </p>
+)}

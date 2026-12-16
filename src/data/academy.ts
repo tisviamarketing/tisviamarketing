@@ -36,6 +36,43 @@ export const INCLUDED = [
   'A final campaign project and a Certificate of Completion',
 ];
 
+/** Who the course is for, from the FAQ answer. One line each. */
+export const AUDIENCE = [
+  { t: 'Beginners', d: 'No experience needed. It starts at zero.' },
+  { t: 'Freelancers', d: 'Add paid ads to the services you can sell.' },
+  { t: 'Business owners', d: 'Run your own ads, or judge the people who do.' },
+  { t: 'Working marketers', d: 'Move from boosting posts to running campaigns on numbers.' },
+] as const;
+
+/**
+ * The next batch. Leave `date` empty until it is fixed: the page then sends
+ * people to WhatsApp for it, and previews show a placeholder.
+ * Example: { date: '2027-01-12', label: 'Monday 12 January 2027', seats: 20 }
+ */
+export const NEXT_BATCH: { date: string; label: string; seats?: number } = {
+  date: '',
+  label: '',
+};
+
+export const ENQUIRY_FIELDS = [
+  { name: 'name', label: 'Your name', type: 'text', required: true, autocomplete: 'name' },
+  {
+    name: 'who',
+    label: 'I am a',
+    type: 'choice',
+    required: true,
+    options: ['Student', 'Freelancer', 'Business owner', 'Working marketer', 'Other'],
+  },
+  {
+    name: 'batch',
+    label: 'Preferred batch',
+    type: 'choice',
+    required: true,
+    options: ['Morning', 'Evening', 'Either'],
+  },
+  { name: 'msg', label: 'Your question', type: 'textarea', placeholder: 'Anything you want to know before joining' },
+] as const;
+
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Do I need any experience?',
@@ -93,7 +130,9 @@ export const TESTIMONIALS = [
     w: 620,
     h: 672,
     alt: 'LinkedIn message from a performance marketing student: "I am one of your performance marketing student from HACA, your classes are interesting and happy to to learn from you."',
-    cap: 'A student, on LinkedIn.',
+    // This student studied with the mentor at HACA, another institute, not
+    // at Tisvia Marketing Academy. The caption has to say so.
+    cap: 'A student from the mentor’s classes at HACA (another institute), on LinkedIn.',
   },
   {
     src: '/t/t2',
@@ -106,7 +145,8 @@ export const TESTIMONIALS = [
     src: '/t/t3',
     w: 342,
     h: 605,
-    alt: 'WhatsApp message from a client reporting cost per result falling from ₹23 to ₹7 and 74 enquiries from ₹550 spent.',
-    cap: 'A client, on a campaign the mentor ran.',
+    // A student's chat (owner, Dec 2026), not an agency client. Academy only.
+    alt: 'WhatsApp chat with a student who used a creative the mentor suggested, reporting cost per result falling from ₹23 to ₹7 and 74 enquiries from ₹550 spent.',
+    cap: 'A student, after trying a creative the mentor suggested.',
   },
 ] as const;

@@ -35,9 +35,48 @@ If the academy subdomain changes, update the `has.value` host in `vercel.json`;
 it is an exact string match.
 
 ## Content
-All academy copy lives in `src/data/academy.ts`; contact details in
-`src/data/site.ts`. The academy page is deliberately short — about 700 words
-across seven numbered blocks. Keep it that way: long copy is a regression here.
+Agency copy lives in `src/data/agency.ts`, academy copy in
+`src/data/academy.ts`, contact details and build flags in `src/data/site.ts`.
+
+The agency page is a full landing page (services, a client result, process,
+founder, FAQ, enquiry form). Its facts come only from the policies, the
+academy page and the client screenshots — see the header of `agency.ts`.
+
+### Placeholders
+Content the owner still has to send is wrapped in `Placeholder.astro` or
+`{SHOW_PLACEHOLDERS && …}`. Placeholders render on `npm run dev` and on Vercel
+**preview** deployments only (`VERCEL_ENV` is not `production`), so a missing
+case study or batch date is visible while reviewing and never ships. Force
+them on in a local build with `SHOW_PLACEHOLDERS=1 npm run build`.
+
+### Next batch
+Set `NEXT_BATCH` in `src/data/academy.ts`. While `date` is empty the page
+sends people to WhatsApp for it; once set, the hero shows it and the Course
+schema gets a `courseSchedule`.
+
+## Enquiries and tracking
+- Every WhatsApp link carries a `(ref: …)` last line naming the page and
+  button (`agency-hero`, `academy-fee`, `agency-form`, …), built by `wa()`.
+  A chat can be traced to its button with no analytics at all.
+- `EnquiryForm.astro` has no backend: it writes the answers into a WhatsApp
+  message. Nothing is stored, which is what the privacy policies say.
+- `Analytics.astro` always ships a tiny click listener that pushes
+  `whatsapp_click`, `email_click` and `generate_lead` to `dataLayer`.
+- **GA4 and the Meta Pixel load only when their IDs are set** as Vercel
+  environment variables `PUBLIC_GA4_ID` (`G-…`) and `PUBLIC_META_PIXEL_ID`
+  (digits), and only after the visitor presses Allow on the consent banner.
+  Set them for Production and redeploy. With them set, the "What this website
+  collects" section of both privacy policies (`SiteDataPolicy.astro`) switches
+  to describe the tags, and a "Cookie settings" link appears in the footer.
+  Malformed IDs are ignored.
+
+## Redirects
+`vercel.json` 301s `/main/*` and `/academy/*` to the right host, so neither
+build folder is reachable as a duplicate of the other site. Only the real
+hostnames are matched, so preview URLs still serve `/academy/` for review.
+`www.tisviamarketing.in` and `tisviamarketing-academy.vercel.app` should be
+set to redirect in the Vercel dashboard (Domains), not here. The academy page is deliberately short. Keep it that way: long copy is a
+regression here.
 
 Legal qualifiers are deliberate and must survive edits:
 - Ad spend is *"up to ₹10 crore managed"*.
@@ -47,7 +86,10 @@ Legal qualifiers are deliberate and must survive edits:
 - No campaign result, income or client is guaranteed.
 
 The message screenshots in `public/t/` are cropped and redacted: a student's
-phone number is blurred in `t2`. Do not re-crop from the originals on the
+phone number is blurred in `t2`, and the student's name is blurred in `t3` (a student's chat, academy only).
+Clients are kept anonymous on both sites (owner's decision, Dec 2026): the
+case studies in `src/data/agency.ts` and the crops in `public/r/` name the
+sector only. Never add a client name, logo or identifying ad name. Do not re-crop from the originals on the
 client's machine without redacting again.
 
 ## Still needed before this is advertised
@@ -56,6 +98,8 @@ client's machine without redacting again.
 
 ## Performance rules
 These are the things that made the page lag, and they stay fixed:
+- **CSS is inlined** (`inlineStylesheets: 'always'`): no render-blocking
+  stylesheet requests.
 - **No `filter: blur()` on the hero.** The moving gradient is three
   `radial-gradient` circles moved by `transform`. A blurred box re-renders an
   offscreen buffer every frame and is what killed it on a phone.
@@ -122,15 +166,17 @@ technical one**: full refund 7+ days before a batch, 50% inside 7 days and
 before day 1, none once the first session is delivered, one free transfer with
 48 hours' notice. Change them in `src/pages/academy/refund.astro`.
 
-Legal qualifiers that used to sit under the academy price box now live only in
-the FAQ and in `/terms/` — live ad spend is separate from the fee, and the
-certificate is conditional on the assignments and the final assessment. If the
-FAQ is ever cut, those have to land somewhere else on the page.
+Legal qualifiers sit under the academy price box, in the FAQ and in
+`/terms/` — live ad spend is separate from the fee, and the certificate is
+conditional on the assignments and the final assessment.
 
 ## Accessibility rules that are load-bearing
 - `--muted` is `#6b7284`: 4.81:1 on white and 4.53:1 on `--bg-soft`. The old
   `#767d91` was 4.11:1 and failed AA everywhere it was used.
 - `.cta__p` is `#eef1ff` on `--blue` (4.56:1). `#dbe2ff` was 3.99:1.
+- The phone docks are `visibility: hidden` and `tabindex="-1"` while off
+  screen, so they never take keyboard focus invisibly.
+- Muted text never sits on `--blue-wash` (4.41:1); use `--bg-soft`.
 - The academy bar ships with `bar--over` because that is correct while the
   hero fills the screen, and JS removes it after. With JS off nothing would,
   so a `<noscript>` block forces the solid bar — otherwise white type sits

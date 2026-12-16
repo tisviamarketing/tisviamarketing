@@ -1,0 +1,139 @@
+---
+/**
+ * Footer shared by both home pages and every policy page.
+ * `site` picks the brand, the WhatsApp message and the cross-link.
+ */
+import Icon from './Icon.astro';
+import { CONTACT, SITES, TRACKING_ON, wa } from '../data/site';
+
+interface Props {
+  site: 'agency' | 'academy';
+  /** In-page section links, shown on the home pages only. */
+  sections?: { href: string; label: string }[];
+  /** Short line under the brand name. */
+  tagline?: string;
+}
+const { site, sections = [], tagline } = Astro.props;
+
+const isAcademy = site === 'academy';
+const brand = isAcademy ? 'Tisvia Marketing Academy' : 'Tisvia Marketing';
+const enquiry = isAcademy
+  ? wa("Hi, I'm interested in the performance marketing course.", 'academy-footer')
+  : wa("Hi Tisvia, I'd like to talk about marketing for my business.", 'agency-footer');
+const other = isAcademy
+  ? { href: SITES.agency, label: 'Tisvia Marketing agency', note: 'Hire us to run your ads' }
+  : { href: SITES.academy, label: 'Tisvia Marketing Academy', note: 'Learn to run ads yourself' };
+---
+<footer class="sf">
+  <div class:list={['wrap sf__grid', { 'sf__grid--2': sections.length === 0 }]}>
+    <div class="sf__brand">
+      <b>{brand}</b>
+      {tagline && <p>{tagline}</p>}
+      <p>{CONTACT.location}</p>
+      <nav class="sf__social" aria-label={`${brand} elsewhere`}>
+        <a href={enquiry} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener" data-cta={`${site}-footer`}><Icon name="whatsapp" /></a>
+        <a href={CONTACT.instagram} aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><Icon name="instagram" /></a>
+        <a href={CONTACT.linkedin} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" /></a>
+        <a href={`mailto:${CONTACT.email}`} aria-label="Email" title="Email" data-cta={`${site}-footer`}><Icon name="mail" /></a>
+      </nav>
+    </div>
+
+    {sections.length > 0 && (
+      <nav class="sf__col" aria-label="On this page">
+        <b>On this page</b>
+        {sections.map((s) => <a href={s.href}>{s.label}</a>)}
+      </nav>
+    )}
+
+    <nav class="sf__col" aria-label="Contact">
+      <b>Contact</b>
+      <a href={enquiry} target="_blank" rel="noopener" data-cta={`${site}-footer`}>WhatsApp +{CONTACT.whatsapp.slice(0, 2)} {CONTACT.whatsapp.slice(2, 7)} {CONTACT.whatsapp.slice(7)}</a>
+      <a href={`mailto:${CONTACT.email}`} data-cta={`${site}-footer`}>{CONTACT.email}</a>
+      {!isAcademy && <a href={CONTACT.gbp} target="_blank" rel="noopener">Find us on Google</a>}
+      <a class="sf__other" href={other.href}>
+        {other.label} <Icon name="arrow" />
+        <small>{other.note}</small>
+      </a>
+    </nav>
+  </div>
+
+  <div class="wrap sf__base">
+    <p>&copy; {new Date().getFullYear()} {brand}</p>
+    <nav aria-label="Policies">
+      <a href="/terms/">Terms</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/refund/">Refunds &amp; cancellation</a>
+      {TRACKING_ON && <button type="button" class="sf__cookie" onclick="window.tvConsentReset && window.tvConsentReset()">Cookie settings</button>}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .sf {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(44px, 6vw, 64px);
+    font-size: 14.5px;
+    color: var(--body);
+  }
+  .sf__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    gap: 36px clamp(24px, 5vw, 60px);
+  }
+  .sf__grid--2 { grid-template-columns: 1.4fr 1.2fr; }
+  @media (max-width: 760px) { .sf__grid { grid-template-columns: 1fr; } }
+
+  .sf b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 10px; }
+  .sf__brand p { color: var(--muted); line-height: 1.55; margin-bottom: 4px; max-width: 34ch; }
+
+  .sf__col { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .sf__col a { padding: 6px 0; min-height: 32px; transition: color .2s ease; }
+  .sf__col a:hover { color: var(--blue-deep); text-decoration: underline; }
+
+  .sf__other {
+    margin-top: 10px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 7px;
+    font-weight: 600;
+    color: var(--blue-deep);
+  }
+  .sf__other :global(svg) { width: 14px; height: 14px; }
+  .sf__other small { flex-basis: 100%; font-weight: 400; font-size: 13px; color: var(--muted); }
+
+  .sf__social { display: flex; gap: 8px; margin-top: 16px; }
+  .sf__social a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--body);
+    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .sf__social a:hover { color: #fff; background: var(--blue); border-color: var(--blue); }
+  .sf__social :global(svg) { width: 16px; height: 16px; }
+
+  .sf__base {
+    margin-top: clamp(36px, 5vw, 52px);
+    padding-block: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .sf__base nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .sf__base a, .sf__cookie {
+    display: inline-block;
+    padding: 4px 0;
+    min-height: 28px;
+    color: var(--body);
+  }
+  .sf__base a:hover, .sf__cookie:hover { color: var(--blue-deep); text-decoration: underline; }
+  .sf__cookie { background: none; border: 0; font: inherit; cursor: pointer; }
+</style>

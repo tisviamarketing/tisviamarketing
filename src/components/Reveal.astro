@@ -1,0 +1,31 @@
+---
+/**
+ * Fades sections in as they scroll into view. Content is visible by default:
+ * the class that hides it is only added once this script runs, never with
+ * reduced motion, and a timer removes it if the observer never fires.
+ */
+---
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    root.classList.add('js-reveal');
+    var seen = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-in');
+            seen.unobserve(entries[i].target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.06 }
+    );
+    var items = document.querySelectorAll('.reveal');
+    for (var j = 0; j < items.length; j++) seen.observe(items[j]);
+    setTimeout(function () {
+      if (!document.querySelector('.reveal.is-in')) root.classList.remove('js-reveal');
+    }, 2500);
+  })();
+</script>

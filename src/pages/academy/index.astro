@@ -1,14 +1,30 @@
 ---
 import Layout from '../../components/Layout.astro';
 import Icon from '../../components/Icon.astro';
-import { CONTACT, SITES, wa } from '../../data/site';
-import { DAYS, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, TESTIMONIALS } from '../../data/academy';
+import Footer from '../../components/Footer.astro';
+import Reveal from '../../components/Reveal.astro';
+import Interact from '../../components/Interact.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
+import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
+import {
+  AUDIENCE, DAYS, ENQUIRY_FIELDS, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
+} from '../../data/academy';
 
-const title = 'Performance Marketing Course — Tisvia Marketing Academy';
+const title = 'Performance Marketing Course | Tisvia Marketing Academy';
 const description =
   'A 10-day live performance marketing course on Meta ads. Two hours a day, on a real ad account, in Malayalam and English. Learn to run ads that bring leads and sales. ₹9,999.';
 
-const enquiry = wa("Hi, I'm interested in the performance marketing course.");
+const hello = "Hi, I'm interested in the performance marketing course.";
+const enquiry = (ref: string) => wa(hello, `academy-${ref}`);
+
+const sections = [
+  { href: '#course', label: 'Course' },
+  { href: '#mentor', label: 'Mentor' },
+  { href: '#reviews', label: 'Reviews' },
+  { href: '#fee', label: 'Fee and enrolment' },
+  { href: '#faq', label: 'Questions' },
+];
 
 const schema = [
   {
@@ -38,6 +54,7 @@ const schema = [
       '@type': 'CourseInstance',
       courseMode: 'online',
       courseWorkload: 'PT20H',
+      ...(NEXT_BATCH.date ? { courseSchedule: { '@type': 'Schedule', startDate: NEXT_BATCH.date, repeatCount: 10, repeatFrequency: 'Daily', duration: 'PT2H' } } : {}),
       inLanguage: ['ml', 'en'],
       instructor: {
         '@type': 'Person',
@@ -58,7 +75,7 @@ const schema = [
     syllabusSections: DAYS.map((d, i) => ({
       '@type': 'Syllabus',
       position: i + 1,
-      name: `Day ${d.n} — ${d.t}`,
+      name: `Day ${d.n}: ${d.t}`,
     })),
   },
   {
@@ -79,7 +96,8 @@ const schema = [
   canonical={`${SITES.academy}/`}
   schema={schema}
   ogImage={`${SITES.academy}/og.png`}
-  ogImageAlt="Tisvia Marketing Academy — 10-day live performance marketing course"
+  ogImageAlt="Tisvia Marketing Academy, 10-day live performance marketing course"
+  site="academy"
 >
   <a class="skip" href="#main">Skip to content</a>
 
@@ -98,15 +116,17 @@ const schema = [
 
   <header class="bar bar--over">
     <div class="wrap bar__inner">
-      <a href="#top" class="bar__brand" aria-label="Tisvia Marketing Academy — top of page">
+      <a href="#top" class="bar__brand" aria-label="Tisvia Marketing Academy, back to top">
         <img src="/logo-academy.png" width="420" height="225" alt="Tisvia Marketing Academy" fetchpriority="high" />
       </a>
-      <nav class="bar__nav" aria-label="Sections">
+      <nav class="bar__nav" aria-label="Sections" data-spy>
         <a href="#course">Course</a>
         <a href="#mentor">Mentor</a>
+        <a href="#reviews">Reviews</a>
         <a href="#fee">Fee</a>
+        <a href="#faq">Questions</a>
       </nav>
-      <a class="btn btn--solid bar__cta" href={enquiry} target="_blank" rel="noopener">Enquire</a>
+      <a class="btn btn--solid bar__cta" href={enquiry('header')} target="_blank" rel="noopener">Enquire</a>
     </div>
   </header>
 
@@ -128,11 +148,20 @@ const schema = [
         </p>
 
         <div class="hero__cta">
-          <a class="btn btn--solid" href={enquiry} target="_blank" rel="noopener">
-            <Icon name="whatsapp" /> Enquire now
+          <a class="btn btn--solid magnet" href={enquiry('hero')} target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Ask for the next batch
           </a>
-          <a class="btn btn--line" href="#course">See course details</a>
+          <a class="btn btn--line" href="#course">See what you learn</a>
         </div>
+
+        <p class="hero__batch">
+          {NEXT_BATCH.date
+            ? <>Next batch starts <b>{NEXT_BATCH.label}</b>{NEXT_BATCH.seats && <> · {NEXT_BATCH.seats} seats</>} · Morning and evening batches</>
+            : <>Morning and evening batches · Message us for the next start date</>}
+        </p>
+        {!NEXT_BATCH.date && (
+          <div class="hero__ph"><Placeholder dark label="Next batch date, times and seats" need="Set NEXT_BATCH in src/data/academy.ts (or send me the date, morning/evening times and seat limit)." /></div>
+        )}
       </div>
     </section>
 
@@ -146,8 +175,15 @@ const schema = [
           from the first week, and you get your work checked.
         </p>
 
+        <h3 class="sub-h reveal">Who it is for</h3>
+        <ul class="aud reveal stagger">
+          {AUDIENCE.map((a) => (
+            <li class="spot"><b>{a.t}</b><span>{a.d}</span></li>
+          ))}
+        </ul>
+
         <h3 class="sub-h reveal">What you learn, day by day</h3>
-        <ol class="days reveal" aria-label="The ten days">
+        <ol class="days reveal stagger" aria-label="The ten days">
           {DAYS.map((d) => (
             <li><span>{d.n}</span>{d.t}</li>
           ))}
@@ -195,7 +231,7 @@ const schema = [
 
             <ul class="stats">
               {MENTOR_STATS.map((s) => (
-                <li><b>{s.n}</b><span>{s.s}</span></li>
+                <li><b data-count>{s.n}</b><span>{s.s}</span></li>
               ))}
             </ul>
 
@@ -206,7 +242,7 @@ const schema = [
         </div>
 
         <h3 class="sub-h reveal" id="reviews">Reviews</h3>
-        <div class="shots reveal">
+        <div class="shots reveal stagger">
           {TESTIMONIALS.map((t) => (
             <figure>
               <picture>
@@ -219,9 +255,15 @@ const schema = [
         </div>
 
         <p class="note reveal" style="margin-top:24px">
-          Unedited screenshots from students and clients. Personal phone numbers have been removed.
+          Unedited screenshots from students. Personal phone numbers have been removed.
           These are their results, not a promise of yours.
         </p>
+
+        {SHOW_PLACEHOLDERS && (
+          <div style="margin-top:20px">
+            <Placeholder label="Tisvia Academy student reviews" need="Screenshots or quotes from students of Tisvia Marketing Academy batches (with permission), and any outcomes such as a first client, a job or freelance work." />
+          </div>
+        )}
       </div>
     </section>
 
@@ -230,15 +272,41 @@ const schema = [
       <div class="wrap">
         <h2 class="reveal">Fee</h2>
 
-        <div class="price reveal">
+        <div class="fee-grid">
+        <div class="price reveal spot">
           <div class="price__head">
-            <b>{ENROLMENT.fee}</b>
+            <b data-count>{ENROLMENT.fee}</b>
             <span>{ENROLMENT.feeUnit}</span>
           </div>
 
-          <a class="btn btn--solid price__btn" href={enquiry} target="_blank" rel="noopener">
+          <ul class="price__inc">
+            {INCLUDED.map((i) => (
+              <li><Icon name="check" />{i}</li>
+            ))}
+          </ul>
+
+          <a class="btn btn--solid price__btn" href={enquiry('fee')} target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Enquire on WhatsApp
           </a>
+          <p class="price__fine">
+            Live ad spend is separate from the fee. The certificate is given once the assignments
+            and final assessment are done. <a href="/refund/">Refund policy</a>
+          </p>
+          <Placeholder label="Payment options" need="UPI, card, EMI or instalments? Any early-bird price or deadline?" />
+        </div>
+
+        <div class="enrol reveal spot" id="enquire">
+          <h3>Ask about the next batch</h3>
+          <p>Three quick answers and WhatsApp opens with them filled in.</p>
+          <EnquiryForm
+            id="academy-enquiry"
+            opener="Hi, I'm interested in the performance marketing course."
+            cta="academy-form"
+            fields={ENQUIRY_FIELDS as unknown as Field[]}
+            submit="Send on WhatsApp"
+          />
+        </div>
+
         </div>
 
         <h3 class="sub-h reveal" id="faq">Questions</h3>
@@ -254,65 +322,26 @@ const schema = [
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot__inner">
-      <p><b>Tisvia Marketing Academy</b>{CONTACT.location}</p>
-      <div class="foot__right">
-        <nav class="foot__social" aria-label="Tisvia Marketing Academy elsewhere">
-          <a href={enquiry} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><Icon name="whatsapp" /></a>
-          <a href={CONTACT.instagram} aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><Icon name="instagram" /></a>
-          <a href={CONTACT.linkedin} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" /></a>
-          <a href={`mailto:${CONTACT.email}`} aria-label="Email" title="Email"><Icon name="mail" /></a>
-        </nav>
-        <nav class="foot__links" aria-label="Policies">
-          <a href="/terms/">Terms</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/refund/">Refunds &amp; cancellation</a>
-          <a href={SITES.agency}>Tisvia Marketing</a>
-        </nav>
-      </div>
-    </div>
-  </footer>
+  <Footer site="academy" sections={sections} tagline="A 10-day live performance marketing course, in Malayalam and English." />
 
   <!-- phone-only: the price and the button never leave the screen -->
   <a
     class="dock"
-    href={enquiry}
+    href={enquiry('dock')}
     target="_blank"
     rel="noopener"
-    aria-label={`Enquire on WhatsApp — ${ENROLMENT.fee} ${ENROLMENT.feeUnit}`}
+    aria-hidden="true"
+    tabindex="-1"
+    aria-label={`Enquire on WhatsApp, ${ENROLMENT.fee} ${ENROLMENT.feeUnit}`}
   >
     <span class="dock__p">{ENROLMENT.fee}<i>{ENROLMENT.feeUnit}</i></span>
     <span class="dock__b"><Icon name="whatsapp" /> Enquire</span>
   </a>
 
+  <Reveal />
+  <Interact />
   <script is:inline>
     (function () {
-      var root = document.documentElement;
-      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      if (!calm.matches && 'IntersectionObserver' in window) {
-        root.classList.add('js-reveal');
-        var seen = new IntersectionObserver(
-          function (entries) {
-            for (var i = 0; i < entries.length; i++) {
-              if (entries[i].isIntersecting) {
-                entries[i].target.classList.add('is-in');
-                seen.unobserve(entries[i].target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -10% 0px', threshold: 0.06 }
-        );
-        var items = document.querySelectorAll('.reveal');
-        for (var j = 0; j < items.length; j++) seen.observe(items[j]);
-
-        // safety net: if nothing has fired, never leave content invisible
-        setTimeout(function () {
-          if (!document.querySelector('.reveal.is-in')) root.classList.remove('js-reveal');
-        }, 2500);
-      }
-
       // the bar sits on the gradient over the hero, and on white after it
       var bar = document.querySelector('.bar');
       var hero = document.querySelector('.hero');
@@ -327,7 +356,13 @@ const schema = [
       var dock = document.querySelector('.dock');
       if (dock && hero && 'IntersectionObserver' in window) {
         new IntersectionObserver(
-          function (e) { dock.classList.toggle('dock--on', !e[0].isIntersecting); },
+          function (e) {
+            var on = !e[0].isIntersecting;
+            dock.classList.toggle('dock--on', on);
+            // off-screen, it must not take keyboard focus or be read out
+            if (on) { dock.removeAttribute('aria-hidden'); dock.removeAttribute('tabindex'); }
+            else { dock.setAttribute('aria-hidden', 'true'); dock.setAttribute('tabindex', '-1'); }
+          },
           { rootMargin: '0px' }
         ).observe(hero);
       }
@@ -338,19 +373,6 @@ const schema = [
 <style>
   /* height of the sticky bar; the hero slides under it */
   .bar, .hero { --bar-h: 62px; }
-
-  .skip {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    background: var(--blue);
-    color: #fff;
-    padding: 12px 18px;
-    border-radius: 0 0 8px 0;
-    font-weight: 600;
-    z-index: 20;
-  }
-  .skip:focus { left: 0; }
 
   /* ---- bar ---- */
   .bar {
@@ -390,7 +412,8 @@ const schema = [
     font-weight: 500;
   }
   .bar__nav a { color: var(--body); padding: 6px 0; transition: color .2s ease; }
-  .bar__nav a:hover { color: var(--ink); }
+  .bar__nav a:hover, .bar__nav a.is-active { color: var(--ink); }
+  .bar--over .bar__nav a.is-active { color: #fff; }
   .bar__cta { min-height: 42px; padding: 0 20px; font-size: 14.5px; }
 
   @media (max-width: 880px) {
@@ -510,18 +533,6 @@ const schema = [
     .hero__cta :global(.btn) { width: 100%; }
   }
 
-  /* ---- reveal on scroll ---- */
-  :global(.js-reveal) .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  :global(.js-reveal) .reveal.is-in {
-    opacity: 1;
-    transform: none;
-    transition: opacity .6s cubic-bezier(.22, .61, .36, 1),
-                transform .6s cubic-bezier(.22, .61, .36, 1);
-  }
-
   /* ---- headings ---- */
   h2 { font-size: clamp(26px, 3.6vw, 38px); }
 
@@ -532,6 +543,32 @@ const schema = [
     margin-bottom: 4px;
     scroll-margin-top: 76px;
   }
+
+  .hero__batch { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .72); }
+  .hero__batch b { color: #fff; }
+  .hero__ph { max-width: 520px; margin: 16px auto 0; text-align: left; }
+
+  /* ---- who it is for ---- */
+  .aud {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 900px) { .aud { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .aud { grid-template-columns: 1fr; } }
+  .aud li {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .aud b { color: var(--ink); font-size: 16px; }
 
   /* ---- the ten days ---- */
   .days {
@@ -553,6 +590,13 @@ const schema = [
     letter-spacing: 0;
     color: var(--ink);
   }
+  .days li { transition: padding-left .25s ease, color .2s ease, background-color .2s ease; }
+  .days li:hover { padding-left: 10px; color: var(--blue-deep); background: linear-gradient(90deg, var(--blue-wash), transparent 70%); }
+  .days li:hover span { color: var(--blue); }
+  .aud li { transition: border-color .2s ease, box-shadow .2s ease; }
+  .aud li:hover { border-color: #c7d0ff; box-shadow: 0 12px 30px rgba(35, 64, 217, .08); }
+  .shots img { transition: transform .3s ease, box-shadow .3s ease; }
+  .shots figure:hover img { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10, 15, 31, .12); }
   .days li span {
     font-size: 12px;
     font-weight: 700;
@@ -669,7 +713,34 @@ const schema = [
   }
   .price__head span { font-size: 14px; color: var(--muted); }
 
-  .price__btn { margin-top: 26px; width: 100%; }
+  .price__btn { margin-top: 24px; width: 100%; }
+
+  .price__inc { display: flex; flex-direction: column; gap: 9px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .price__inc li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .price__inc :global(svg) { width: 15px; height: 15px; color: var(--blue); margin-top: 3px; }
+  .price__fine { margin: 14px 0 16px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .price__fine a { color: var(--blue-deep); text-decoration: underline; }
+
+  .fee-grid {
+    margin-top: clamp(22px, 3vw, 30px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(20px, 3vw, 32px);
+    align-items: start;
+  }
+  .fee-grid .price { margin-top: 0; max-width: none; }
+  @media (max-width: 880px) { .fee-grid { grid-template-columns: 1fr; } }
+
+  .enrol {
+    border-radius: 20px;
+    padding: clamp(24px, 4vw, 40px);
+    /* --bg-soft, not --blue-wash: --muted on the wash is 4.41:1 and fails AA */
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    scroll-margin-top: 76px;
+  }
+  .enrol h3 { font-size: clamp(20px, 2.4vw, 24px); }
+  .enrol > p { margin: 6px 0 22px; font-size: 15.5px; }
 
   /* ---- questions ---- */
   .faq { margin-top: 14px; border-top: 1px solid var(--line); }
@@ -704,42 +775,6 @@ const schema = [
   .faq__i :global(svg) { width: 13px; height: 13px; }
   details[open] .faq__i { transform: rotate(45deg); border-color: var(--blue); color: var(--blue); }
 
-  /* ---- footer ---- */
-  .foot { border-top: 1px solid var(--line); padding-block: 36px; }
-  .foot__inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px 36px;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .foot__inner b { color: var(--ink); display: block; }
-  .foot__right {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 28px;
-  }
-  .foot__links { display: flex; gap: 12px 20px; flex-wrap: wrap; }
-  .foot__links a { color: var(--body); transition: color .2s ease; }
-  .foot__links a:hover { color: var(--blue-deep); text-decoration: underline; }
-
-  .foot__social { display: flex; gap: 8px; }
-  .foot__social a {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    color: var(--body);
-    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
-  }
-  .foot__social a:hover { color: #fff; background: var(--blue); border-color: var(--blue); }
-  .foot__social :global(svg) { width: 16px; height: 16px; }
-
   /* ---- phone dock ---- */
   .dock { display: none; }
 
@@ -763,7 +798,8 @@ const schema = [
       opacity: 0;
       transition: transform .32s cubic-bezier(.22, .61, .36, 1), opacity .32s ease;
     }
-    .dock--on { transform: none; opacity: 1; }
+    .dock { visibility: hidden; transition: transform .32s cubic-bezier(.22, .61, .36, 1), opacity .32s ease, visibility 0s linear .32s; }
+    .dock--on { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
 
     .dock__p {
       font-size: 17px;
@@ -794,6 +830,6 @@ const schema = [
     .dock__b :global(svg) { width: 16px; height: 16px; }
 
     /* room so the dock never covers the last line of the page */
-    .foot { padding-bottom: 92px; }
+    :global(.sf) { padding-bottom: 92px; }
   }
 </style>

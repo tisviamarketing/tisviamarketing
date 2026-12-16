@@ -1,0 +1,171 @@
+---
+/**
+ * Conversion tracking, shared by both sites.
+ *
+ * Always shipped (about 1 KB, no network, no cookies): a click listener that
+ * names every enquiry — WhatsApp, email, phone, enquiry form — and pushes it
+ * to `window.dataLayer`. That costs nothing and means the events are already
+ * wired the day tags are switched on.
+ *
+ * Only when PUBLIC_GA4_ID and/or PUBLIC_META_PIXEL_ID are set in Vercel:
+ * a consent banner, and GA4 / Meta Pixel loaded *after* the visitor accepts.
+ * Nothing third-party loads before that, and nothing at all if they decline.
+ *
+ * Events sent once consent is given:
+ *   whatsapp_click  (GA4)  + Contact (Pixel)   any wa.me link
+ *   email_click     (GA4)  + Contact (Pixel)   any mailto: link
+ *   generate_lead   (GA4)  + Lead    (Pixel)   enquiry form sent to WhatsApp
+ * Each carries `cta` (which button) and `site` (agency or academy).
+ */
+import { ANALYTICS, TRACKING_ON } from '../data/site';
+
+interface Props { site: 'agency' | 'academy'; }
+const { site } = Astro.props;
+
+const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: ANALYTICS.pixel, on: TRACKING_ON });
+---
+
+<!-- not define:vars: the IDs are validated in site.ts, and this keeps the
+     config a plain JSON literal -->
+<script is:inline set:html={`window.__tv=${cfg};`}></script>
+<script is:inline>
+  (function () {
+    var C = window.__tv;
+    var w = window;
+    w.dataLayer = w.dataLayer || [];
+    var KEY = 'tv-consent';
+    var loaded = false;
+
+    function consent() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+
+    function load() {
+      if (loaded || !C.on) return;
+      loaded = true;
+      if (C.ga4) {
+        w.gtag = function () { w.dataLayer.push(arguments); };
+        w.gtag('js', new Date());
+        w.gtag('config', C.ga4);
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4;
+        document.head.appendChild(g);
+      }
+      if (C.pixel) {
+        var f = (w.fbq = function () {
+          f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments);
+        });
+        if (!w._fbq) w._fbq = f;
+        f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(s);
+        w.fbq('init', C.pixel);
+        w.fbq('track', 'PageView');
+      }
+    }
+
+    /** Names a conversion. Safe to call with no tags loaded. */
+    w.tvTrack = function (name, params) {
+      var p = Object.assign({ site: C.site }, params || {});
+      w.dataLayer.push(Object.assign({ event: name }, p));
+      if (!loaded) return;
+      if (w.gtag) w.gtag('event', name, p);
+      if (w.fbq) {
+        var px = name === 'generate_lead' ? 'Lead' : 'Contact';
+        w.fbq('track', px, { content_name: p.cta || name, content_category: C.site });
+      }
+    };
+
+    // which button: an explicit data-cta, else the "(ref: …)" in the message
+    function ctaOf(a) {
+      if (a.dataset.cta) return a.dataset.cta;
+      var m = decodeURIComponent(a.getAttribute('href') || '').match(/\(ref: ([\w-]+)\)/);
+      return m ? m[1] : 'unlabelled';
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      if (h.indexOf('wa.me/') !== -1) w.tvTrack('whatsapp_click', { cta: ctaOf(a) });
+      else if (h.indexOf('mailto:') === 0) w.tvTrack('email_click', { cta: ctaOf(a) });
+    }, { capture: true });
+
+    if (!C.on) return;
+
+    if (consent() === 'yes') load();
+
+    function banner() {
+      var b = document.getElementById('consent');
+      if (!b) return;
+      b.hidden = false;
+      b.querySelector('[data-yes]').onclick = function () {
+        try { localStorage.setItem(KEY, 'yes'); } catch (e) {}
+        b.hidden = true;
+        load();
+      };
+      b.querySelector('[data-no]').onclick = function () {
+        try { localStorage.setItem(KEY, 'no'); } catch (e) {}
+        b.hidden = true;
+      };
+    }
+
+    // "Cookie settings" in the footer asks again
+    w.tvConsentReset = function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      banner();
+    };
+
+    function ready(fn) {
+      if (document.readyState !== 'loading') fn();
+      else document.addEventListener('DOMContentLoaded', fn);
+    }
+    if (!consent()) ready(banner);
+  })();
+</script>
+
+{TRACKING_ON && (
+  <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+    <p>
+      We use Google Analytics and the Meta Pixel to see which pages bring enquiries and to
+      measure our own ads. They set cookies only if you allow it.
+      <a href="/privacy/">Privacy policy</a>
+    </p>
+    <div class="consent__b">
+      <button type="button" class="btn btn--line" data-no>Decline</button>
+      <button type="button" class="btn btn--solid" data-yes>Allow</button>
+    </div>
+  </div>
+)}
+
+<style>
+  .consent {
+    position: fixed;
+    z-index: 30;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: 640px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(10, 15, 31, .18);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--body);
+  }
+  .consent[hidden] { display: none; }
+  .consent p { flex: 1 1 300px; }
+  .consent a { color: var(--blue-deep); text-decoration: underline; }
+  .consent__b { display: flex; gap: 8px; }
+  .consent .btn { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
+</style>

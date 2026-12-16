@@ -244,3 +244,9 @@ npm run build
 - Every results (public/r) and review (public/t) screenshot has a "TISVIA MARKETING" watermark and a tisviamarketing.in badge baked into the file. Any new screenshot must be watermarked the same way before it goes on the site.
 - Screenshots sit in `.guard` frames (no drag, long-press or right-click save) and open large in the zoom view (`data-zoom`). This only slows people down: a phone screenshot can't be blocked, which is why the watermark is in the image itself.
 - In-page links (`href="#..."`) are handled in Interact.astro: a section that fits on screen is centred below the sticky header, a taller one or a lone heading starts 24px under it.
+
+## Glass look and menu glide (16 Dec 2026)
+
+- Surfaces use the glass tokens in global.css (--glass-d / --glass-l and their line and shadow). The look comes from translucent fills, a lit top edge and soft colour washes behind; there is no blur on cards.
+- Real backdrop blur (--frost) is allowed ONLY on the sticky header, the phone dock, the quiz and the zoom view. Never on cards, sections or anything animated: that is what made phones crawl before. The results cards stay opaque because they stack over each other.
+- Menu links use the glide in Interact.astro (eased, 0.9 to 1.8 s, stops on touch, wheel or key; instant under reduced motion).

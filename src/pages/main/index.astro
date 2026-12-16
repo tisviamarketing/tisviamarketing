@@ -17,6 +17,8 @@ import Quotes from '../../components/Quotes.astro';
 import Audit from '../../components/Audit.astro';
 import Podcast from '../../components/Podcast.astro';
 import Clip from '../../components/Clip.astro';
+import Quiz from '../../components/Quiz.astro';
+import { AGENCY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
 import {
@@ -412,6 +414,7 @@ const floats = [
   </a>
 
   <Reveal />
+  <Quiz config={AGENCY_QUIZ} />
   <Interact />
   <script is:inline>
     (function () {

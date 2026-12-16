@@ -8,6 +8,8 @@ import Placeholder from '../../components/Placeholder.astro';
 import Quotes from '../../components/Quotes.astro';
 import Podcast from '../../components/Podcast.astro';
 import Clip from '../../components/Clip.astro';
+import Quiz from '../../components/Quiz.astro';
+import { ACADEMY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
 import {
@@ -361,6 +363,7 @@ const schema = [
   </a>
 
   <Reveal />
+  <Quiz config={ACADEMY_QUIZ} offer={offerOn && ENROLMENT.offer.endsLabel ? `${ENROLMENT.offer.label} until ${ENROLMENT.offer.endsLabel}` : ''} />
   <Interact />
   <script is:inline>
     (function () {

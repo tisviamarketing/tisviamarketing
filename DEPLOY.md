@@ -232,3 +232,9 @@ npm run build
 - Heroes: text left, podcast right on desktop; stacked on phones. Agency result cards sit in a row under the hero.
 - Self-hosted videos in `public/v/` (H.264 720x1280, 30 fps, faststart, with a .webp poster), shown by `Clip.astro`. Only posters load with the page; a video downloads when tapped. `founder` (8 s) plays muted on a loop while on screen and restarts with sound on tap; `audit` (agency ₹1,999 audit section) and `mentor` (academy Mentor section) are tap to play. Re-encode new clips the same way (ffmpeg libx264 crf 26 to 27, maxrate 1600k, aac 96k, +faststart). Never ship HEVC: Chrome on many phones can't play it.
 - The Instagram reels, the founder story block and the founder pill were removed at the owner's request.
+
+## Entry quiz (16 Dec 2026)
+
+- `Quiz.astro` + `src/data/quiz.ts`: a tap-to-answer quiz in a native `<dialog>`, once per visitor (localStorage `tv-quiz-agency` / `tv-quiz-academy`), after 6 s or the first scroll. It never opens for crawlers or test browsers (navigator.webdriver); add `?quiz` to force it. The end button opens WhatsApp with the answers (data-cta `agency-quiz` / `academy-quiz`).
+- Academy year-end offer: `ENROLMENT.offer` in academy.ts (ends 31 Dec 2026). The badge and the quiz banner turn off at the first build after the end date; then set the fee to the regular price.
+- Agency price counts down from `OFFER.agency` (what agencies typically charge, owner's figure). Never show a struck-through former price that was never charged (the audit has always been ₹1,999).

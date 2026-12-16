@@ -17,7 +17,7 @@ import Placeholder from '../../components/Placeholder.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
-  CASES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
+  CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
 } from '../../data/agency';
 
 const title = 'Tisvia Marketing | Performance Marketing Agency in Kerala';
@@ -218,11 +218,27 @@ const floats = [
         </div>
 
         <p class="results__note">Past results for specific businesses. Not a promise of yours.</p>
+        <div class="nudge reveal">
+          <p><b>Every week on the wrong setup costs you money.</b> Let's look at yours.</p>
+          <a class="btn btn--solid magnet" href={callMsg} data-cta="agency-results" target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Book a discovery call
+          </a>
+        </div>
         <p class="results__more reveal">Our full client list? <b>We share it on the discovery call.</b></p>
 
-        {SHOW_PLACEHOLDERS && (
+        {CLIENT_QUOTES.length > 0 && (
+          <div class="quotes reveal stagger">
+            {CLIENT_QUOTES.map((q) => (
+              <figure class="quote spot">
+                <blockquote>{q.quote}</blockquote>
+                <figcaption><b>{q.who}</b><span>{q.sector}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        {CLIENT_QUOTES.length === 0 && SHOW_PLACEHOLDERS && (
           <div style="margin-top:28px">
-            <Placeholder dark label="A testimonial from each client" need="One or two lines from each client (text or a screenshot), and how to credit it, e.g. 'Owner, skincare brand, Kerala'." />
+            <Placeholder dark label="A testimonial from each client" need="Approved words from each client go here (drafts were sent in the thread). Hidden on the live site until there is at least one." />
           </div>
         )}
       </div>
@@ -289,6 +305,12 @@ const floats = [
             </li>
           ))}
         </ol>
+        <div class="journey__cta reveal">
+          <a class="btn btn--solid btn--lg magnet" href={callMsg} data-cta="agency-process" target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Start with step 1
+          </a>
+          <span>Your discovery call is one message away.</span>
+        </div>
       </div>
     </section>
 
@@ -369,7 +391,7 @@ const floats = [
     <!-- ───────── academy cross-link ───────── -->
     <aside class="xsell" aria-label="Tisvia Marketing Academy">
       <div class="wrap xsell__inner">
-        <p><b>Want to run ads yourself?</b> Learn it in our 10-day live course.</p>
+        <p><b>Want to run ads yourself?</b> Join our 10-day live Meta ads mentorship program.</p>
         <a class="inline-link" href={SITES.academy}>Visit the academy <Icon name="arrow" /></a>
       </div>
     </aside>
@@ -412,7 +434,7 @@ const floats = [
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(7, 11, 26, .94);
+    background: #070b1a;
     border-bottom: 1px solid rgba(255, 255, 255, .08);
   }
   @media (min-width: 881px) {
@@ -497,8 +519,7 @@ const floats = [
   .hero__cta :global(.btn--line:hover) { border-color: #fff; background: rgba(255, 255, 255, .08); }
   .hero__micro { margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, .6); max-width: 50ch; }
 
-  .hero h1 em { background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .split--on em .w > span { background: inherit; }
+  .hero h1 em { background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 
   /* floating proof */
   .floats { position: relative; height: 420px; }
@@ -573,7 +594,7 @@ const floats = [
   @media (max-height: 640px) { .case { position: relative; top: 0; } }
   .case__tag { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a9bcff; }
   .case__big { margin-top: 18px; }
-  .case__big b { font-size: clamp(64px, 10vw, 128px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; padding-bottom: .06em; background: linear-gradient(180deg, #fff, #a9bcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .case__big b { font-size: clamp(64px, 10vw, 128px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; padding-bottom: .06em; background: linear-gradient(180deg, #fff, #a9bcff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
   .case h3 { margin-top: 10px; color: #fff; font-size: clamp(20px, 2.4vw, 26px); }
   .case__line { margin-top: 10px; font-size: 16.5px; color: rgba(255, 255, 255, .74); }
   .case__label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
@@ -587,6 +608,17 @@ const floats = [
   .results__note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }
   .results__more { margin-top: 30px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; color: rgba(255, 255, 255, .74); letter-spacing: -0.01em; }
   .results__more b { color: #fff; }
+
+  .nudge { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: clamp(20px, 3vw, 28px) clamp(22px, 3vw, 32px); border-radius: 20px; background: linear-gradient(135deg, #3d5afe, #2340d9); color: rgba(255, 255, 255, .9); font-size: clamp(16.5px, 1.9vw, 19px); }
+  .nudge b { color: #fff; }
+  .nudge :global(.btn--solid) { background: #fff; color: var(--ink); flex: none; }
+  .nudge :global(.btn--solid:hover) { background: #e8ecff; }
+
+  .quotes { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .quote { --spot-c: rgba(140, 160, 255, .12); margin: 0; padding: 24px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); }
+  .quote blockquote { margin: 0; color: #fff; font-size: 17px; line-height: 1.55; }
+  .quote figcaption { margin-top: 14px; display: flex; flex-direction: column; font-size: 14px; }
+  .quote figcaption b { color: #fff; }
 
   /* ---- pricing ---- */
   .offer {
@@ -628,6 +660,9 @@ const floats = [
   .offer__cta { margin-top: 32px; display: flex; justify-content: center; }
   .offer__cta :global(.btn--solid), .hero__cta :global(.btn--solid) { background: #fff; color: var(--ink); }
   .offer__cta :global(.btn--solid:hover) { background: #e8ecff; }
+
+  .journey__cta { margin-top: clamp(32px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .journey__cta span { font-size: 15px; color: var(--muted); }
 
   /* ---- journey: the line fills as you scroll ---- */
   .journey { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding-top: 8px; --p: 0; }

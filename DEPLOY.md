@@ -45,6 +45,13 @@ founder, FAQ, enquiry form. Facts come only from the owner, the policies
 and the client screenshots; see the header of `agency.ts`. Never write
 "24/7" for the ads manager: it is working hours.
 
+Academy naming: always "10-day live Meta ads mentorship program", never
+"course" (mentor and mentee). Sessions run on Google Meet. Payment is one
+single payment by bank transfer, UPI or card, with no EMI.
+
+Testimonials: `CLIENT_QUOTES` in `agency.ts` holds only words a client has
+approved; the section is hidden while it is empty.
+
 The academy curriculum is `MODULES` in `academy.ts`, in stages (including
 Meta's Andromeda, GEM and Lattice, and Claude with Meta). Match it to the
 owner's course PDF before adding day numbers.

@@ -175,9 +175,16 @@ export const CASES = [
   },
 ] as const;
 
-/** Real campaign names from the screenshots, product names generalised. */
+/** The strip under the hero: what every client gets (owner, 16 Dec 2026). */
 export const TICKER = [
-  'Broad | Kerala', 'Retargeting', 'Max Sales | 5-in-1 Combo', 'WhatsApp Enquiries | Kochi',
-  'Awareness | Max Reach', 'Max Sales | 4-in-1 Combo', 'Traffic | Max LPVs', 'Max Purchase | Scaling',
-  'Interest Based | Broad', 'Max Sales | 6-in-1 Combo',
+  'Dedicated Meta ads manager', 'Creative strategist', 'Full campaign setup', 'Publishing every working day',
+  'Reporting and insights', 'Creative direction', 'Hooks and angles that sell', 'Meta ads only',
 ] as const;
+
+/**
+ * Client testimonials. Publish only words the client has approved: the owner
+ * sends each client a draft, and their confirmed text goes here. The section
+ * stays hidden while this is empty. `who` may name the client only if they
+ * agree to be named.
+ */
+export const CLIENT_QUOTES: { quote: string; who: string; sector: string }[] = [];

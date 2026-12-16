@@ -11,15 +11,15 @@ import {
   AUDIENCE, ENQUIRY_FIELDS, MODULES, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
 } from '../../data/academy';
 
-const title = 'Performance Marketing Course | Tisvia Marketing Academy';
+const title = '10-Day Live Meta Ads Mentorship Program | Tisvia Marketing Academy';
 const description =
-  'A 10-day live performance marketing course on Meta ads. Two hours a day, on a real ad account, in Malayalam and English. Learn to run ads that bring leads and sales. ₹9,999.';
+  'A 10-day live Meta ads mentorship program. Two hours a day on Google Meet, on a real ad account, in Malayalam and English. Meta\'s AI, Claude with Meta, and ads that bring leads and sales. ₹9,999.';
 
-const hello = "Hi, I'm interested in the performance marketing course.";
+const hello = "Hi, I'm interested in the 10-day live Meta ads mentorship program.";
 const enquiry = wa(hello);
 
 const sections = [
-  { href: '#course', label: 'Course' },
+  { href: '#course', label: 'Program' },
   { href: '#learn', label: 'Curriculum' },
   { href: '#mentor', label: 'Mentor' },
   { href: '#reviews', label: 'Reviews' },
@@ -31,7 +31,7 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    name: '10-Day Performance Marketing Course',
+    name: '10-Day Live Meta Ads Mentorship Program',
     description,
     url: `${SITES.academy}/`,
     inLanguage: ['ml', 'en'],
@@ -100,7 +100,7 @@ const schema = [
   canonical={`${SITES.academy}/`}
   schema={schema}
   ogImage={`${SITES.academy}/og.png`}
-  ogImageAlt="Tisvia Marketing Academy, 10-day live performance marketing course"
+  ogImageAlt="Tisvia Marketing Academy, 10-day live Meta ads mentorship program"
   site="academy"
 >
   <a class="skip" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ const schema = [
         <img src="/logo-academy.png" width="420" height="225" alt="Tisvia Marketing Academy" fetchpriority="high" />
       </a>
       <nav class="bar__nav" aria-label="Sections" data-spy>
-        <a href="#course">Course</a>
+        <a href="#course">Program</a>
         <a href="#learn">Curriculum</a>
         <a href="#mentor">Mentor</a>
         <a href="#reviews">Reviews</a>
@@ -149,7 +149,7 @@ const schema = [
         <h1 class="split">Learn performance marketing.<br />Run ads that bring sales.</h1>
 
         <p class="hero__sub">
-          A 10-day live course on Meta ads and Meta's new AI. In Malayalam and English.
+          A 10-day live Meta ads mentorship program. Learn Meta's new AI from a mentor who runs it every day.
         </p>
 
         <div class="hero__cta">
@@ -174,8 +174,8 @@ const schema = [
     <!-- ───────── 1 · the course ───────── -->
     <section class="section" id="course">
       <div class="wrap">
-        <h2 class="split">Ten days. Live. On a real ad account.</h2>
-        <p class="lede reveal" style="margin-top:18px">Two hours a day on Zoom. Every session recorded.</p>
+        <h2 class="split">Ten days. Live. Mentored on a real ad account.</h2>
+        <p class="lede reveal" style="margin-top:18px">Two hours a day on Google Meet. Every session recorded.</p>
 
         <h3 class="sub-h reveal">Who it is for</h3>
         <ul class="aud reveal stagger">
@@ -190,8 +190,8 @@ const schema = [
     <section class="learn" id="learn">
       <div class="wrap">
         <p class="learn__eyebrow">What you learn</p>
-        <h2 class="split">From the basics to <em>Meta's AI.</em></h2>
-        <p class="learn__lede reveal">Six stages. One line each. No fluff.</p>
+        <h2 class="split">From your first ad to <em>Meta's AI engine.</em></h2>
+        <p class="learn__lede reveal">What most marketers and agencies have not caught up with yet.</p>
 
         <ol class="curr" data-scrub>
           {MODULES.map((m, i) => (
@@ -206,9 +206,15 @@ const schema = [
             </li>
           ))}
         </ol>
+        <div class="nudge reveal">
+          <p><b>Meta changed how ads work.</b> Learn the new rules before your competitors do.</p>
+          <a class="btn btn--solid magnet" href={enquiry} data-cta="academy-curriculum" target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Chat with the mentor's team
+          </a>
+        </div>
         {SHOW_PLACEHOLDERS && (
           <div style="margin-top:28px">
-            <Placeholder dark label="Day-by-day order from the course PDF" need="Upload the curriculum PDF so the stages match the exact days and topics." />
+            <Placeholder dark label="Day-by-day order from the program PDF" need="Send the PDF (even if outdated) so the stages can be checked against the days." />
           </div>
         )}
       </div>
@@ -241,7 +247,7 @@ const schema = [
           <div class="mentor__text">
             <h3>Tismin Manoj</h3>
             <p class="lede" style="margin-top:14px">
-              Four years running ads for clients in India and abroad. He teaches what he does every day.
+              Four years running Meta ads for clients in India and abroad. Guest lecturer and Meta ads mentor at HACA Marketing School.
             </p>
 
             <ul class="stats">
@@ -270,13 +276,13 @@ const schema = [
         </div>
 
         <p class="note reveal" style="margin-top:24px">
-          Unedited screenshots from students. Personal phone numbers have been removed.
+          Unedited screenshots from mentees. Personal phone numbers have been removed.
           These are their results, not a promise of yours.
         </p>
 
         {SHOW_PLACEHOLDERS && (
           <div style="margin-top:20px">
-            <Placeholder label="Tisvia Academy student reviews" need="Screenshots or quotes from students of Tisvia Marketing Academy batches (with permission), and any outcomes such as a first client, a job or freelance work." />
+            <Placeholder label="Mentee reviews and the live-session screenshot" need="Screenshots or quotes from students of Tisvia Marketing Academy batches (with permission), and any outcomes such as a first client, a job or freelance work." />
           </div>
         )}
       </div>
@@ -285,7 +291,7 @@ const schema = [
     <!-- ───────── 3 · fee and questions ───────── -->
     <section class="section section--defer" id="fee">
       <div class="wrap">
-        <h2 class="split">One fee. Everything included.</h2>
+        <h2 class="split">One fee. Ten days. A mentor in your corner.</h2>
 
         <div class="fee-grid">
         <div class="price reveal spot">
@@ -307,15 +313,15 @@ const schema = [
             Live ad spend is separate from the fee. The certificate is given once the assignments
             and final assessment are done. <a href="/refund/">Refund policy</a>
           </p>
-          <Placeholder label="Payment options" need="UPI, card, EMI or instalments? Any early-bird price or deadline?" />
+          <p class="price__pay">{ENROLMENT.pay}</p>
         </div>
 
         <div class="enrol reveal spot" id="enquire">
           <h3>Ask about the next batch</h3>
-          <p>Three quick answers and WhatsApp opens with them filled in.</p>
+          <p>Seats in each batch are limited. Three answers and WhatsApp opens, ready to send.</p>
           <EnquiryForm
             id="academy-enquiry"
-            opener="Hi, I'm interested in the performance marketing course."
+            opener="Hi, I'm interested in the 10-day live Meta ads mentorship program."
             cta="academy-form"
             fields={ENQUIRY_FIELDS as unknown as Field[]}
             submit="Send on WhatsApp"
@@ -337,7 +343,7 @@ const schema = [
     </section>
   </main>
 
-  <Footer site="academy" sections={sections} tagline="A 10-day live performance marketing course, in Malayalam and English." />
+  <Footer site="academy" sections={sections} tagline="A 10-day live Meta ads mentorship program, in Malayalam and English." />
 
   <!-- phone-only: the price and the button never leave the screen -->
   <a
@@ -590,6 +596,12 @@ const schema = [
   .shots img { transition: transform .3s ease, box-shadow .3s ease; }
   .shots figure:hover img { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 18px 40px rgba(10, 15, 31, .12); }
 
+  .nudge { margin-top: clamp(36px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: clamp(20px, 3vw, 28px) clamp(22px, 3vw, 32px); border-radius: 20px; background: linear-gradient(135deg, #3d5afe, #2340d9); color: rgba(255, 255, 255, .9); font-size: clamp(16.5px, 1.9vw, 19px); }
+  .nudge b { color: #fff; }
+  .nudge :global(.btn--solid) { background: #fff; color: var(--blue-deep); flex: none; }
+  .nudge :global(.btn--solid:hover) { background: #e8ecff; }
+  .price__pay { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--body); }
+
   /* ---- what you learn: a dark stage, the line fills as you scroll ---- */
   .learn {
     position: relative;
@@ -603,8 +615,7 @@ const schema = [
   }
   .learn__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a9bcff; margin-bottom: 16px; }
   .learn h2 { color: #fff; font-size: clamp(32px, 5vw, 60px); max-width: 16ch; }
-  .learn h2 em { font-style: normal; background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .split--on em .w > span { background: inherit; -webkit-background-clip: text; background-clip: text; }
+  .learn h2 em { font-style: normal; background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
   .learn__lede { margin-top: 16px; font-size: clamp(17px, 2vw, 20px); color: rgba(255, 255, 255, .72); }
 
   .curr { --p: 0; position: relative; margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 16px; padding-left: 72px; }

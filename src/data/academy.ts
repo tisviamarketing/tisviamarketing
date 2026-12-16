@@ -1,5 +1,6 @@
 /**
- * Academy page content.
+ * Academy page content. Always "10-day live Meta ads mentorship program",
+ * never "course": mentor and mentee, not tutor and student (owner, 16 Dec 2026).
  *
  * The page is deliberately short: every block is a few lines. Keep it that way
  * when editing — long copy is a regression here, not an improvement.
@@ -14,7 +15,7 @@
 /**
  * What you learn, in stages (owner, 16 Dec 2026: rearrange the curriculum
  * around Meta's AI systems and connecting Claude with Meta). One line each.
- * The order of days inside the 10 days is the owner's course PDF; until that
+ * The order of days inside the 10 days is the owner's program PDF; until that
  * is matched, the page shows stages, not day numbers.
  *   Andromeda  Meta's ad retrieval engine: picks which ads can be shown.
  *   GEM        Meta's Generative Ads Recommendation Model.
@@ -68,12 +69,16 @@ export const INCLUDED = [
   'A final campaign project and a Certificate of Completion',
 ];
 
-/** Who the course is for, from the FAQ answer. One line each. */
+/**
+ * Who the program is for, in the owner's order of priority (16 Dec 2026):
+ * business owners first, then marketers upskilling, newcomers and career
+ * switchers. One line each, no promises of income or jobs.
+ */
 export const AUDIENCE = [
-  { t: 'Beginners', d: 'No experience needed. It starts at zero.' },
-  { t: 'Freelancers', d: 'Add paid ads to the services you can sell.' },
-  { t: 'Business owners', d: 'Run your own ads, or judge the people who do.' },
-  { t: 'Working marketers', d: 'Move from boosting posts to running campaigns on numbers.' },
+  { t: 'Business owners', d: 'Stop guessing. Know exactly what your ads, or your agency, should be doing.' },
+  { t: 'Marketers', d: 'Get ahead on Meta’s AI and Claude with Meta before the rest catch up.' },
+  { t: 'Newcomers', d: 'Start at zero. Finish running live campaigns.' },
+  { t: 'Career switchers', d: 'Every business needs Meta ads. Build a new career on a skill in demand.' },
 ] as const;
 
 /**
@@ -93,7 +98,7 @@ export const ENQUIRY_FIELDS = [
     label: 'I am a',
     type: 'choice',
     required: true,
-    options: ['Student', 'Freelancer', 'Business owner', 'Working marketer', 'Other'],
+    options: ['Business owner', 'Marketer', 'New to marketing', 'Switching careers', 'Other'],
   },
   {
     name: 'batch',
@@ -108,11 +113,11 @@ export const ENQUIRY_FIELDS = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Do I need any experience?',
-    a: 'No. It starts at zero and ends with live campaigns. Beginners, freelancers, business owners and working marketers all sit in the same room.',
+    a: 'No. It starts at zero and ends with live campaigns. Business owners, marketers, newcomers and career switchers learn side by side.',
   },
   {
     q: 'Are the sessions live?',
-    a: 'Yes. Ten live online sessions, two hours each, with Ads Manager on screen. Every session is recorded and the recordings are yours.',
+    a: 'Yes. Ten live sessions on Google Meet, two hours each, with Ads Manager on screen. Every session is recorded and the recordings are yours.',
   },
   {
     q: 'What language are they in?',
@@ -120,11 +125,15 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Will I run real ads?',
-    a: 'You build and launch campaigns in class. Any live advertising spend is separate from the programme fee.',
+    a: 'Yes, you build and launch campaigns during the program. Live ad spend is separate from the fee.',
+  },
+  {
+    q: 'How do I pay?',
+    a: 'One single payment, by bank transfer, UPI or card. There is no EMI or instalment option.',
   },
   {
     q: 'When does the next batch start?',
-    a: 'Message us on WhatsApp for the next start date and the session times.',
+    a: 'Message us on WhatsApp for the next start date and session times. Seats in each batch are limited.',
   },
   {
     q: 'Do I get a certificate?',
@@ -132,12 +141,13 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Are results guaranteed?',
-    a: 'No. You get training, practice and feedback. Campaign performance, income and clients depend on your own execution.',
+    a: 'No. You get mentoring, practice and feedback. Campaign performance, income and clients depend on your own execution.',
   },
 ];
 
 /** Enrolment terms. Morning and evening batches exist but are not published yet. */
 export const ENROLMENT = {
+  pay: 'One single payment by bank transfer, UPI or card. No EMI or instalments.',
   fee: '₹9,999',
   feeUnit: 'per person',
   feeAmount: '9999',
@@ -148,7 +158,7 @@ export const MENTOR_STATS = [
   { n: '4+', s: 'Years on live accounts' },
   { n: '100+', s: 'Clients worked with' },
   { n: '₹10 Cr', s: 'Ad spend managed, up to' },
-  { n: '100+', s: 'Students trained' },
+  { n: '100+', s: 'People mentored' },
 ] as const;
 
 /**

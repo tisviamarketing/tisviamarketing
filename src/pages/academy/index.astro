@@ -9,7 +9,7 @@ import Quotes from '../../components/Quotes.astro';
 import Podcast from '../../components/Podcast.astro';
 import Clip from '../../components/Clip.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
-import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
+import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
 import {
   AUDIENCE, ENQUIRY_FIELDS, MENTEE_QUOTES, MODULES, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
 } from '../../data/academy';
@@ -94,6 +94,7 @@ const schema = [
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   },
+  videoSchema('mentor', SITES.academy),
 ];
 ---
 
@@ -150,7 +151,7 @@ const schema = [
       <div class="wrap hero__inner">
         <div class="hero__move" data-par="-0.18">
         <div class="hero__text">
-        <h1 class="split">Learn Meta ads.<br />Run ads that bring sales.</h1>
+        <h1 class="split">Learn Meta ads.<br />Run ads that bring sales &amp; leads.</h1>
 
         <p class="hero__sub">
           A 10-day live Meta ads mentorship program, from a mentor who runs ads every day.
@@ -232,7 +233,7 @@ const schema = [
         <h2 class="split">Your mentor</h2>
 
         <div class="mentor reveal">
-          <Clip name="mentor" title="Tismin Manoj on learning Meta ads, mentor hook" length="0:59" class="mentor__clip" />
+          <Clip name="mentor" title={VIDEOS.mentor.name} length="0:59" class="mentor__clip" />
 
           <div class="mentor__text">
             <h3>Tismin Manoj</h3>

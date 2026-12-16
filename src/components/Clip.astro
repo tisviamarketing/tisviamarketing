@@ -8,6 +8,7 @@
  */
 interface Props { name: string; title: string; auto?: boolean; length?: string; class?: string }
 const { name, title, auto = false, length = '', class: cls = '' } = Astro.props;
+const meta = auto ? 'Tap for sound' : length ? `Watch · ${length}` : 'Watch';
 ---
 <figure class:list={['clip', cls, { 'clip--auto': auto }]} data-clip={auto ? 'auto' : 'tap'}>
   <video
@@ -22,9 +23,9 @@ const { name, title, auto = false, length = '', class: cls = '' } = Astro.props;
     height="1280"
     aria-label={title}
   ></video>
-  <button class="clip__play" type="button" data-cursor="Play" aria-label={auto ? `Play with sound: ${title}` : `Play: ${title}`}>
+  <button class="clip__play" type="button" data-cursor="Play" aria-label={`${meta}: ${title}`}>
     <span class="clip__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-    <span class="clip__meta" aria-hidden="true">{auto ? 'Tap for sound' : length ? `Watch · ${length}` : 'Watch'}</span>
+    <span class="clip__meta" aria-hidden="true">{meta}</span>
   </button>
 </figure>
 

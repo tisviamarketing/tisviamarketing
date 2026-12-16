@@ -71,3 +71,29 @@ export const TRACKING_ON = Boolean(ANALYTICS.ga4 || ANALYTICS.pixel);
  */
 export const PODCAST = { id: 'VM0BM-9alHQ', start: 0, title: 'Tismin Manoj on the HACA podcast' };
 
+
+/**
+ * The self-hosted videos (public/v/NAME.mp4, cover NAME.webp), described once
+ * so the page and its VideoObject structured data say the same thing.
+ */
+export const VIDEOS = {
+  founder: { name: 'Tools don’t build brands: Tismin Manoj on the HACA podcast', description: 'A short clip of Tisvia Marketing founder Tismin Manoj on the HACA podcast.', duration: 'PT8S' },
+  audit: { name: 'A real Meta ads audit that became a client', description: 'Tismin Manoj walks through a Meta ad account audit and growth consultation, and the results that followed.', duration: 'PT45S' },
+  mentor: { name: 'The ugly truth about Meta ads and performance marketing in Kerala', description: 'Mentor Tismin Manoj on performance marketing in Kerala, and the 10-day live Meta ads mentorship program.', duration: 'PT59S' },
+} as const;
+
+/** VideoObject structured data for one of VIDEOS, served from `origin`. */
+export function videoSchema(key: keyof typeof VIDEOS, origin: string) {
+  const v = VIDEOS[key];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: v.name,
+    description: v.description,
+    thumbnailUrl: `${origin}/v/${key}.webp`,
+    contentUrl: `${origin}/v/${key}.mp4`,
+    uploadDate: '2026-12-16',
+    duration: v.duration,
+    inLanguage: 'en-IN',
+  };
+}

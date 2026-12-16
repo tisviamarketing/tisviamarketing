@@ -18,12 +18,12 @@ import Audit from '../../components/Audit.astro';
 import Podcast from '../../components/Podcast.astro';
 import Clip from '../../components/Clip.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
-import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
+import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
 import {
   AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
 } from '../../data/agency';
 
-const title = 'Tisvia Marketing | Performance Marketing Agency in Kerala';
+const title = 'Tisvia Marketing | Meta Ads & Performance Marketing Agency in Kerala';
 const description =
   'Meta ads agency in Kerala. Full Meta ads management for ₹25,000 a month, with a dedicated ads manager and a creative strategist on every account.';
 
@@ -113,6 +113,8 @@ const schema = [
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   },
+  videoSchema('founder', SITES.agency),
+  videoSchema('audit', SITES.agency),
 ];
 
 // floating proof in the hero: real figures from the cases below
@@ -232,7 +234,7 @@ const floats = [
                 </ul>
                 <a class="case__shot reveal" href={`${c.img.src}.jpg`} target="_blank" rel="noopener" data-cursor="Open" title="Open the Ads Manager screenshot">
                   <picture>
-                    <source srcset={`${c.img.src}.webp`} type="image/webp" />
+                    <source srcset={`${c.img.src}-sm.webp 640w, ${c.img.src}.webp 900w`} sizes="(max-width: 860px) calc(100vw - 80px), 520px" type="image/webp" />
                     <img src={`${c.img.src}.jpg`} width={c.img.w} height={c.img.h} alt={c.img.alt} loading="lazy" decoding="async" />
                   </picture>
                 </a>
@@ -299,7 +301,7 @@ const floats = [
         <div class="offer__audit">
           <Audit dark cta="agency-audit" />
           <div class="offer__clip reveal">
-            <Clip name="audit" title="A real Meta ad account audit and its results" length="0:45" />
+            <Clip name="audit" title={VIDEOS.audit.name} length="0:45" />
             <p>A real audit, and what happened after it.</p>
           </div>
         </div>
@@ -335,7 +337,7 @@ const floats = [
     <section class="section section--soft" id="about">
       <div class="wrap about">
         <div class="about__photo reveal">
-          <Clip name="founder" title="Tismin Manoj, founder of Tisvia Marketing" auto />
+          <Clip name="founder" title={VIDEOS.founder.name} auto />
         </div>
         <div class="about__text">
           <p class="eyebrow">About</p>

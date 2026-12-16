@@ -185,3 +185,75 @@ export const ENQUIRY_FIELDS = [
   },
   { name: 'msg', label: 'Anything else', type: 'textarea', placeholder: 'Your website, current results, what you have tried…' },
 ] as const;
+
+/**
+ * Client names. Shown, and matched to the results below, only once the owner
+ * confirms the spelling and that each client may be named. Until then
+ * production shows the sector instead, and previews show the names for review.
+ */
+export const NAMES_CONFIRMED = false;
+export const CLIENTS = ['Henzocare', 'Race Grid Kochi', 'Woodova', 'Topper Car Care'] as const;
+
+/**
+ * Case studies, read straight off Meta Ads Manager screenshots the owner sent
+ * (16 Dec 2026). Only figures visible in the screenshots are used. The
+ * `client` match is inferred from the products and still needs confirming.
+ */
+export const CASES = [
+  {
+    client: 'Henzocare',
+    sector: 'Hair and skincare brand',
+    goal: 'Online sales',
+    headline: '1,014 online sales in three months',
+    stats: [
+      { n: '1,014', s: 'website purchases' },
+      { n: '₹93.67', s: 'cost per purchase' },
+      { n: '₹94,982', s: 'ad spend' },
+    ],
+    period: '2 June – 29 August 2026, one Kerala campaign',
+    note: "Meta's own benchmark put this cost per purchase 7.5% below similar advertisers.",
+    img: { src: '/r/r1', w: 900, h: 402, alt: 'Meta Ads Manager performance overview: 1,014 website purchases at ₹93.67 per purchase, ₹94,982.12 spent between 2 June and 29 August 2026.' },
+  },
+  {
+    client: 'Topper Car Care',
+    sector: 'Car care accessories',
+    goal: 'Online sales',
+    headline: '9x return on ad spend',
+    stats: [
+      { n: '9.0x', s: 'purchase ROAS' },
+      { n: '99', s: 'website purchases' },
+      { n: '₹60.25', s: 'cost per purchase' },
+    ],
+    period: 'One product campaign, Kerala, from 3 September 2026',
+    note: 'Five more product campaigns for the same brand returned between 3.8x and 7.6x.',
+    img: { src: '/r/r2', w: 900, h: 318, alt: 'Meta Ads Manager results: 99 website purchases at ₹60.25 each, ₹5,964.74 spent, purchase ROAS 9.00, 77,030 people reached.' },
+  },
+  {
+    client: 'Woodova',
+    sector: 'Home and kitchen products',
+    goal: 'Online sales',
+    headline: '105 sales in 30 days at 4.46x ROAS',
+    stats: [
+      { n: '105', s: 'website purchases' },
+      { n: '4.46x', s: 'purchase ROAS' },
+      { n: '₹11,859', s: 'ad spend' },
+    ],
+    period: '2 September – 1 October 2026, one product',
+    note: 'A WhatsApp enquiry campaign for the same product brought conversations at ₹4.66 each.',
+    img: { src: '/r/r3', w: 900, h: 661, alt: 'Meta Ads Manager performance overview: 105 website purchases, ₹11,858.97 spent, purchase ROAS 4.46, between 2 September and 1 October 2026.' },
+  },
+  {
+    client: 'Race Grid Kochi',
+    sector: 'Local business, Kochi',
+    goal: 'WhatsApp enquiries',
+    headline: '500 WhatsApp enquiries at ₹11.88 each',
+    stats: [
+      { n: '500', s: 'WhatsApp conversations' },
+      { n: '₹11.88', s: 'per conversation' },
+      { n: '87,981', s: 'people reached' },
+    ],
+    period: 'One campaign targeting Kochi, ₹5,939 spent',
+    note: 'Every result is a person who started a WhatsApp chat with the business.',
+    img: { src: '/r/r4', w: 900, h: 274, alt: 'Meta Ads Manager results: 500 messaging conversations started at ₹11.88 each, ₹5,939.25 spent, 87,981 people reached.' },
+  },
+] as const;

@@ -2,10 +2,149 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "astro",
+  "redirects": [
+    {
+      "source": "/academy",
+      "has": [
+        {
+          "type": "host",
+          "value": "academy.tisviamarketing.in"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "academy.tisviamarketing.in"
+        }
+      ],
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/main",
+      "has": [
+        {
+          "type": "host",
+          "value": "academy.tisviamarketing.in"
+        }
+      ],
+      "destination": "https://tisviamarketing.in/",
+      "permanent": true
+    },
+    {
+      "source": "/main/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "academy.tisviamarketing.in"
+        }
+      ],
+      "destination": "https://tisviamarketing.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/main",
+      "has": [
+        {
+          "type": "host",
+          "value": "tisviamarketing.in"
+        }
+      ],
+      "destination": "https://tisviamarketing.in/",
+      "permanent": true
+    },
+    {
+      "source": "/main/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tisviamarketing.in"
+        }
+      ],
+      "destination": "https://tisviamarketing.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/academy",
+      "has": [
+        {
+          "type": "host",
+          "value": "tisviamarketing.in"
+        }
+      ],
+      "destination": "https://academy.tisviamarketing.in/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tisviamarketing.in"
+        }
+      ],
+      "destination": "https://academy.tisviamarketing.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/main",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.tisviamarketing.in"
+        }
+      ],
+      "destination": "https://tisviamarketing.in/",
+      "permanent": true
+    },
+    {
+      "source": "/main/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.tisviamarketing.in"
+        }
+      ],
+      "destination": "https://tisviamarketing.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/academy",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.tisviamarketing.in"
+        }
+      ],
+      "destination": "https://academy.tisviamarketing.in/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.tisviamarketing.in"
+        }
+      ],
+      "destination": "https://academy.tisviamarketing.in/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "academy.tisviamarketing.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "academy.tisviamarketing.in"
+        }
+      ],
       "destination": "/academy/$1"
     },
     {
@@ -17,28 +156,49 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=(), interest-cohort=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+        }
       ]
     },
     {
       "source": "/_astro/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/f/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
       ]
     }
   ]

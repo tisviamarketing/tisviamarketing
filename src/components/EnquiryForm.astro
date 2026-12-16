@@ -1,0 +1,204 @@
+---
+/**
+ * A short qualifying form that sends its answers to WhatsApp.
+ *
+ * There is no backend: on submit the answers become a prefilled WhatsApp
+ * message and the visitor presses send in WhatsApp. Nothing is stored on the
+ * site, so the privacy policies stay true. The visitor arrives in the chat
+ * already qualified (goal, budget, background), which saves a round of
+ * questions, and the form fires `generate_lead` for analytics.
+ *
+ * With JavaScript off the form still posts to wa.me with the opening line.
+ */
+import Icon from './Icon.astro';
+import { CONTACT } from '../data/site';
+
+export interface Field {
+  name: string;
+  label: string;
+  type: 'text' | 'select' | 'textarea' | 'choice';
+  options?: string[];
+  required?: boolean;
+  placeholder?: string;
+  autocomplete?: string;
+}
+
+interface Props {
+  id: string;
+  /** First line of the WhatsApp message. */
+  opener: string;
+  /** Names the form in the "(ref: …)" line and in analytics. */
+  cta: string;
+  fields: Field[];
+  submit: string;
+  /** Darker styling for a dark section. */
+  dark?: boolean;
+}
+
+const { id, opener, cta, fields, submit, dark = false } = Astro.props;
+---
+<form
+  class:list={['eq', { 'eq--dark': dark }]}
+  id={id}
+  action={`https://wa.me/${CONTACT.whatsapp}`}
+  method="get"
+  target="_blank"
+  data-opener={opener}
+  data-cta={cta}
+  data-wa={CONTACT.whatsapp}
+>
+  <input type="hidden" name="text" value={opener} />
+
+  {fields.map((f) => (
+    <div class:list={['eq__f', { 'eq__f--wide': f.type === 'textarea' || f.type === 'choice' }]}>
+      {f.type === 'choice' ? (
+        <fieldset>
+          <legend>{f.label}{!f.required && <span class="eq__opt"> (optional)</span>}</legend>
+          <div class="eq__chips">
+            {f.options!.map((o, i) => (
+              <label class="eq__chip">
+                <input type="radio" name={`${id}-${f.name}`} value={o} data-label={f.label} required={f.required && i === 0} />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : (
+        <>
+          <label for={`${id}-${f.name}`}>
+            {f.label}{!f.required && <span class="eq__opt"> (optional)</span>}
+          </label>
+          {f.type === 'select' ? (
+            <select id={`${id}-${f.name}`} data-label={f.label} required={f.required}>
+              <option value="">Choose one</option>
+              {f.options!.map((o) => <option>{o}</option>)}
+            </select>
+          ) : f.type === 'textarea' ? (
+            <textarea id={`${id}-${f.name}`} data-label={f.label} rows="3" required={f.required} placeholder={f.placeholder} maxlength="500"></textarea>
+          ) : (
+            <input type="text" id={`${id}-${f.name}`} data-label={f.label} required={f.required} placeholder={f.placeholder} autocomplete={f.autocomplete} maxlength="120" />
+          )}
+        </>
+      )}
+    </div>
+  ))}
+
+  <div class="eq__go">
+    <button type="submit" class="btn btn--solid">
+      <Icon name="whatsapp" /> {submit}
+    </button>
+    <p class="eq__note">Opens WhatsApp with your answers filled in. Nothing is stored on this website.</p>
+  </div>
+</form>
+
+<script is:inline>
+  (function () {
+    var forms = document.querySelectorAll('form.eq:not([data-ready])');
+    for (var i = 0; i < forms.length; i++) (function (form) {
+      form.setAttribute('data-ready', '');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var lines = [form.dataset.opener, ''];
+        var done = {};
+        var els = form.querySelectorAll('[data-label]');
+        for (var j = 0; j < els.length; j++) {
+          var el = els[j];
+          var label = el.dataset.label;
+          if (el.type === 'radio') {
+            if (!el.checked || done[label]) continue;
+            done[label] = 1;
+          }
+          var v = (el.value || '').trim();
+          if (v) lines.push(label + ': ' + v);
+        }
+        lines.push('', '(ref: ' + form.dataset.cta + ')');
+        var url = 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+        if (window.tvTrack) window.tvTrack('generate_lead', { cta: form.dataset.cta });
+        // no 'noopener' feature here: with it window.open always returns
+        // null, which would make the fallback fire as well
+        var win = window.open(url, '_blank');
+        if (win) win.opener = null;
+        else window.location.href = url;
+      });
+    })(forms[i]);
+  })();
+</script>
+
+<style>
+  .eq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+  @media (max-width: 620px) { .eq { grid-template-columns: 1fr; } }
+
+  .eq__f--wide, .eq__go { grid-column: 1 / -1; }
+
+  .eq label, .eq legend {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 7px;
+    padding: 0;
+  }
+  .eq fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .eq__opt { font-weight: 400; color: var(--muted); }
+
+  .eq input[type='text'], .eq select, .eq textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming into the field */
+    line-height: 1.4;
+    color: var(--ink);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .eq textarea { resize: vertical; min-height: 92px; }
+  .eq input:focus, .eq select:focus, .eq textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(61, 90, 254, .18);
+  }
+  .eq ::placeholder { color: #8a90a0; }
+
+  .eq__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .eq__chip { margin: 0 !important; font-weight: 500 !important; cursor: pointer; }
+  .eq__chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .eq__chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 14.5px;
+    color: var(--body);
+    background: #fff;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+  }
+  .eq__chip:hover span { border-color: var(--blue); }
+  .eq__chip input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .eq__chip input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .eq__go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+  .eq__note { font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 34ch; }
+  @media (max-width: 620px) { .eq__go .btn { width: 100%; } }
+
+  /* on a dark section */
+  .eq--dark label, .eq--dark legend { color: #fff; }
+  .eq--dark .eq__opt, .eq--dark .eq__note { color: rgba(255, 255, 255, .66); }
+  .eq--dark input[type='text'], .eq--dark select, .eq--dark textarea {
+    background: rgba(255, 255, 255, .06);
+    border-color: rgba(255, 255, 255, .22);
+    color: #fff;
+  }
+  .eq--dark select option { color: var(--ink); }
+  .eq--dark ::placeholder { color: rgba(255, 255, 255, .5); }
+  .eq--dark .eq__chip span { background: transparent; border-color: rgba(255, 255, 255, .26); color: rgba(255, 255, 255, .86); }
+  .eq--dark .eq__chip input:checked + span { background: #fff; border-color: #fff; color: var(--ink); }
+</style>

@@ -7,8 +7,8 @@
  * no gradients, nothing to load.
  */
 import Layout from './Layout.astro';
-import Icon from './Icon.astro';
-import { CONTACT, SITES, wa } from '../data/site';
+import Footer from './Footer.astro';
+import { CONTACT, SITES } from '../data/site';
 
 interface Props {
   site: 'agency' | 'academy';
@@ -25,19 +25,17 @@ const origin = isAcademy ? SITES.academy : SITES.agency;
 const brand = isAcademy ? 'Tisvia Marketing Academy' : 'Tisvia Marketing';
 const logo = isAcademy ? '/logo-academy.png' : '/logo-marketing.png';
 const logoH = isAcademy ? 225 : 226;
-const enquiry = wa(
-  isAcademy ? "Hi, I'm interested in the performance marketing course." : 'Hi Tisvia, I have a question.'
-);
-const other = isAcademy
-  ? { href: SITES.agency, label: 'Tisvia Marketing' }
-  : { href: SITES.academy, label: 'Tisvia Academy' };
+// Astro.url.pathname is the build path (/main/terms/, /academy/terms/). The
+// public URL has no site folder in it, so strip it before building the canonical.
+const publicPath = Astro.url.pathname.replace(/^\/(main|academy)(?=\/)/, '');
 ---
 
 <Layout
   title={title}
   description={description}
-  canonical={`${origin}${Astro.url.pathname}`}
+  canonical={`${origin}${publicPath}`}
   themeColor="#ffffff"
+  site={site}
 >
   <a class="skip" href="#main">Skip to content</a>
 
@@ -70,41 +68,10 @@ const other = isAcademy
     </div>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot__inner">
-      <p>&copy; {new Date().getFullYear()} {brand}</p>
-      <div class="foot__right">
-        <nav class="foot__social" aria-label={`${brand} elsewhere`}>
-          <a href={enquiry} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><Icon name="whatsapp" /></a>
-          <a href={CONTACT.instagram} aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><Icon name="instagram" /></a>
-          <a href={CONTACT.linkedin} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" /></a>
-          <a href={`mailto:${CONTACT.email}`} aria-label="Email" title="Email"><Icon name="mail" /></a>
-        </nav>
-        <nav class="foot__links" aria-label="Policies">
-          <a href="/terms/">Terms</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/refund/">Refunds &amp; cancellation</a>
-          <a href={other.href}>{other.label}</a>
-        </nav>
-      </div>
-    </div>
-  </footer>
+  <Footer site={site} />
 </Layout>
 
 <style>
-  .skip {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    background: var(--blue);
-    color: #fff;
-    padding: 12px 18px;
-    border-radius: 0 0 8px 0;
-    font-weight: 600;
-    z-index: 20;
-  }
-  .skip:focus { left: 0; }
-
   .bar { border-bottom: 1px solid var(--line); }
   .bar__inner {
     display: flex;
@@ -149,37 +116,4 @@ const other = isAcademy
 
   .contact :global(p) { margin-bottom: 0; }
 
-  .foot { border-top: 1px solid var(--line); padding-block: 30px; }
-  .foot__inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 30px;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .foot__right {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 26px;
-  }
-  .foot__links { display: flex; gap: 12px 20px; flex-wrap: wrap; }
-  .foot__links a { color: var(--body); }
-  .foot__links a:hover { color: var(--blue-deep); text-decoration: underline; }
-
-  .foot__social { display: flex; gap: 8px; }
-  .foot__social a {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    color: var(--body);
-    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
-  }
-  .foot__social a:hover { color: #fff; background: var(--blue); border-color: var(--blue); }
-  .foot__social :global(svg) { width: 16px; height: 16px; }
 </style>

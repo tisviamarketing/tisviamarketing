@@ -1,19 +1,35 @@
 ---
+/**
+ * tisviamarketing.in — the agency.
+ *
+ * Audience: business owners who want leads and sales from paid ads and are
+ * deciding who to trust with their budget. The page answers, in order:
+ * can you get results (proof), for a business like mine (pains, services),
+ * how does it work (process, terms), who are you (founder), and how do I
+ * start (form + WhatsApp). Every CTA is a tagged WhatsApp link.
+ */
 import Layout from '../../components/Layout.astro';
 import Icon from '../../components/Icon.astro';
-import { CONTACT, SITES, wa } from '../../data/site';
+import Footer from '../../components/Footer.astro';
+import Reveal from '../../components/Reveal.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
+import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
+import { CASE, ENQUIRY_FIELDS, FAQS, PAINS, PROCESS, SERVICES, STATS, TERMS } from '../../data/agency';
 
 const title = 'Tisvia Marketing — Performance Marketing Agency in Kerala';
 const description =
-  'Tisvia Marketing is a performance marketing agency. Meta and Google Ads built to bring leads, sales and a measurable return on ad spend.';
+  'Performance marketing agency in Kerala. Meta and Google ads built for leads, sales and a measurable return on ad spend, for businesses across India and abroad.';
 
-const enquiry = wa("Hi Tisvia, I'd like to talk about marketing for my business.");
+const hello = "Hi Tisvia, I'd like to talk about marketing for my business.";
+const cta = (ref: string) => wa(hello, `agency-${ref}`);
 
-const socials = [
-  { name: 'instagram' as const, label: 'Instagram', href: CONTACT.instagram },
-  { name: 'linkedin' as const, label: 'LinkedIn', href: CONTACT.linkedin },
-  { name: 'whatsapp' as const, label: 'WhatsApp', href: enquiry },
-  { name: 'mail' as const, label: 'Email', href: `mailto:${CONTACT.email}` },
+const sections = [
+  { href: '#services', label: 'Services' },
+  { href: '#results', label: 'Results' },
+  { href: '#process', label: 'How it works' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQ' },
 ];
 
 const schema = [
@@ -22,36 +38,56 @@ const schema = [
     '@type': 'ProfessionalService',
     '@id': `${SITES.agency}/#organization`,
     name: 'Tisvia Marketing',
-    url: SITES.agency,
+    url: `${SITES.agency}/`,
     logo: `${SITES.agency}/logo-marketing.png`,
-    image: `${SITES.agency}/logo-marketing.png`,
+    image: `${SITES.agency}/og.png`,
     description,
     slogan: 'Turning marketing into leads and sales.',
     email: CONTACT.email,
-    address: {
-      '@type': 'PostalAddress',
-      addressRegion: 'Kerala',
-      addressCountry: 'IN',
-    },
-    areaServed: 'Worldwide',
-    founder: { '@type': 'Person', name: 'Tismin Manoj', sameAs: CONTACT.linkedin },
-    sameAs: [CONTACT.instagram, CONTACT.linkedin],
-    knowsAbout: [
-      'Meta Ads',
-      'Google Ads',
-      'Performance marketing',
-      'Lead generation',
-      'Return on ad spend',
+    address: { '@type': 'PostalAddress', addressRegion: 'Kerala', addressCountry: 'IN' },
+    areaServed: [
+      { '@type': 'State', name: 'Kerala' },
+      { '@type': 'Country', name: 'India' },
     ],
+    founder: {
+      '@type': 'Person',
+      name: 'Tismin Manoj',
+      jobTitle: 'Founder',
+      image: `${SITES.agency}/tismin.jpg`,
+      sameAs: CONTACT.linkedin,
+    },
+    sameAs: [CONTACT.instagram, CONTACT.linkedin],
+    knowsAbout: ['Meta Ads', 'Google Ads', 'Performance marketing', 'Lead generation', 'Return on ad spend'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Performance marketing services',
+      itemListElement: SERVICES.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.t, description: s.d },
+      })),
+    },
+    subOrganization: { '@type': 'EducationalOrganization', name: 'Tisvia Marketing Academy', url: `${SITES.academy}/` },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    url: SITES.agency,
+    url: `${SITES.agency}/`,
     name: 'Tisvia Marketing',
     publisher: { '@id': `${SITES.agency}/#organization` },
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
 ];
+
+// the bar in the hero card, scaled so ₹23 is full width
+const ratio = Math.round((7 / 23) * 100);
 ---
 
 <Layout
@@ -59,280 +95,624 @@ const schema = [
   description={description}
   canonical={`${SITES.agency}/`}
   schema={schema}
-  themeColor="#0b1a6b"
+  themeColor="#070b1a"
+  site="agency"
   ogImageAlt="Tisvia Marketing — performance marketing agency in Kerala"
 >
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="hero">
-    <div class="hero__bg" aria-hidden="true">
-      <span class="glow glow--1"></span>
-      <span class="glow glow--2"></span>
-      <span class="glow glow--3"></span>
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a href="#top" class="bar__brand" aria-label="Tisvia Marketing — top of page">
+        <img src="/logo-marketing.png" width="420" height="226" alt="Tisvia Marketing" fetchpriority="high" />
+      </a>
+      <nav class="bar__nav" aria-label="Sections">
+        {sections.map((s) => <a href={s.href}>{s.label}</a>)}
+      </nav>
+      <a class="btn btn--solid bar__cta" href={cta('header')} target="_blank" rel="noopener" aria-label="Talk to us on WhatsApp">
+        <Icon name="whatsapp" /> <span>Talk to us</span>
+      </a>
     </div>
+  </header>
 
-    <div class="wrap hero__inner">
-      <header class="hero__top">
-        <img
-          src="/logo-marketing.png"
-          width="420"
-          height="226"
-          alt="Tisvia Marketing"
-          class="logo"
-          fetchpriority="high"
-        />
-        <a class="academy-link" href={SITES.academy}>
-          Tisvia Academy <Icon name="arrow" />
-        </a>
-      </header>
+  <main id="main">
+    <!-- ───────── hero ───────── -->
+    <section class="hero" id="top">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Performance marketing agency · Kerala, India</p>
+          <h1>Turning marketing into <em>leads and sales.</em></h1>
+          <p class="hero__lede">
+            We plan, run and optimise paid campaigns on Meta and Google, and we are judged on the
+            numbers that matter to you — cost per lead, cost per sale and return on ad spend.
+          </p>
 
-      <main id="main" class="hero__body">
-        <h1>Turning marketing into <br /><em>leads and sales.</em></h1>
-
-        <p class="lede">
-          Tisvia Marketing is a performance marketing agency. We plan, run and optimise paid
-          campaigns on Meta and Google, and we are judged on the numbers that matter to you —
-          cost per lead, cost per sale and return on ad spend.
-        </p>
-
-        <div class="actions">
-          <a class="btn btn--solid" href={enquiry} target="_blank" rel="noopener">
-            <Icon name="whatsapp" /> Talk on WhatsApp
-          </a>
-          <a class="btn btn--line" href={`mailto:${CONTACT.email}`}>Email us</a>
+          <div class="actions hero__cta">
+            <a class="btn btn--solid btn--lg" href={cta('hero')} target="_blank" rel="noopener">
+              <Icon name="whatsapp" /> Talk about your business
+            </a>
+            <a class="btn btn--line btn--lg" href="#results">See a client result</a>
+          </div>
+          <p class="hero__micro">Message us on WhatsApp. Scope and fees are agreed in writing before any work starts.</p>
         </div>
 
-        <nav class="socials" aria-label="Tisvia Marketing elsewhere">
-          {socials.map((s) => (
-            <a
-              href={s.href}
-              aria-label={s.label}
-              title={s.label}
-              target={s.href.startsWith('mailto:') ? undefined : '_blank'}
-              rel={s.href.startsWith('mailto:') ? undefined : 'noopener'}
-            >
-              <Icon name={s.name} />
-            </a>
-          ))}
-        </nav>
-      </main>
+        <figure class="proof" aria-labelledby="proof-cap">
+          <p class="proof__tag">One client campaign</p>
+          <div class="proof__row">
+            <div>
+              <span class="proof__k">{CASE.metric}</span>
+              <p class="proof__v"><s>{CASE.before}</s> <Icon name="arrow" /> <b>{CASE.after}</b></p>
+            </div>
+          </div>
+          <div class="proof__bars" aria-hidden="true">
+            <span class="proof__bar"><i style="width:100%"></i><em>Before {CASE.before}</em></span>
+            <span class="proof__bar proof__bar--after"><i style={`width:${ratio}%`}></i><em>After {CASE.after}</em></span>
+          </div>
+          <div class="proof__grid">
+            <div><b>{CASE.leads}</b><span>enquiries</span></div>
+            <div><b>{CASE.spend}</b><span>ad spend</span></div>
+          </div>
+          <figcaption id="proof-cap">
+            As reported by the client on WhatsApp. Past results for one business, not a promise of yours.
+          </figcaption>
+        </figure>
+      </div>
 
-      <footer class="hero__foot">
-        <span>Tisvia Marketing</span>
-        <span>{CONTACT.location}</span>
-        <span>&copy; {new Date().getFullYear()}</span>
-        <nav class="hero__legal" aria-label="Policies">
-          <a href="/terms/">Terms</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/refund/">Refunds &amp; cancellation</a>
-        </nav>
-      </footer>
-    </div>
-  </div>
+      <div class="wrap">
+        <ul class="stats" aria-label="Track record">
+          {STATS.map((s) => (
+            <li><b>{s.n}</b><span>{s.s}</span></li>
+          ))}
+          <li><b>Meta + Google</b><span>the two platforms we run</span></li>
+        </ul>
+      </div>
+    </section>
+
+    {SHOW_PLACEHOLDERS && (
+      <div class="wrap ph-strip">
+        <Placeholder label="Client logos" need="Logos (or names) of clients you have permission to show." />
+      </div>
+    )}
+
+    <!-- ───────── pains ───────── -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Sound familiar?</p>
+          <h2>Ads should bring customers. Not just reach.</h2>
+          <p class="lede">
+            Most businesses that come to us are already spending on ads. What they are missing is a
+            clear line from spend to enquiries to sales.
+          </p>
+        </div>
+        <ul class="pains">
+          {PAINS.map((p) => (
+            <li class="reveal">
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────── services ───────── -->
+    <section class="section section--soft" id="services">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Services</p>
+          <h2>Everything between your ad budget and your sales team.</h2>
+          <p class="lede">One team runs the strategy, the campaigns and the tracking, so the numbers you see are the numbers you can trust.</p>
+        </div>
+
+        <ol class="services">
+          {SERVICES.map((s, i) => (
+            <li class="svc reveal">
+              <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.t}</h3>
+              <p class="svc__s">{s.s}</p>
+              <p class="svc__d">{s.d}</p>
+              <a
+                class="svc__link"
+                href={wa(`Hi Tisvia, I'd like to know more about ${s.t} for my business.`, `agency-service-${s.k}`)}
+                target="_blank"
+                rel="noopener"
+              >
+                Ask about this <Icon name="arrow" />
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <div class="reveal" style="margin-top:20px">
+          <Placeholder label="Confirm the service list" need="Is this list right? Add or remove services (e.g. landing pages, social media management, creative production)." />
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── results ───────── -->
+    <section class="section section--defer" id="results">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Results</p>
+          <h2>Judged on cost per result, not on likes.</h2>
+          <p class="lede">An unedited message a client sent us after a campaign we ran for them.</p>
+        </div>
+
+        <div class="case reveal">
+          <picture class="case__shot">
+            <source srcset={`${CASE.src}.webp`} type="image/webp" />
+            <img src={`${CASE.src}.jpg`} width={CASE.w} height={CASE.h} alt={CASE.alt} loading="lazy" decoding="async" />
+          </picture>
+          <div class="case__body">
+            <dl class="case__nums">
+              <div><dt>{CASE.metric}, before</dt><dd>{CASE.before}</dd></div>
+              <div><dt>{CASE.metric}, after</dt><dd class="hi">{CASE.after}</dd></div>
+              <div><dt>Enquiries</dt><dd>{CASE.leads}</dd></div>
+              <div><dt>Ad spend</dt><dd>{CASE.spend}</dd></div>
+            </dl>
+            <p class="note">
+              Past result for one business. Performance depends on your offer, market and follow-up,
+              and no result is guaranteed.
+            </p>
+            <a class="inline-link" href={cta('results')} target="_blank" rel="noopener">
+              Talk about results for your business <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+
+        {SHOW_PLACEHOLDERS && (
+          <div class="ph-grid">
+            <Placeholder label="Case study 2" need="Business type, platform, timeframe, before/after numbers (CPL, leads, sales or ROAS), screenshot, and whether the client can be named." />
+            <Placeholder label="Case study 3" need="Same as above — ideally a different industry or goal (e.g. e-commerce sales)." />
+            <Placeholder label="Client testimonials" need="2–4 quotes or screenshots from business owners, with name, business and permission." />
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- ───────── process ───────── -->
+    <section class="section section--soft" id="process">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>From first message to measurable results.</h2>
+        </div>
+
+        <ol class="steps">
+          {PROCESS.map((p, i) => (
+            <li class="reveal">
+              <span class="steps__n">{i + 1}</span>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="terms reveal">
+          <h3>Working with us</h3>
+          <ul>
+            {TERMS.map((t) => (
+              <li><Icon name="check" /><div><b>{t.t}</b><span>{t.d}</span></div></li>
+            ))}
+          </ul>
+          <Placeholder label="Pricing" need="How fees work: monthly retainer, setup fee, a 'starting from' price, or quote only." />
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── founder ───────── -->
+    <section class="section section--defer" id="about">
+      <div class="wrap about">
+        <picture class="about__photo reveal">
+          <source srcset="/tismin-sm.webp 560w, /tismin.webp 900w" sizes="(max-width: 860px) min(100vw - 36px, 360px), 380px" type="image/webp" />
+          <img
+            src="/tismin.jpg"
+            srcset="/tismin-sm.jpg 560w, /tismin.jpg 900w"
+            sizes="(max-width: 860px) min(100vw - 36px, 360px), 380px"
+            width="900"
+            height="1125"
+            alt="Tismin Manoj, founder of Tisvia Marketing"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="about__text reveal">
+          <p class="eyebrow">About</p>
+          <h2>Run by a performance marketer, not a generalist.</h2>
+          <p class="lede">
+            Tisvia Marketing was founded by Tismin Manoj, a performance marketer who has spent four
+            years running Meta and Google ads for clients in India and abroad.
+          </p>
+          <p class="about__p">
+            He also teaches the same account work at Tisvia Marketing Academy, so the methods used on
+            your account are the ones he is explaining, step by step, every week.
+          </p>
+          <Placeholder label="Founder story" need="3–5 lines: how Tisvia started, what you believe about marketing, certifications or notable brands worked with." />
+          <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
+            Tismin on LinkedIn <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── faq ───────── -->
+    <section class="section section--soft" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions business owners ask first.</h2>
+        </div>
+        <div class="faq reveal">
+          {FAQS.map((f) => (
+            <details>
+              <summary>{f.q}<span class="faq__i" aria-hidden="true"><Icon name="plus" /></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── contact ───────── -->
+    <section class="contact" id="contact">
+      <div class="wrap contact__inner">
+        <div class="contact__copy">
+          <p class="hero__eyebrow">Start here</p>
+          <h2>Tell us about your business.</h2>
+          <p class="contact__lede">
+            Four quick answers and WhatsApp opens with everything filled in. We reply with the
+            questions that matter for your account, and what working together would look like.
+          </p>
+          <ul class="contact__alt">
+            <li><a href={cta('contact')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Rather just chat? Message us on WhatsApp</a></li>
+            <li><a href={`mailto:${CONTACT.email}`} data-cta="agency-contact"><Icon name="mail" /> {CONTACT.email}</a></li>
+          </ul>
+        </div>
+        <div class="contact__form">
+          <EnquiryForm
+            id="agency-enquiry"
+            dark
+            opener="Hi Tisvia, I'd like to talk about marketing for my business."
+            cta="agency-form"
+            fields={ENQUIRY_FIELDS as unknown as Field[]}
+            submit="Send on WhatsApp"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── academy cross-link ───────── -->
+    <aside class="xsell" aria-label="Tisvia Marketing Academy">
+      <div class="wrap xsell__inner">
+        <p><b>Want to run ads yourself?</b> Tisvia Marketing Academy teaches performance marketing in a 10-day live course.</p>
+        <a class="inline-link" href={SITES.academy}>Visit the academy <Icon name="arrow" /></a>
+      </div>
+    </aside>
+  </main>
+
+  <Footer site="agency" sections={sections} tagline="Performance marketing agency. Meta and Google ads for leads and sales." />
+
+  <!-- phone-only: a WhatsApp button that is always one tap away -->
+  <a class="dock" href={cta('dock')} target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+    <Icon name="whatsapp" /> Talk to us on WhatsApp
+  </a>
+
+  <Reveal />
+  <script is:inline>
+    (function () {
+      var dock = document.querySelector('.dock');
+      var hero = document.querySelector('.hero');
+      var contact = document.querySelector('#contact');
+      if (!dock || !hero || !('IntersectionObserver' in window)) return;
+      var heroIn = true, contactIn = false;
+      function sync() {
+        var on = !heroIn && !contactIn;
+        dock.classList.toggle('dock--on', on);
+        // hidden from keyboard and screen readers while it is off-screen
+        if (on) { dock.removeAttribute('aria-hidden'); dock.removeAttribute('tabindex'); }
+        else { dock.setAttribute('aria-hidden', 'true'); dock.setAttribute('tabindex', '-1'); }
+      }
+      new IntersectionObserver(function (e) { heroIn = e[0].isIntersecting; sync(); }).observe(hero);
+      if (contact) new IntersectionObserver(function (e) { contactIn = e[0].isIntersecting; sync(); }).observe(contact);
+    })();
+  </script>
 </Layout>
 
 <style>
-  .skip {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    background: #fff;
-    color: var(--blue-deep);
-    padding: 12px 18px;
-    border-radius: 0 0 8px 0;
-    font-weight: 600;
-    z-index: 20;
-  }
-  .skip:focus { left: 0; }
+  /* the agency is dark ink and data; the academy is the bright blue gradient */
+  .bar, .hero, .contact { --ink-bg: #070b1a; --bar-h: 64px; }
 
+  /* ---- bar ---- */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(7, 11, 26, .94);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+  @media (min-width: 881px) {
+    .bar { backdrop-filter: saturate(1.4) blur(10px); background: rgba(7, 11, 26, .82); }
+  }
+  .bar__inner { display: flex; align-items: center; gap: 20px; min-height: var(--bar-h); }
+  .bar__brand img { width: 92px; height: auto; filter: brightness(0) invert(1); }
+  .bar__nav { display: flex; gap: 26px; margin-left: auto; font-size: 14.5px; font-weight: 500; }
+  .bar__nav a { color: rgba(255, 255, 255, .74); padding: 6px 0; transition: color .2s ease; }
+  .bar__nav a:hover { color: #fff; }
+  .bar__cta { min-height: 42px; padding: 0 18px; font-size: 14.5px; background: #fff; color: var(--ink); }
+  .bar__cta:hover { background: #e8ecff; }
+  @media (max-width: 960px) {
+    .bar__nav { display: none; }
+    .bar__cta { margin-left: auto; }
+  }
+
+  /* ---- hero ---- */
   .hero {
     position: relative;
-    min-height: 100svh;
-    display: grid;
+    background:
+      radial-gradient(60vmax 40vmax at 85% 0%, rgba(61, 90, 254, .32), transparent 70%),
+      radial-gradient(40vmax 30vmax at 0% 100%, rgba(61, 90, 254, .16), transparent 70%),
+      var(--ink-bg);
+    color: #fff;
+    padding-block: clamp(56px, 9vw, 112px) clamp(40px, 5vw, 64px);
     overflow: hidden;
-    background: #0b1a6b;
     isolation: isolate;
   }
-
-  .hero__bg {
+  /* a quiet grid: graph paper, because this agency is about the numbers */
+  .hero::before {
+    content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    contain: strict;
-  }
-
-  /* Radial gradients, not blurred boxes: a blur() filter re-renders an
-     offscreen buffer every frame and is what made this crawl on a phone.
-     A gradient is painted once and then only moved by the compositor. */
-  .glow {
-    position: absolute;
-    border-radius: 50%;
-    will-change: transform;
-    transform: translateZ(0);
-  }
-  .glow--1 {
-    width: 95vmax; height: 95vmax;
-    top: -40vmax; left: -30vmax;
-    background: radial-gradient(closest-side, #3d5afe 0%, rgba(61, 90, 254, .55) 45%, rgba(61, 90, 254, 0) 100%);
-    animation: drift1 28s ease-in-out infinite alternate;
-  }
-  .glow--2 {
-    width: 82vmax; height: 82vmax;
-    bottom: -34vmax; right: -26vmax;
-    background: radial-gradient(closest-side, #6f8bff 0%, rgba(111, 139, 255, .42) 45%, rgba(111, 139, 255, 0) 100%);
-    animation: drift2 34s ease-in-out infinite alternate;
-  }
-  .glow--3 {
-    width: 62vmax; height: 62vmax;
-    top: 24%; left: 40%;
-    background: radial-gradient(closest-side, #1230b4 0%, rgba(18, 48, 180, .5) 50%, rgba(18, 48, 180, 0) 100%);
-    animation: drift3 30s ease-in-out infinite alternate;
-  }
-  @keyframes drift1 {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to   { transform: translate3d(10vmax, 7vmax, 0) scale(1.12); }
-  }
-  @keyframes drift2 {
-    from { transform: translate3d(0, 0, 0) scale(1.08); }
-    to   { transform: translate3d(-11vmax, -7vmax, 0) scale(1); }
-  }
-  @keyframes drift3 {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to   { transform: translate3d(-8vmax, 9vmax, 0) scale(1.18); }
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 85%);
   }
 
   .hero__inner {
     display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: clamp(40px, 7vh, 72px);
-    padding-block: clamp(26px, 5vh, 44px);
-  }
-
-  .hero__top {
-    display: flex;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+    gap: clamp(36px, 6vw, 80px);
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
   }
+  @media (max-width: 900px) { .hero__inner { grid-template-columns: 1fr; } }
 
-  .logo {
-    width: clamp(104px, 12vw, 128px);
-    height: auto;
-    filter: brightness(0) invert(1);
+  .hero__eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #a9bcff;
+    margin-bottom: 18px;
   }
-
-  .academy-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, .82);
-    padding: 10px 2px;
-    transition: gap .2s ease, color .2s ease;
-  }
-  .academy-link :global(svg) { width: 15px; height: 15px; }
-  .academy-link:hover { gap: 12px; color: #fff; }
-
-  .hero__body { align-self: center; }
-
-  h1 {
+  .hero h1 {
     color: #fff;
-    font-size: clamp(38px, 6.4vw, 74px);
+    font-size: clamp(38px, 6vw, 70px);
     font-weight: 800;
     letter-spacing: -0.022em;
-    line-height: 1.08;
-    max-width: 16ch;
+    line-height: 1.06;
+    max-width: 14ch;
   }
-  h1 em { font-style: normal; color: #a9bcff; }
-
-  /* long prose, so it sits a step under the global deck size */
-  .lede {
-    margin-top: clamp(22px, 3vh, 30px);
-    max-width: 54ch;
-    font-size: clamp(16.5px, 1.9vw, 19px);
+  .hero h1 em { font-style: normal; color: #a9bcff; }
+  .hero__lede {
+    margin-top: clamp(20px, 2.6vw, 28px);
+    max-width: 52ch;
+    font-size: clamp(16.5px, 1.8vw, 19px);
     line-height: 1.65;
-    letter-spacing: 0;
-    color: rgba(255, 255, 255, .84);
+    color: rgba(255, 255, 255, .8);
   }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 3.4vw, 36px); }
+  .hero__cta :global(.btn--solid) { background: #fff; color: var(--ink); }
+  .hero__cta :global(.btn--solid:hover) { background: #e8ecff; }
+  .hero__cta :global(.btn--line) { border-color: rgba(255, 255, 255, .32); color: #fff; }
+  .hero__cta :global(.btn--line:hover) { border-color: #fff; background: rgba(255, 255, 255, .08); }
+  .hero__micro { margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, .6); max-width: 50ch; }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: clamp(28px, 4vh, 38px);
+  /* ---- proof card ---- */
+  .proof {
+    margin: 0;
+    padding: clamp(22px, 3vw, 30px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
   }
-
-  /* on blue, the primary button inverts */
-  .actions :global(.btn--solid) { background: #fff; color: var(--blue-deep); }
-  .actions :global(.btn--solid:hover) { background: #e8ecff; }
-  .actions :global(.btn--line) { border-color: rgba(255, 255, 255, .38); color: #fff; }
-  .actions :global(.btn--line:hover) { border-color: #fff; background: rgba(255, 255, 255, .1); }
-
-  .socials {
-    display: flex;
-    gap: 10px;
-    margin-top: clamp(28px, 4vh, 38px);
-  }
-  .socials a {
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, .3);
-    border-radius: 50%;
-    color: rgba(255, 255, 255, .85);
-    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
-  }
-  .socials a:hover {
-    color: var(--blue-deep);
-    background: #fff;
-    border-color: #fff;
-  }
-  .socials :global(svg) { width: 18px; height: 18px; }
-
-  .hero__foot {
-    display: flex;
-    flex-wrap: wrap;
+  .proof__tag {
+    display: inline-flex;
     align-items: center;
-    gap: 8px 22px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 255, 255, .16);
-    font-size: 13.5px;
-    color: rgba(255, 255, 255, .58);
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .7);
   }
+  .proof__tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .18); }
+  .proof__k { display: block; margin-top: 16px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  .proof__v { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: clamp(34px, 4.4vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .proof__v s { color: rgba(255, 255, 255, .45); text-decoration-thickness: 3px; }
+  .proof__v b { color: #4ade80; }
+  .proof__v :global(svg) { width: 26px; height: 26px; color: rgba(255, 255, 255, .5); }
+  .proof__bars { display: grid; gap: 8px; margin-top: 20px; }
+  .proof__bar { position: relative; display: block; height: 30px; border-radius: 8px; background: rgba(255, 255, 255, .05); overflow: hidden; }
+  .proof__bar i { position: absolute; inset: 0 auto 0 0; background: rgba(255, 255, 255, .18); border-radius: 8px; }
+  .proof__bar--after i { background: #4ade80; }
+  .proof__bar em { position: relative; display: block; padding: 0 10px; font-style: normal; font-size: 12.5px; font-weight: 600; line-height: 30px; color: #fff; }
+  .proof__bar--after em { color: var(--ink); }
+  .proof__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 18px; background: rgba(255, 255, 255, .1); border-radius: 12px; overflow: hidden; }
+  .proof__grid div { padding: 14px 16px; background: #0d1330; }
+  .proof__grid b { display: block; font-size: 24px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .proof__grid span { font-size: 13px; color: rgba(255, 255, 255, .62); }
+  .proof figcaption { margin-top: 16px; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .58); }
 
-  .hero__legal {
+  /* ---- stats ---- */
+  .stats {
+    margin-top: clamp(48px, 7vw, 84px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255, 255, 255, .14);
+  }
+  .stats li { padding: 22px 20px 4px 0; display: flex; flex-direction: column; gap: 4px; }
+  .stats b { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
+  .stats span { font-size: 13.5px; color: rgba(255, 255, 255, .64); line-height: 1.4; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+  .ph-strip { padding-block: 20px; }
+
+  /* ---- pains ---- */
+  .pains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1000px) { .pains { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .pains { grid-template-columns: 1fr; } }
+  .pains li { padding: 22px; border: 1px solid var(--line); border-radius: 16px; border-top: 3px solid var(--blue); }
+  .pains h3 { font-size: 17.5px; margin-bottom: 8px; }
+  .pains p { font-size: 15px; line-height: 1.6; }
+
+  /* ---- services ---- */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 960px) { .services { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .services { grid-template-columns: 1fr; } }
+  .svc {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-left: auto;
+    flex-direction: column;
+    padding: clamp(22px, 2.6vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-  .hero__legal a {
-    color: rgba(255, 255, 255, .72);
-    transition: color .2s ease;
-  }
-  .hero__legal a:hover { color: #fff; text-decoration: underline; }
+  .svc:hover { border-color: #c7d0ff; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(35, 64, 217, .08); }
+  .svc__n { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-deep); }
+  .svc h3 { margin-top: 14px; font-size: 20px; }
+  .svc__s { margin-top: 2px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .svc__d { margin-top: 12px; font-size: 15.5px; line-height: 1.6; flex: 1; }
+  .svc__link { margin-top: 18px; display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--blue-deep); transition: gap .2s ease; }
+  .svc__link:hover { gap: 11px; }
+  .svc__link :global(svg) { width: 14px; height: 14px; }
 
+  /* ---- results ---- */
+  .case {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  @media (max-width: 760px) { .case { grid-template-columns: 1fr; } .case__shot { max-width: 300px; } }
+  .case__shot img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-soft); }
+  .case__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0 0 20px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .case__nums div { background: #fff; padding: 20px 22px; }
+  .case__nums dt { font-size: 13px; color: var(--muted); }
+  .case__nums dd { margin: 4px 0 0; font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+  .case__nums dd.hi { color: #15803d; }
+  .ph-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .ph-grid { grid-template-columns: 1fr; } }
+
+  .inline-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; font-size: 15px; font-weight: 600; color: var(--blue-deep); transition: gap .2s ease; }
+  .inline-link :global(svg) { width: 15px; height: 15px; }
+  .inline-link:hover { gap: 11px; }
+
+  /* ---- process ---- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .steps li { position: relative; padding: 24px 22px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+  .steps__n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; }
+  .steps h3 { margin-top: 16px; font-size: 18.5px; }
+  .steps p { margin-top: 8px; font-size: 15px; line-height: 1.6; }
+
+  .terms { margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 18px; }
+  .terms h3 { font-size: 20px; }
+  .terms ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px; }
+  @media (max-width: 960px) { .terms ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .terms ul { grid-template-columns: 1fr; } }
+  .terms li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15px; line-height: 1.5; }
+  .terms li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: var(--blue); }
+  .terms b { display: block; color: var(--ink); }
+  .terms span { color: var(--body); }
+
+  /* ---- about ---- */
+  .about { display: grid; grid-template-columns: 380px 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about__photo { max-width: 360px; } }
+  .about__photo img { width: 100%; height: auto; border-radius: 20px; background: var(--bg-soft); }
+  .about h2 { font-size: clamp(28px, 3.6vw, 40px); }
+  .about .lede { margin-top: 18px; max-width: 52ch; }
+  .about__p { margin: 16px 0 20px; max-width: 58ch; }
+
+  /* ---- faq ---- */
+  .faq-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+  .faq { border-top: 1px solid var(--line-strong); }
+  .faq details { border-bottom: 1px solid var(--line-strong); }
+  .faq summary { display: flex; align-items: center; gap: 14px; padding: 19px 2px; cursor: pointer; list-style: none; font-weight: 600; font-size: clamp(16.5px, 1.9vw, 18px); color: var(--ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq p { padding: 0 2px 22px; max-width: 62ch; font-size: 16px; line-height: 1.7; }
+  .faq__i { margin-left: auto; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--body); transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+  .faq__i :global(svg) { width: 13px; height: 13px; }
+  details[open] .faq__i { transform: rotate(45deg); border-color: var(--blue); color: var(--blue); }
+
+  /* ---- contact ---- */
+  .contact {
+    background:
+      radial-gradient(50vmax 40vmax at 100% 100%, rgba(61, 90, 254, .28), transparent 70%),
+      var(--ink-bg);
+    color: #fff;
+    padding-block: var(--sec);
+    scroll-margin-top: 64px;
+  }
+  .contact__inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
+  @media (max-width: 900px) { .contact__inner { grid-template-columns: 1fr; } }
+  .contact h2 { color: #fff; font-size: clamp(30px, 4.2vw, 46px); }
+  .contact__lede { margin-top: 18px; font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, .78); max-width: 44ch; }
+  .contact__alt { margin-top: 28px; display: grid; gap: 10px; }
+  .contact__alt a { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 500; padding: 6px 0; }
+  .contact__alt a:hover { text-decoration: underline; }
+  .contact__alt :global(svg) { width: 18px; height: 18px; color: #a9bcff; }
+  .contact__form { padding: clamp(22px, 3.4vw, 36px); border: 1px solid rgba(255, 255, 255, .12); border-radius: 22px; background: rgba(255, 255, 255, .04); }
+  .contact__form :global(.btn--solid) { background: #fff; color: var(--ink); }
+  .contact__form :global(.btn--solid:hover) { background: #e8ecff; }
+
+  /* ---- academy cross-link ---- */
+  .xsell { background: var(--blue-wash); border-bottom: 1px solid var(--line); }
+  .xsell__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-block: 22px; }
+  .xsell p { font-size: 15.5px; }
+  .xsell b { color: var(--ink); }
+  .xsell .inline-link { margin-top: 0; }
+
+  /* ---- phone dock ---- */
+  .dock { display: none; }
   @media (max-width: 720px) {
-    .hero__legal { margin-left: 0; width: 100%; }
+    .dock {
+      display: flex;
+      position: fixed;
+      z-index: 9;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: 0 10px 30px rgba(10, 15, 31, .28);
+      transform: translateY(140%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform .32s cubic-bezier(.22, .61, .36, 1), opacity .32s ease, visibility 0s linear .32s;
+    }
+    .dock :global(svg) { width: 20px; height: 20px; }
+    .dock--on { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+    :global(.sf) { padding-bottom: 80px; }
   }
 
-  @media (max-width: 720px) {
-    h1 br { display: none; }
-  }
-
-  /* the whole page is one screen, so on a phone it has to actually fit one */
-  @media (max-width: 560px) {
-    .hero__inner { gap: clamp(26px, 4vh, 44px); }
-    .lede { font-size: 15.5px; line-height: 1.6; }
-    .socials { margin-top: 24px; }
-  }
-
-  @media (max-width: 480px) {
-    .academy-link { font-size: 13.5px; }
-    .socials { gap: 9px; }
-    .socials a { width: 44px; height: 44px; }
-    .hero__foot { font-size: 12.5px; gap: 6px 16px; }
+  @media (max-width: 430px) {
+    .bar__cta span { display: none; }
+    .bar__cta { width: 46px; padding: 0; }
   }
 </style>

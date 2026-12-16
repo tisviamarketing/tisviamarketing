@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from './Analytics.astro';
 
 interface Props {
   title: string;
@@ -15,6 +16,8 @@ interface Props {
   themeColor?: string;
   /** Keeps the page out of search results. */
   noindex?: boolean;
+  /** Which site the page belongs to: names the brand and tags conversions. */
+  site?: 'agency' | 'academy';
 }
 
 const {
@@ -26,7 +29,10 @@ const {
   ogImageAlt,
   themeColor = '#ffffff',
   noindex = false,
+  site = 'agency',
 } = Astro.props;
+
+const siteName = site === 'academy' ? 'Tisvia Marketing Academy' : 'Tisvia Marketing';
 
 const origin = canonical ? new URL(canonical).origin : 'https://tisviamarketing.in';
 const image = ogImage ?? `${origin}/og.png`;
@@ -53,7 +59,7 @@ const image = ogImage ?? `${origin}/og.png`;
   />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Tisvia Marketing" />
+  <meta property="og:site_name" content={siteName} />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -84,5 +90,6 @@ const image = ogImage ?? `${origin}/og.png`;
 </head>
 <body>
   <slot />
+  <Analytics site={site} />
 </body>
 </html>

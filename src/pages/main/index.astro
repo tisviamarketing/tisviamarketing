@@ -12,6 +12,7 @@ import Layout from '../../components/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import Footer from '../../components/Footer.astro';
 import Reveal from '../../components/Reveal.astro';
+import Interact from '../../components/Interact.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
@@ -19,7 +20,7 @@ import {
   CASES, ENQUIRY_FIELDS, FAQS, PAINS, PROCESS, SERVICES, STATS, TERMS,
 } from '../../data/agency';
 
-const title = 'Tisvia Marketing — Performance Marketing Agency in Kerala';
+const title = 'Tisvia Marketing | Performance Marketing Agency in Kerala';
 const description =
   'Performance marketing agency in Kerala. Meta ads (Facebook and Instagram) built for leads, sales and a measurable return on ad spend, plus Meta ads audits and growth consultations.';
 
@@ -100,16 +101,16 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   schema={schema}
   themeColor="#070b1a"
   site="agency"
-  ogImageAlt="Tisvia Marketing — performance marketing agency in Kerala"
+  ogImageAlt="Tisvia Marketing, performance marketing agency in Kerala"
 >
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar">
     <div class="wrap bar__inner">
-      <a href="#top" class="bar__brand" aria-label="Tisvia Marketing — top of page">
+      <a href="#top" class="bar__brand" aria-label="Tisvia Marketing, back to top">
         <img src="/logo-marketing.png" width="420" height="226" alt="Tisvia Marketing" fetchpriority="high" />
       </a>
-      <nav class="bar__nav" aria-label="Sections">
+      <nav class="bar__nav" aria-label="Sections" data-spy>
         {sections.map((s) => <a href={s.href}>{s.label}</a>)}
       </nav>
       <a class="btn btn--solid bar__cta" href={cta('header')} target="_blank" rel="noopener" aria-label="Talk to us on WhatsApp">
@@ -127,11 +128,11 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           <h1>Turning marketing into <em>leads and sales.</em></h1>
           <p class="hero__lede">
             We plan, run and optimise Meta ads on Facebook and Instagram, and we are judged on the
-            numbers that matter to you — cost per lead, cost per sale and return on ad spend.
+            numbers that matter to you: cost per lead, cost per sale and return on ad spend.
           </p>
 
           <div class="actions hero__cta">
-            <a class="btn btn--solid btn--lg" href={cta('hero')} target="_blank" rel="noopener">
+            <a class="btn btn--solid btn--lg magnet" href={cta('hero')} target="_blank" rel="noopener">
               <Icon name="whatsapp" /> Talk about your business
             </a>
             <a class="btn btn--line btn--lg" href={wa("Hi Tisvia, I'd like to book a Meta ads audit and growth consultation.", 'agency-hero-audit')} target="_blank" rel="noopener">Book a Meta ads audit</a>
@@ -139,12 +140,12 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           <p class="hero__micro">Message us on WhatsApp. Scope and fees are agreed in writing before any work starts.</p>
         </div>
 
-        <figure class="proof" aria-labelledby="proof-cap">
+        <figure class="proof tilt spot" aria-labelledby="proof-cap">
           <p class="proof__tag">Client results · Meta Ads Manager</p>
           <ul class="proof__list">
             {heroCases.map((c) => (
               <li>
-                <b>{c.stats[0].n}</b>
+                <b data-count>{c.stats[0].n}</b>
                 <span class="proof__s">{`${c.stats[0].s} · ${c.stats[1].n} ${c.stats[1].s}`}</span>
                 <span class="proof__who">{who(c)}</span>
               </li>
@@ -160,7 +161,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
       <div class="wrap">
         <ul class="stats" aria-label="Track record">
           {STATS.map((s) => (
-            <li><b>{s.n}</b><span>{s.s}</span></li>
+            <li><b data-count>{s.n}</b><span>{s.s}</span></li>
           ))}
           <li><b>Meta ads</b><span>Facebook, Instagram, WhatsApp</span></li>
         </ul>
@@ -179,9 +180,9 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
             clear line from spend to enquiries to sales.
           </p>
         </div>
-        <ul class="pains">
+        <ul class="pains reveal stagger">
           {PAINS.map((p) => (
-            <li class="reveal">
+            <li class="spot">
               <h3>{p.t}</h3>
               <p>{p.d}</p>
             </li>
@@ -199,9 +200,9 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           <p class="lede">One team runs the strategy, the campaigns and the tracking, so the numbers you see are the numbers you can trust.</p>
         </div>
 
-        <ol class="services">
+        <ol class="services reveal stagger">
           {SERVICES.map((s, i) => (
-            <li class:list={['svc reveal', { 'svc--lead': i === 0 }]}>
+            <li class:list={['svc spot', { 'svc--lead': i === 0 }]}>
               <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.t}</h3>
               <p class="svc__s">{s.s}</p>
@@ -233,14 +234,14 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           <p class="lede">Four client campaigns, with the numbers read straight from Meta Ads Manager.</p>
         </div>
 
-        <div class="cases">
+        <div class="cases reveal stagger">
           {CASES.map((c) => (
-            <article class="cs reveal">
+            <article class="cs spot">
               <p class="cs__tag">{who(c)} · {c.goal}</p>
               <h3>{c.headline}</h3>
               <dl class="cs__nums">
                 {c.stats.map((x) => (
-                  <div><dd>{x.n}</dd><dt>{x.s}</dt></div>
+                  <div><dd data-count>{x.n}</dd><dt>{x.s}</dt></div>
                 ))}
               </dl>
               <p class="cs__period">{c.period}</p>
@@ -264,7 +265,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
 
         {SHOW_PLACEHOLDERS && (
           <div style="margin-top:24px">
-            <Placeholder label="Client testimonials" need="2–4 quotes or screenshots from business owners. They can be anonymous (e.g. 'Owner, skincare brand, Kerala')." />
+            <Placeholder label="Client testimonials" need="2 to 4 quotes or screenshots from business owners. They can be anonymous (e.g. 'Owner, skincare brand, Kerala')." />
           </div>
         )}
       </div>
@@ -278,9 +279,9 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
           <h2>From first message to measurable results.</h2>
         </div>
 
-        <ol class="steps">
+        <ol class="steps reveal stagger">
           {PROCESS.map((p, i) => (
-            <li class="reveal">
+            <li class="spot">
               <span class="steps__n">{i + 1}</span>
               <h3>{p.t}</h3>
               <p>{p.d}</p>
@@ -327,7 +328,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
             He also teaches the same account work at Tisvia Marketing Academy, so the methods used on
             your account are the ones he is explaining, step by step, every week.
           </p>
-          <Placeholder label="Founder story" need="3–5 lines: how Tisvia started, what you believe about marketing, certifications or notable brands worked with." />
+          <Placeholder label="Founder story" need="3 to 5 lines: how Tisvia started, what you believe about marketing, certifications or notable brands worked with." />
           <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
             Tismin on LinkedIn <Icon name="arrow" />
           </a>
@@ -368,7 +369,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
             <li><a href={`mailto:${CONTACT.email}`} data-cta="agency-contact"><Icon name="mail" /> {CONTACT.email}</a></li>
           </ul>
         </div>
-        <div class="contact__form">
+        <div class="contact__form spot">
           <EnquiryForm
             id="agency-enquiry"
             dark
@@ -398,6 +399,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   </a>
 
   <Reveal />
+  <Interact />
   <script is:inline>
     (function () {
       var dock = document.querySelector('.dock');
@@ -437,7 +439,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   .bar__brand img { width: 92px; height: auto; filter: brightness(0) invert(1); }
   .bar__nav { display: flex; gap: 26px; margin-left: auto; font-size: 14.5px; font-weight: 500; }
   .bar__nav a { color: rgba(255, 255, 255, .74); padding: 6px 0; transition: color .2s ease; }
-  .bar__nav a:hover { color: #fff; }
+  .bar__nav a:hover, .bar__nav a.is-active { color: #fff; }
   .bar__cta { min-height: 42px; padding: 0 18px; font-size: 14.5px; background: #fff; color: var(--ink); }
   .bar__cta:hover { background: #e8ecff; }
   @media (max-width: 960px) {
@@ -513,6 +515,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
 
   /* ---- proof card ---- */
   .proof {
+    --spot-c: rgba(140, 160, 255, .14);
     margin: 0;
     padding: clamp(22px, 3vw, 30px);
     border: 1px solid rgba(255, 255, 255, .12);
@@ -577,7 +580,8 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
     background: #fff;
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-  .svc:hover { border-color: #c7d0ff; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(35, 64, 217, .08); }
+  .svc:hover, .cs:hover, .pains li:hover, .steps li:hover { border-color: #c7d0ff; box-shadow: 0 14px 34px rgba(35, 64, 217, .08); }
+  .pains li, .cs, .steps li { transition: border-color .2s ease, box-shadow .2s ease; }
   .svc--lead { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
   .svc--lead .svc__s { color: var(--blue-deep); }
   .svc__n { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-deep); }
@@ -619,6 +623,8 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   .steps li { position: relative; padding: 24px 22px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
   .steps__n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; }
   .steps h3 { margin-top: 16px; font-size: 18.5px; }
+  .steps li:hover .steps__n { transform: scale(1.12); }
+  .steps__n { transition: transform .25s ease; }
   .steps p { margin-top: 8px; font-size: 15px; line-height: 1.6; }
 
   .terms { margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 18px; }
@@ -668,7 +674,7 @@ const heroCases = [CASES[0], CASES[1], CASES[3]];
   .contact__alt a { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 500; padding: 6px 0; }
   .contact__alt a:hover { text-decoration: underline; }
   .contact__alt :global(svg) { width: 18px; height: 18px; color: #a9bcff; }
-  .contact__form { padding: clamp(22px, 3.4vw, 36px); border: 1px solid rgba(255, 255, 255, .12); border-radius: 22px; background: rgba(255, 255, 255, .04); }
+  .contact__form { --spot-c: rgba(140, 160, 255, .10); border-radius: 22px; padding: clamp(22px, 3.4vw, 36px); border: 1px solid rgba(255, 255, 255, .12); border-radius: 22px; background: rgba(255, 255, 255, .04); }
   .contact__form :global(.btn--solid) { background: #fff; color: var(--ink); }
   .contact__form :global(.btn--solid:hover) { background: #e8ecff; }
 

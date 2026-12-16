@@ -50,13 +50,13 @@ export const SERVICES = [
     k: 'audit',
     t: 'Meta ads audit and growth consultation',
     s: 'Start here',
-    d: 'A review of your ad account — structure, tracking, audiences, creative and spend — and a clear, prioritised plan to grow. Run it yourself, or have us run it.',
+    d: 'A review of your ad account (structure, tracking, audiences, creative and spend) and a clear, prioritised plan to grow. Run it yourself, or have us run it.',
   },
   {
     k: 'meta',
     t: 'Meta ads management',
     s: 'Facebook and Instagram',
-    d: 'Campaigns built around one goal — leads, messages or sales — with audiences, creative and budgets tested and moved to what works.',
+    d: 'Campaigns built around one goal, whether leads, messages or sales, with audiences, creative and budgets tested and moved to what works.',
   },
   {
     k: 'leads',
@@ -123,11 +123,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Which platforms do you work on?',
-    a: 'Meta — Facebook and Instagram ads, including click-to-WhatsApp campaigns. It is all we do, so it is what we are best at.',
+    a: 'Meta: Facebook and Instagram ads, including click-to-WhatsApp campaigns. It is all we do, so it is what we are best at.',
   },
   {
     q: 'What is the audit and growth consultation?',
-    a: 'A review of your Meta ad account — campaign structure, tracking, audiences, creative and spend — followed by a plan of what to fix and where to grow. You can run the plan yourself or hire us to run it. Message us on WhatsApp to book one.',
+    a: 'A review of your Meta ad account (campaign structure, tracking, audiences, creative and spend), followed by a plan of what to fix and where to grow. You can run the plan yourself or hire us to run it. Message us on WhatsApp to book one.',
   },
   {
     q: 'Do you work with businesses outside Kerala?',
@@ -162,7 +162,7 @@ export const ENQUIRY_FIELDS = [
     label: 'Monthly ad budget',
     type: 'select',
     required: true,
-    options: ['Under ₹25,000', '₹25,000 – ₹1 lakh', '₹1 lakh – ₹5 lakh', 'Above ₹5 lakh', 'Not decided yet'],
+    options: ['Under ₹25,000', '₹25,000 to ₹1 lakh', '₹1 lakh to ₹5 lakh', 'Above ₹5 lakh', 'Not decided yet'],
   },
   {
     name: 'now',
@@ -189,7 +189,7 @@ export const CASES = [
       { n: '₹93.67', s: 'cost per purchase' },
       { n: '₹94,982', s: 'ad spend' },
     ],
-    period: '2 June – 29 August 2026, one Kerala campaign',
+    period: '2 June to 29 August 2026, one Kerala campaign',
     note: "Meta's own benchmark put this cost per purchase 7.5% below similar advertisers.",
     img: { src: '/r/r1', w: 900, h: 402, alt: 'Meta Ads Manager performance overview: 1,014 website purchases at ₹93.67 per purchase, ₹94,982.12 spent between 2 June and 29 August 2026.' },
   },
@@ -215,7 +215,7 @@ export const CASES = [
       { n: '4.46x', s: 'purchase ROAS' },
       { n: '₹11,859', s: 'ad spend' },
     ],
-    period: '2 September – 1 October 2026, one product',
+    period: '2 September to 1 October 2026, one product',
     note: 'A WhatsApp enquiry campaign for the same product brought conversations at ₹4.66 each.',
     img: { src: '/r/r3', w: 900, h: 661, alt: 'Meta Ads Manager performance overview: 105 website purchases, ₹11,858.97 spent, purchase ROAS 4.46, between 2 September and 1 October 2026.' },
   },

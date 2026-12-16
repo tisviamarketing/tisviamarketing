@@ -3,6 +3,7 @@ import Layout from '../../components/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import Footer from '../../components/Footer.astro';
 import Reveal from '../../components/Reveal.astro';
+import Interact from '../../components/Interact.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
@@ -10,7 +11,7 @@ import {
   AUDIENCE, DAYS, ENQUIRY_FIELDS, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
 } from '../../data/academy';
 
-const title = 'Performance Marketing Course — Tisvia Marketing Academy';
+const title = 'Performance Marketing Course | Tisvia Marketing Academy';
 const description =
   'A 10-day live performance marketing course on Meta ads. Two hours a day, on a real ad account, in Malayalam and English. Learn to run ads that bring leads and sales. ₹9,999.';
 
@@ -74,7 +75,7 @@ const schema = [
     syllabusSections: DAYS.map((d, i) => ({
       '@type': 'Syllabus',
       position: i + 1,
-      name: `Day ${d.n} — ${d.t}`,
+      name: `Day ${d.n}: ${d.t}`,
     })),
   },
   {
@@ -95,7 +96,7 @@ const schema = [
   canonical={`${SITES.academy}/`}
   schema={schema}
   ogImage={`${SITES.academy}/og.png`}
-  ogImageAlt="Tisvia Marketing Academy — 10-day live performance marketing course"
+  ogImageAlt="Tisvia Marketing Academy, 10-day live performance marketing course"
   site="academy"
 >
   <a class="skip" href="#main">Skip to content</a>
@@ -115,10 +116,10 @@ const schema = [
 
   <header class="bar bar--over">
     <div class="wrap bar__inner">
-      <a href="#top" class="bar__brand" aria-label="Tisvia Marketing Academy — top of page">
+      <a href="#top" class="bar__brand" aria-label="Tisvia Marketing Academy, back to top">
         <img src="/logo-academy.png" width="420" height="225" alt="Tisvia Marketing Academy" fetchpriority="high" />
       </a>
-      <nav class="bar__nav" aria-label="Sections">
+      <nav class="bar__nav" aria-label="Sections" data-spy>
         <a href="#course">Course</a>
         <a href="#mentor">Mentor</a>
         <a href="#reviews">Reviews</a>
@@ -146,17 +147,8 @@ const schema = [
           in Malayalam and English.
         </p>
 
-        <ul class="facts" aria-label="Course at a glance">
-          <li>10 live sessions</li>
-          <li>2 hours a day</li>
-          <li>Real ad account</li>
-          <li>Recordings included</li>
-          <li>Certificate</li>
-          <li><b>{ENROLMENT.fee}</b></li>
-        </ul>
-
         <div class="hero__cta">
-          <a class="btn btn--solid" href={enquiry('hero')} target="_blank" rel="noopener">
+          <a class="btn btn--solid magnet" href={enquiry('hero')} target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Ask for the next batch
           </a>
           <a class="btn btn--line" href="#course">See what you learn</a>
@@ -184,14 +176,14 @@ const schema = [
         </p>
 
         <h3 class="sub-h reveal">Who it is for</h3>
-        <ul class="aud reveal">
+        <ul class="aud reveal stagger">
           {AUDIENCE.map((a) => (
-            <li><b>{a.t}</b><span>{a.d}</span></li>
+            <li class="spot"><b>{a.t}</b><span>{a.d}</span></li>
           ))}
         </ul>
 
         <h3 class="sub-h reveal">What you learn, day by day</h3>
-        <ol class="days reveal" aria-label="The ten days">
+        <ol class="days reveal stagger" aria-label="The ten days">
           {DAYS.map((d) => (
             <li><span>{d.n}</span>{d.t}</li>
           ))}
@@ -239,7 +231,7 @@ const schema = [
 
             <ul class="stats">
               {MENTOR_STATS.map((s) => (
-                <li><b>{s.n}</b><span>{s.s}</span></li>
+                <li><b data-count>{s.n}</b><span>{s.s}</span></li>
               ))}
             </ul>
 
@@ -250,7 +242,7 @@ const schema = [
         </div>
 
         <h3 class="sub-h reveal" id="reviews">Reviews</h3>
-        <div class="shots reveal">
+        <div class="shots reveal stagger">
           {TESTIMONIALS.map((t) => (
             <figure>
               <picture>
@@ -269,7 +261,7 @@ const schema = [
 
         {SHOW_PLACEHOLDERS && (
           <div style="margin-top:20px">
-            <Placeholder label="Tisvia Academy student reviews" need="Screenshots or quotes from students of Tisvia Marketing Academy batches (with permission), and any outcomes — first client, job, freelance work." />
+            <Placeholder label="Tisvia Academy student reviews" need="Screenshots or quotes from students of Tisvia Marketing Academy batches (with permission), and any outcomes such as a first client, a job or freelance work." />
           </div>
         )}
       </div>
@@ -281,9 +273,9 @@ const schema = [
         <h2 class="reveal">Fee</h2>
 
         <div class="fee-grid">
-        <div class="price reveal">
+        <div class="price reveal spot">
           <div class="price__head">
-            <b>{ENROLMENT.fee}</b>
+            <b data-count>{ENROLMENT.fee}</b>
             <span>{ENROLMENT.feeUnit}</span>
           </div>
 
@@ -303,7 +295,7 @@ const schema = [
           <Placeholder label="Payment options" need="UPI, card, EMI or instalments? Any early-bird price or deadline?" />
         </div>
 
-        <div class="enrol reveal" id="enquire">
+        <div class="enrol reveal spot" id="enquire">
           <h3>Ask about the next batch</h3>
           <p>Three quick answers and WhatsApp opens with them filled in.</p>
           <EnquiryForm
@@ -340,13 +332,14 @@ const schema = [
     rel="noopener"
     aria-hidden="true"
     tabindex="-1"
-    aria-label={`Enquire on WhatsApp — ${ENROLMENT.fee} ${ENROLMENT.feeUnit}`}
+    aria-label={`Enquire on WhatsApp, ${ENROLMENT.fee} ${ENROLMENT.feeUnit}`}
   >
     <span class="dock__p">{ENROLMENT.fee}<i>{ENROLMENT.feeUnit}</i></span>
     <span class="dock__b"><Icon name="whatsapp" /> Enquire</span>
   </a>
 
   <Reveal />
+  <Interact />
   <script is:inline>
     (function () {
       // the bar sits on the gradient over the hero, and on white after it
@@ -419,7 +412,8 @@ const schema = [
     font-weight: 500;
   }
   .bar__nav a { color: var(--body); padding: 6px 0; transition: color .2s ease; }
-  .bar__nav a:hover { color: var(--ink); }
+  .bar__nav a:hover, .bar__nav a.is-active { color: var(--ink); }
+  .bar--over .bar__nav a.is-active { color: #fff; }
   .bar__cta { min-height: 42px; padding: 0 20px; font-size: 14.5px; }
 
   @media (max-width: 880px) {
@@ -550,26 +544,6 @@ const schema = [
     scroll-margin-top: 76px;
   }
 
-  /* ---- hero facts ---- */
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: clamp(22px, 3vh, 30px) auto 0;
-    max-width: 620px;
-  }
-  .facts li {
-    padding: 7px 14px;
-    border: 1px solid rgba(255, 255, 255, .28);
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.3;
-    color: rgba(255, 255, 255, .9);
-    background: rgba(255, 255, 255, .06);
-  }
-  .facts b { color: #fff; }
   .hero__batch { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .72); }
   .hero__batch b { color: #fff; }
   .hero__ph { max-width: 520px; margin: 16px auto 0; text-align: left; }
@@ -616,6 +590,13 @@ const schema = [
     letter-spacing: 0;
     color: var(--ink);
   }
+  .days li { transition: padding-left .25s ease, color .2s ease, background-color .2s ease; }
+  .days li:hover { padding-left: 10px; color: var(--blue-deep); background: linear-gradient(90deg, var(--blue-wash), transparent 70%); }
+  .days li:hover span { color: var(--blue); }
+  .aud li { transition: border-color .2s ease, box-shadow .2s ease; }
+  .aud li:hover { border-color: #c7d0ff; box-shadow: 0 12px 30px rgba(35, 64, 217, .08); }
+  .shots img { transition: transform .3s ease, box-shadow .3s ease; }
+  .shots figure:hover img { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10, 15, 31, .12); }
   .days li span {
     font-size: 12px;
     font-weight: 700;

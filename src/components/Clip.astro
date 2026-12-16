@@ -1,0 +1,77 @@
+---
+/**
+ * A self-hosted vertical video (public/v/NAME.mp4 + NAME.webp poster).
+ *
+ * Nothing but the poster loads until someone taps play. With `auto`, a short
+ * clip plays muted on a loop while it is on screen (not under reduced motion
+ * or data saver), and a tap restarts it with sound.
+ */
+interface Props { name: string; title: string; auto?: boolean; length?: string; class?: string }
+const { name, title, auto = false, length = '', class: cls = '' } = Astro.props;
+---
+<figure class:list={['clip', cls, { 'clip--auto': auto }]} data-clip={auto ? 'auto' : 'tap'}>
+  <video
+    class="clip__v"
+    src={`/v/${name}.mp4`}
+    poster={`/v/${name}.webp`}
+    preload="none"
+    playsinline
+    muted={auto}
+    loop={auto}
+    width="720"
+    height="1280"
+    aria-label={title}
+  ></video>
+  <button class="clip__play" type="button" data-cursor="Play" aria-label={auto ? `Play with sound: ${title}` : `Play: ${title}`}>
+    <span class="clip__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+    <span class="clip__meta" aria-hidden="true">{auto ? 'Tap for sound' : length ? `Watch · ${length}` : 'Watch'}</span>
+  </button>
+</figure>
+
+<script is:inline>
+  (function () {
+    if (window.__clip) return; window.__clip = 1;
+    var all = function () { return document.querySelectorAll('.clip__v'); };
+    var only = function (v) { all().forEach(function (o) { if (o !== v && !o.paused && !o.muted) o.pause(); }); };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.clip__play');
+      if (!b) return;
+      var f = b.parentNode, v = f.querySelector('video');
+      if (f.dataset.clip === 'auto') { v.loop = false; v.currentTime = 0; }
+      v.muted = false; v.controls = true;
+      f.classList.add('is-on'); b.hidden = true;
+      only(v); v.play().catch(function () {});
+    });
+    document.addEventListener('play', function (e) { if (e.target.classList && e.target.classList.contains('clip__v') && !e.target.muted) only(e.target); }, true);
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var save = navigator.connection && navigator.connection.saveData;
+    if (calm || save || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var v = en.target.querySelector('video');
+        if (en.target.classList.contains('is-on')) return;
+        if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause();
+      });
+    }, { threshold: 0.35 });
+    var watch = function () { document.querySelectorAll('[data-clip="auto"]').forEach(function (f) { io.observe(f); }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  })();
+</script>
+
+<style>
+  .clip { position: relative; margin: 0; width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #0b1127; box-shadow: 0 24px 60px rgba(10, 15, 31, .28); }
+  .clip__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .clip__play { position: absolute; inset: 0; border: 0; padding: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .55)); cursor: pointer; color: #fff; }
+  .clip--auto .clip__play { background: none; }
+  .clip__btn { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .95); color: #0a0f1f; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .25s ease; }
+  .clip__btn::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .6); animation: clip-ring 2s ease-out infinite; }
+  .clip--auto .clip__btn { inset: auto 14px 14px auto; margin: 0; width: 44px; height: 44px; }
+  .clip--auto .clip__btn::after { display: none; }
+  .clip__btn svg { width: 26px; height: 26px; margin-left: 3px; }
+  .clip--auto .clip__btn svg { width: 18px; height: 18px; }
+  .clip__play:hover .clip__btn { transform: scale(1.08); }
+  .clip__meta { position: absolute; left: 14px; bottom: 16px; padding: 6px 11px; border-radius: 9px; background: rgba(7, 11, 26, .72); font-size: 13px; font-weight: 600; }
+  .clip:not(.clip--auto) .clip__meta { left: 50%; bottom: auto; top: calc(50% + 50px); transform: translateX(-50%); white-space: nowrap; }
+  @keyframes clip-ring { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .clip__btn::after { animation: none; } }
+</style>

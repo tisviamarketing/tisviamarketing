@@ -69,6 +69,7 @@ export const MODULES = [
   {
     k: 'career',
     t: 'Audit and career',
+    tag: 'Audit any account, plan your path',
     items: [
       'Businesses need audits: find what is wasting their money',
       'Marketers running campaigns need audits too: check your own accounts',

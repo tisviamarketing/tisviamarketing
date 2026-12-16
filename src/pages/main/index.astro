@@ -16,9 +16,9 @@ import Interact from '../../components/Interact.astro';
 import Quotes from '../../components/Quotes.astro';
 import Audit from '../../components/Audit.astro';
 import Podcast from '../../components/Podcast.astro';
-import Reels from '../../components/Reels.astro';
+import Clip from '../../components/Clip.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
-import { CONTACT, SITES, SHOW_PLACEHOLDERS, FOUNDER, wa } from '../../data/site';
+import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
   AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
 } from '../../data/agency';
@@ -166,12 +166,14 @@ const floats = [
             </a>
             <a class="btn btn--line btn--lg" href="#results">See the results</a>
           </div>
-          <Podcast hero dark />
         </div>
+        <div class="hero__media" data-depth="0.6"><Podcast hero dark /></div>
+      </div>
 
+      <div class="wrap">
         <ul class="floats" aria-label="Results from client campaigns">
           {floats.map((f) => (
-            <li class:list={['float', f.c]} data-par={f.p}>
+            <li class:list={['float', f.c]}>
               <a class="float__in" data-depth={f.d} href={`#case-${f.to}`} data-cursor="See it">
                 <span class="float__card">
                   <span class="float__face">
@@ -188,9 +190,6 @@ const floats = [
             </li>
           ))}
         </ul>
-      </div>
-
-      <div class="wrap">
         <ul class="stats" aria-label="Track record">
           {STATS.map((s) => (
             <li><b data-count>{s.n}</b><span>{s.s}</span></li>
@@ -297,7 +296,13 @@ const floats = [
             <Icon name="whatsapp" /> Book a discovery call
           </a>
         </div>
-        <div class="offer__audit"><Audit dark cta="agency-audit" /></div>
+        <div class="offer__audit">
+          <Audit dark cta="agency-audit" />
+          <div class="offer__clip reveal">
+            <Clip name="audit" title="A real Meta ad account audit and its results" length="0:45" />
+            <p>A real audit, and what happened after it.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -330,33 +335,16 @@ const floats = [
     <section class="section section--soft" id="about">
       <div class="wrap about">
         <div class="about__photo reveal">
-          <picture data-par="-0.06">
-            <source srcset="/tismin-sm.webp 560w, /tismin.webp 900w" sizes="(max-width: 860px) min(100vw - 36px, 360px), 380px" type="image/webp" />
-            <img
-              src="/tismin.jpg"
-              srcset="/tismin-sm.jpg 560w, /tismin.jpg 900w"
-              sizes="(max-width: 860px) min(100vw - 36px, 360px), 380px"
-              width="900"
-              height="1125"
-              alt="Tismin Manoj, founder of Tisvia Marketing"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <Clip name="founder" title="Tismin Manoj, founder of Tisvia Marketing" auto />
         </div>
         <div class="about__text">
           <p class="eyebrow">About</p>
           <h2 class="split">Run by a performance marketer.</h2>
           <p class="lede reveal">Founded by Tismin Manoj. Four years of live Meta ad accounts.</p>
           <p class="about__p reveal">Guest lecturer and Meta ads mentor at HACA Marketing School. He teaches the same playbook at Tisvia Marketing Academy.</p>
-          <blockquote class="story reveal stagger">
-            {FOUNDER.story.map((l) => <p>{l}</p>)}
-            <footer>{FOUNDER.name}, founder</footer>
-          </blockquote>
           <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
             Tismin on LinkedIn <Icon name="arrow" />
           </a>
-          <Reels />
         </div>
       </div>
     </section>
@@ -496,12 +484,13 @@ const floats = [
 
   .hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-    gap: clamp(36px, 6vw, 80px);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(32px, 5vw, 64px);
     align-items: center;
-    min-height: min(62vh, 560px);
   }
-  @media (max-width: 900px) { .hero__inner { grid-template-columns: 1fr; min-height: 0; } }
+  .hero__media :global(.pod--hero) { max-width: none; margin: 0; }
+  .hero__media :global(.pod__play) { box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .12); }
+  @media (max-width: 900px) { .hero__inner { grid-template-columns: 1fr; gap: 28px; } }
 
   .hero__eyebrow {
     display: inline-block;
@@ -514,11 +503,11 @@ const floats = [
   }
   .hero h1 {
     color: #fff;
-    font-size: clamp(40px, 7vw, 84px);
+    font-size: clamp(40px, 5.2vw, 70px);
     font-weight: 800;
     letter-spacing: -0.022em;
     line-height: 1.06;
-    max-width: 13ch;
+    max-width: 14ch;
   }
   .hero h1 em { font-style: normal; color: #a9bcff; }
   .hero__lede {
@@ -538,19 +527,20 @@ const floats = [
   .hero h1 em { background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 
   /* floating proof */
-  .floats { position: relative; height: 420px; }
-  .float { position: absolute; }
+  .floats { margin-top: clamp(36px, 5vw, 56px); list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .float, .float__in, .float__card { height: 100%; }
   .float__in { display: block; perspective: 900px; animation: bob 6s ease-in-out infinite; }
   .float__card { display: grid; position: relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
   .float__in:hover .float__card, .float__in:focus-visible .float__card { transform: rotateY(180deg); }
   .float__face {
     grid-area: 1 / 1;
     position: relative;
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 2px;
-    min-width: 168px;
+    min-width: 0;
     padding: 18px 22px;
     border-radius: 18px;
     border: 1px solid rgba(255, 255, 255, .14);
@@ -567,23 +557,15 @@ const floats = [
   @keyframes live { to { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } }
   .float b { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: #fff; }
   .float__face > span { font-size: 13.5px; color: rgba(255, 255, 255, .72); }
-  .f1 { left: 0; top: 10px; }
-  .f2 { right: 0; top: 90px; }
   .f2 .float__face:not(.float__face--back) { background: linear-gradient(160deg, #3d5afe, #2340d9); border-color: transparent; }
   .f2 .float__in { animation-delay: -2s; }
-  .f2 b { font-size: clamp(40px, 4.6vw, 60px); }
-  .f3 { left: 0; bottom: 48px; }
   .f3 .float__in { animation-delay: -4s; }
   .f3 b { color: #4ade80; }
-  .f4 { right: 4%; bottom: 0; }
   .f4 .float__in { animation-delay: -1s; }
   @keyframes bob { 50% { transform: translateY(-10px); } }
   @media (max-width: 900px) {
-    .floats { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .float { position: static; translate: none !important; }
+    .floats { grid-template-columns: 1fr 1fr; gap: 12px; }
     .float__in { animation: none; }
-    .float__face { min-width: 0; }
-    .float, .float__in, .float__card { height: 100%; }
   }
 
   /* ---- stats ---- */
@@ -702,7 +684,9 @@ const floats = [
   .role li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: #4ade80; }
   .fine { margin: 28px auto 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: 14px; color: rgba(255, 255, 255, .64); }
   .fine li::before { content: '· '; color: #a9bcff; }
-  .offer__audit { max-width: 900px; margin-inline: auto; }
+  .offer__audit { max-width: 1000px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+  .offer__clip p { margin-top: 10px; text-align: center; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  @media (max-width: 860px) { .offer__audit { grid-template-columns: 1fr; } .offer__clip { width: min(100%, 300px); margin-inline: auto; } }
   .offer__cta { margin-top: 32px; display: flex; justify-content: center; }
   .offer__cta :global(.btn--solid), .hero__cta :global(.btn--solid) { background: #fff; color: var(--ink); }
   .offer__cta :global(.btn--solid:hover) { background: #e8ecff; }
@@ -737,10 +721,6 @@ const floats = [
   .about h2 { font-size: clamp(28px, 3.6vw, 40px); }
   .about .lede { margin-top: 18px; max-width: 52ch; }
   .about__p { margin: 12px 0 20px; max-width: 58ch; }
-  .story { margin: 4px 0 22px; padding: 4px 0 4px 18px; border-left: 3px solid var(--blue); max-width: 58ch; }
-  .story p { margin: 0 0 8px; font-size: 17px; line-height: 1.55; color: var(--ink); }
-  .story p:first-child { font-size: 20px; font-weight: 700; }
-  .story footer { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
   .about__photo { overflow: hidden; border-radius: 20px; }
 

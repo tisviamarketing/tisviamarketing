@@ -225,6 +225,10 @@ npm run build
 ## Round 4 (16 Dec 2026)
 
 - The founder pill is gone from both heroes. The HACA podcast sits in both heroes instead (`PODCAST` in `src/data/site.ts`). Set `PODCAST.start` to the second where Tismin (left of frame) starts speaking. Nothing loads from YouTube until someone presses play.
-- The two Instagram reels (`REELS` in `site.ts`) show in the agency About section and the academy Mentor section. Instagram's player loads only on play.
-- The founder story lives in `FOUNDER.story` in `site.ts` and shows on both sites. Keep it 3 to 5 short lines about conversion, ROI and ROAS.
 - Hero result cards flip to a short back: the sector and "See campaign". Keep the back to a few words so it never crops on phones.
+
+## Round 5 (16 Dec 2026)
+
+- Heroes: text left, podcast right on desktop; stacked on phones. Agency result cards sit in a row under the hero.
+- Self-hosted videos in `public/v/` (H.264 720x1280, 30 fps, faststart, with a .webp poster), shown by `Clip.astro`. Only posters load with the page; a video downloads when tapped. `founder` (8 s) plays muted on a loop while on screen and restarts with sound on tap; `audit` (agency ₹1,999 audit section) and `mentor` (academy Mentor section) are tap to play. Re-encode new clips the same way (ffmpeg libx264 crf 26 to 27, maxrate 1600k, aac 96k, +faststart). Never ship HEVC: Chrome on many phones can't play it.
+- The Instagram reels, the founder story block and the founder pill were removed at the owner's request.

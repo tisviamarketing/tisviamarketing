@@ -7,9 +7,9 @@ import Interact from '../../components/Interact.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import Quotes from '../../components/Quotes.astro';
 import Podcast from '../../components/Podcast.astro';
-import Reels from '../../components/Reels.astro';
+import Clip from '../../components/Clip.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
-import { CONTACT, SITES, SHOW_PLACEHOLDERS, FOUNDER, wa } from '../../data/site';
+import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
   AUDIENCE, ENQUIRY_FIELDS, MENTEE_QUOTES, MODULES, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
 } from '../../data/academy';
@@ -149,10 +149,11 @@ const schema = [
 
       <div class="wrap hero__inner">
         <div class="hero__move" data-par="-0.18">
+        <div class="hero__text">
         <h1 class="split">Learn performance marketing.<br />Run ads that bring sales.</h1>
 
         <p class="hero__sub">
-          A 10-day live Meta ads mentorship program. Andromeda 2.0, GEM, Lattice and Claude with Meta, from a mentor who runs ads every day.
+          A 10-day live Meta ads mentorship program, from a mentor who runs ads every day.
         </p>
 
         <div class="hero__cta">
@@ -161,7 +162,6 @@ const schema = [
           </a>
           <a class="btn btn--line" href="#learn">See what you learn</a>
         </div>
-        <div class="hero__pod"><Podcast hero dark /></div>
 
         <p class="hero__batch">
           {NEXT_BATCH.date
@@ -171,6 +171,8 @@ const schema = [
         {!NEXT_BATCH.date && (
           <div class="hero__ph"><Placeholder dark label="Next batch date, times and seats" need="Set NEXT_BATCH in src/data/academy.ts (or send me the date, morning/evening times and seat limit)." /></div>
         )}
+        </div>
+        <div class="hero__pod" data-depth="0.6"><Podcast hero dark /></div>
         </div>
       </div>
     </section>
@@ -230,23 +232,7 @@ const schema = [
         <h2 class="split">Your mentor</h2>
 
         <div class="mentor reveal">
-          <picture class="tilt">
-            <source
-              srcset="/tismin-sm.webp 560w, /tismin.webp 900w"
-              sizes="min(100vw - 36px, 360px)"
-              type="image/webp"
-            />
-            <img
-              src="/tismin.jpg"
-              srcset="/tismin-sm.jpg 560w, /tismin.jpg 900w"
-              sizes="min(100vw - 36px, 360px)"
-              width="900"
-              height="1125"
-              alt="Tismin Manoj, performance marketer and mentor at Tisvia Marketing Academy"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <Clip name="mentor" title="Tismin Manoj on learning Meta ads, mentor hook" length="0:59" class="mentor__clip" />
 
           <div class="mentor__text">
             <h3>Tismin Manoj</h3>
@@ -263,10 +249,6 @@ const schema = [
             <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
               LinkedIn <Icon name="arrow" />
             </a>
-            <blockquote class="story reveal stagger">
-              {FOUNDER.story.map((l) => <p>{l}</p>)}
-            </blockquote>
-            <Reels />
           </div>
         </div>
 
@@ -576,12 +558,17 @@ const schema = [
   }
 
 
-  .story { margin: 4px 0 22px; padding: 4px 0 4px 18px; border-left: 3px solid var(--blue); max-width: 58ch; }
-  .story p { margin: 0 0 8px; font-size: 17px; line-height: 1.55; color: var(--ink); }
-  .story p:first-child { font-size: 20px; font-weight: 700; }
-  .story footer { margin-top: 10px; font-size: 14px; color: var(--muted); }
-  .hero__pod { display: flex; justify-content: center; }
-  .hero__pod :global(.pod--hero) { width: 100%; max-width: 400px; }
+  .hero__pod { display: flex; justify-content: center; margin-top: 30px; }
+  .hero__pod :global(.pod--hero) { width: 100%; max-width: 440px; margin: 0; }
+  .hero__pod :global(.pod__play) { box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .14); }
+  @media (min-width: 901px) {
+    .hero__inner { text-align: left; }
+    .hero__move { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .hero h1, .hero__sub { margin-inline: 0; }
+    .hero__cta { justify-content: flex-start; }
+    .hero__pod { margin-top: 0; }
+    .hero__pod :global(.pod--hero) { max-width: none; }
+  }
   .hero__batch { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .72); }
   .hero__batch b { color: #fff; }
   .hero__ph { max-width: 520px; margin: 16px auto 0; text-align: left; }
@@ -696,7 +683,7 @@ const schema = [
   .mentor__text h3 { font-size: clamp(22px, 2.8vw, 28px); }
   @media (max-width: 860px) {
     .mentor { grid-template-columns: 1fr; gap: 28px; }
-    .mentor picture { display: block; max-width: 360px; }
+    .mentor :global(.mentor__clip) { max-width: 340px; margin-inline: auto; }
   }
 
   .inline-link {

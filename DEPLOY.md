@@ -38,9 +38,20 @@ it is an exact string match.
 Agency copy lives in `src/data/agency.ts`, academy copy in
 `src/data/academy.ts`, contact details and build flags in `src/data/site.ts`.
 
-The agency page is a full landing page (services, a client result, process,
-founder, FAQ, enquiry form). Its facts come only from the policies, the
-academy page and the client screenshots — see the header of `agency.ts`.
+The agency page (owner's brief, 16 Dec 2026: one-line copy, few sections,
+a "wow" on every scroll) runs: hero, four anonymous case studies with the
+campaigns behind each, the ₹25,000 two-person plan, the six-step journey,
+founder, FAQ, enquiry form. Facts come only from the owner, the policies
+and the client screenshots; see the header of `agency.ts`. Never write
+"24/7" for the ads manager: it is working hours.
+
+The academy curriculum is `MODULES` in `academy.ts`, in stages (including
+Meta's Andromeda, GEM and Lattice, and Claude with Meta). Match it to the
+owner's course PDF before adding day numbers.
+
+Motion lives in `Interact.astro` (word reveals, parallax, cursor ring,
+scroll-scrubbed lines, count-ups). It all switches off under reduced motion,
+and the pointer effects only run with a mouse or trackpad.
 
 ### Placeholders
 Content the owner still has to send is wrapped in `Placeholder.astro` or

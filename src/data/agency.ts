@@ -20,130 +20,74 @@ export const STATS = [
   { n: '₹10 Cr', s: 'ad spend managed, up to' },
 ] as const;
 
-/** Problems a business owner recognises. Copy, not claims. */
-export const PAINS = [
-  {
-    t: 'Spending on ads, unsure what comes back',
-    d: 'Money goes out every month and nobody can say what a lead or a sale actually costs.',
-  },
-  {
-    t: 'Boosted posts that bring likes, not customers',
-    d: 'Reach and followers look busy. The phone and the WhatsApp inbox stay quiet.',
-  },
-  {
-    t: 'Leads, but the wrong ones',
-    d: 'Enquiries arrive that never buy, and your team spends the day chasing them.',
-  },
-  {
-    t: 'No time to learn Ads Manager',
-    d: 'You run the business. Campaigns, tracking and testing need someone on them every week.',
-  },
-] as const;
-
 /**
- * What we do. Meta only: the owner asked for Google Ads to be removed
- * (16 Dec 2026) and replaced with the audit and growth consultation, which
- * leads the list as the low-commitment way in.
+ * The offer (owner, 16 Dec 2026). One plan: full Meta ads management for
+ * ₹25,000 a month, with two people assigned to every client. The ads manager
+ * works in working hours (the owner asked that "24/7" never be said).
+ * Posters and videos are not part of it. The comparison figure (one in-house
+ * performance marketer costs ₹20,000 or more a month) is the owner's.
  */
-export const SERVICES = [
+export const OFFER = {
+  price: '₹25,000',
+  priceAmount: '25000',
+  per: 'a month',
+  hire: '₹20,000+',
+} as const;
+
+export const ROLES = [
   {
-    k: 'audit',
-    t: 'Meta ads audit and growth consultation',
-    s: 'Start here',
-    d: 'A review of your ad account (structure, tracking, audiences, creative and spend) and a clear, prioritised plan to grow. Run it yourself, or have us run it.',
-  },
-  {
-    k: 'meta',
-    t: 'Meta ads management',
-    s: 'Facebook and Instagram',
-    d: 'Campaigns built around one goal, whether leads, messages or sales, with audiences, creative and budgets tested and moved to what works.',
-  },
-  {
-    k: 'leads',
-    t: 'Lead generation and WhatsApp',
-    s: 'Enquiries, not impressions',
-    d: 'Lead forms and click-to-WhatsApp campaigns that put real enquiries in front of your sales team.',
-  },
-  {
-    k: 'sales',
-    t: 'Sales and e-commerce',
-    s: 'Return on ad spend',
-    d: 'Sales campaigns for online stores, judged on cost per sale and return on ad spend, not clicks.',
-  },
-  {
-    k: 'tracking',
-    t: 'Tracking and measurement',
-    s: 'Pixel, Conversions API, analytics',
-    d: 'Set up so every lead and sale is counted, and the ad platforms learn from the right signal.',
+    k: 'manager',
+    t: 'Dedicated Meta ads manager',
+    lines: ['Sets up your campaigns end to end.', 'Publishes and manages them every working day.', 'Reports results and shares what they mean.'],
   },
   {
     k: 'creative',
-    t: 'Creative and copy direction',
-    s: 'Ads people stop for',
-    d: 'Hooks, angles and ad copy briefed and tested, so spend goes behind the creative that converts.',
+    t: 'Creative strategist',
+    lines: ['Tells you which creatives to make next.', 'Picks the hooks and angles worth testing.', 'Reads the data, so every ad has a reason.'],
   },
 ] as const;
 
-/** How an engagement runs. Step 2 is the written agreement from the terms. */
-export const PROCESS = [
-  {
-    t: 'Talk',
-    d: 'Tell us what you sell, who buys it, what you spend today and what a good month looks like.',
-  },
-  {
-    t: 'Plan in writing',
-    d: 'We look at your accounts and tracking, then agree scope, deliverables, fees and timelines in writing before any work starts.',
-  },
-  {
-    t: 'Set up and launch',
-    d: 'Tracking first, so results can be measured. Then campaigns, audiences and creative go live.',
-  },
-  {
-    t: 'Optimise and report',
-    d: 'We cut what does not work, scale what does, and report on cost per lead, cost per sale and return on ad spend.',
-  },
+/** Fine print, consistent with the terms page. */
+export const FINE = [
+  'Ad spend is paid by you, directly to Meta.',
+  'Posters and videos are not included.',
+  "Stop any time with 15 days' notice.",
 ] as const;
 
-/** Terms of engagement, straight from the policies. */
-export const TERMS = [
-  { t: 'Monthly retainers or one-off projects', d: 'Ongoing management, or a defined piece of work.' },
-  { t: 'Ad spend stays yours', d: 'You pay Meta directly. It is separate from our fee.' },
-  { t: 'No long lock-in', d: "End a retainer with 15 days' written notice." },
-  { t: 'Your data, your accounts', d: 'Lead data belongs to you. Access is handed back when we finish.' },
+/** From first message to live campaigns (owner, 16 Dec 2026). */
+export const JOURNEY = [
+  { t: 'Enquire', d: 'WhatsApp us or fill in the form.' },
+  { t: 'Discovery call', d: 'We meet and get to know your business.' },
+  { t: 'Deep dive', d: 'Your goals, and where Meta ads are hurting today.' },
+  { t: 'Proposal', d: 'A clear plan, scope and fee, in writing.' },
+  { t: 'Confirm', d: 'You say yes. Your two experts are assigned.' },
+  { t: 'Go live', d: 'Campaigns launch and the work begins.' },
 ] as const;
 
 export const FAQS: { q: string; a: string }[] = [
   {
+    q: 'What does ₹25,000 a month include?',
+    a: 'Full Meta ads management with two people on your account: a dedicated ads manager for setup, publishing, reporting and insights, and a creative strategist who tells you which creatives to make.',
+  },
+  {
+    q: 'Do you make the posters and videos?',
+    a: 'No. The creative strategist tells you what to make and why. Production is separate.',
+  },
+  {
+    q: 'Who pays for the ads?',
+    a: 'You do, directly to Meta. Ad spend is separate from our fee.',
+  },
+  {
     q: 'Do you guarantee results?',
-    a: 'No. Nobody honest can. Performance depends on your offer, pricing, market, competition and sales follow-up as well as the ads. What we commit to is the work: planning, running, testing and reporting on the numbers that matter.',
+    a: 'No one honest can. Results depend on your offer, market and follow-up too. We commit to the work and report the numbers.',
   },
   {
-    q: 'Who pays for the advertising?',
-    a: 'You do, directly to Meta. Ad spend is separate from our fee and never passes through us unless we have agreed otherwise in writing.',
+    q: 'Can we see your client list?',
+    a: 'Yes, on the discovery call. We keep client names off the website.',
   },
   {
-    q: 'Which platforms do you work on?',
-    a: 'Meta: Facebook and Instagram ads, including click-to-WhatsApp campaigns. It is all we do, so it is what we are best at.',
-  },
-  {
-    q: 'What is the audit and growth consultation?',
-    a: 'A review of your Meta ad account (campaign structure, tracking, audiences, creative and spend), followed by a plan of what to fix and where to grow. You can run the plan yourself or hire us to run it. Message us on WhatsApp to book one.',
-  },
-  {
-    q: 'Do you work with businesses outside Kerala?',
-    a: 'Yes. We are based in Kerala and work with clients across India and abroad.',
-  },
-  {
-    q: 'Is there a minimum contract?',
-    a: "Every engagement is agreed in writing first. A monthly retainer can be ended by either side with 15 days' written notice.",
-  },
-  {
-    q: 'Who owns the ad accounts and the leads?',
-    a: 'You do. Lead data from your campaigns belongs to you, and our access to your accounts is handed back or removed when the engagement ends.',
-  },
-  {
-    q: 'How do we start?',
-    a: 'Send a message on WhatsApp or fill in the short form on this page. We talk through your business, then put scope, deliverables and fees in writing before anything begins.',
+    q: 'Is there a lock-in?',
+    a: "No. Either side can end a retainer with 15 days' written notice.",
   },
 ];
 
@@ -155,7 +99,7 @@ export const ENQUIRY_FIELDS = [
     label: 'Main goal',
     type: 'choice',
     required: true,
-    options: ['More leads', 'More online sales', 'More WhatsApp enquiries', 'An audit of my ads', 'Not sure yet'],
+    options: ['More leads', 'More online sales', 'More WhatsApp enquiries', 'Fix my current ads', 'Not sure yet'],
   },
   {
     name: 'budget',
@@ -175,61 +119,65 @@ export const ENQUIRY_FIELDS = [
 
 /**
  * Case studies, read straight off Meta Ads Manager screenshots the owner sent
- * (16 Dec 2026). Only figures visible in the screenshots are used.
+ * (16 Dec 2026). Only figures visible in the screenshots are used. Each case
+ * lists the campaigns behind it (the owner asked for the campaign types to be
+ * shown: broad, retargeting, product combos, WhatsApp).
  * Clients stay anonymous (owner's decision, 16 Dec 2026): describe each by
  * sector only, never by name, here or in the screenshots.
  */
 export const CASES = [
   {
     sector: 'Hair and skincare brand',
-    goal: 'Online sales',
-    headline: '1,014 online sales in three months',
-    stats: [
-      { n: '1,014', s: 'website purchases' },
-      { n: '₹93.67', s: 'cost per purchase' },
-      { n: '₹94,982', s: 'ad spend' },
+    big: '1,014',
+    unit: 'online sales',
+    line: 'From one broad campaign, at ₹93.67 a sale.',
+    runs: [
+      { t: 'Broad, Kerala', r: '1,014 sales in 3 months' },
+      { t: 'Retargeting', r: '198 sales at 4.7x ROAS' },
+      { t: 'Awareness, max reach', r: '2.3M people at ₹3.84 per 1,000' },
     ],
-    period: '2 June to 29 August 2026, one Kerala campaign',
-    note: "Meta's own benchmark put this cost per purchase 7.5% below similar advertisers.",
     img: { src: '/r/r1', w: 900, h: 402, alt: 'Meta Ads Manager performance overview: 1,014 website purchases at ₹93.67 per purchase, ₹94,982.12 spent between 2 June and 29 August 2026.' },
   },
   {
     sector: 'Car care accessories',
-    goal: 'Online sales',
-    headline: '9x return on ad spend',
-    stats: [
-      { n: '9.0x', s: 'purchase ROAS' },
-      { n: '99', s: 'website purchases' },
-      { n: '₹60.25', s: 'cost per purchase' },
+    big: '9.0x',
+    unit: 'return on ad spend',
+    line: 'Six product and combo campaigns, every one above 3.8x.',
+    runs: [
+      { t: '5-in-1 combo', r: '99 sales at 9.0x ROAS' },
+      { t: '4-in-1 combo', r: '123 sales at 7.6x ROAS' },
+      { t: 'Single products', r: '3.8x to 4.8x ROAS' },
     ],
-    period: 'One product campaign, Kerala, from 3 September 2026',
-    note: 'Five more product campaigns for the same brand returned between 3.8x and 7.6x.',
     img: { src: '/r/r2', w: 900, h: 318, alt: 'Meta Ads Manager results: 99 website purchases at ₹60.25 each, ₹5,964.74 spent, purchase ROAS 9.00, 77,030 people reached.' },
   },
   {
     sector: 'Home and kitchen products',
-    goal: 'Online sales',
-    headline: '105 sales in 30 days at 4.46x ROAS',
-    stats: [
-      { n: '105', s: 'website purchases' },
-      { n: '4.46x', s: 'purchase ROAS' },
-      { n: '₹11,859', s: 'ad spend' },
+    big: '4.46x',
+    unit: 'return on ad spend',
+    line: '105 sales in 30 days from one hero product.',
+    runs: [
+      { t: 'Sales, scaling', r: '105 sales on ₹11,859' },
+      { t: 'WhatsApp enquiries', r: '44 chats at ₹4.66 each' },
+      { t: 'Traffic to product page', r: '4,180 visits at ₹0.46' },
     ],
-    period: '2 September to 1 October 2026, one product',
-    note: 'A WhatsApp enquiry campaign for the same product brought conversations at ₹4.66 each.',
     img: { src: '/r/r3', w: 900, h: 661, alt: 'Meta Ads Manager performance overview: 105 website purchases, ₹11,858.97 spent, purchase ROAS 4.46, between 2 September and 1 October 2026.' },
   },
   {
     sector: 'Local business, Kochi',
-    goal: 'WhatsApp enquiries',
-    headline: '500 WhatsApp enquiries at ₹11.88 each',
-    stats: [
-      { n: '500', s: 'WhatsApp conversations' },
-      { n: '₹11.88', s: 'per conversation' },
-      { n: '87,981', s: 'people reached' },
+    big: '500',
+    unit: 'WhatsApp enquiries',
+    line: 'Real people, starting real chats, at ₹11.88 each.',
+    runs: [
+      { t: 'Click to WhatsApp', r: '500 chats on ₹5,939' },
+      { t: 'Interest based, Kochi', r: '87,981 local people reached' },
     ],
-    period: 'One campaign targeting Kochi, ₹5,939 spent',
-    note: 'Every result is a person who started a WhatsApp chat with the business.',
     img: { src: '/r/r4', w: 900, h: 274, alt: 'Meta Ads Manager results: 500 messaging conversations started at ₹11.88 each, ₹5,939.25 spent, 87,981 people reached.' },
   },
+] as const;
+
+/** Real campaign names from the screenshots, product names generalised. */
+export const TICKER = [
+  'Broad | Kerala', 'Retargeting', 'Max Sales | 5-in-1 Combo', 'WhatsApp Enquiries | Kochi',
+  'Awareness | Max Reach', 'Max Sales | 4-in-1 Combo', 'Traffic | Max LPVs', 'Max Purchase | Scaling',
+  'Interest Based | Broad', 'Max Sales | 6-in-1 Combo',
 ] as const;

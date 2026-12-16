@@ -11,22 +11,54 @@
  *  - no result, income or placement is guaranteed.
  */
 
-/** The ten days, one line each. This is the syllabus the page shows. */
-export const DAYS = [
-  { n: '01', t: 'Meta ads and the funnel' },
-  { n: '02', t: 'Business Manager and tracking' },
-  { n: '03', t: 'Objectives and audiences' },
-  { n: '04', t: 'Creative and ad copy' },
-  { n: '05', t: 'Lead gen and WhatsApp' },
-  { n: '06', t: 'Sales and e-commerce' },
-  { n: '07', t: 'Live campaign launch' },
-  { n: '08', t: 'Performance and optimisation' },
-  { n: '09', t: 'Scaling strategies' },
-  { n: '10', t: 'Campaign audit and career' },
+/**
+ * What you learn, in stages (owner, 16 Dec 2026: rearrange the curriculum
+ * around Meta's AI systems and connecting Claude with Meta). One line each.
+ * The order of days inside the 10 days is the owner's course PDF; until that
+ * is matched, the page shows stages, not day numbers.
+ *   Andromeda  Meta's ad retrieval engine: picks which ads can be shown.
+ *   GEM        Meta's Generative Ads Recommendation Model.
+ *   Lattice    Meta's unified ads ranking model architecture.
+ *   Claude     Meta's official ads AI connector (MCP) works with Claude.
+ */
+export const MODULES = [
+  {
+    k: 'base',
+    t: 'Foundations',
+    items: ['Meta ads and the sales funnel', 'Business Manager, Pixel and Conversions API'],
+  },
+  {
+    k: 'ai',
+    t: "Inside Meta's AI",
+    tag: 'The new rules',
+    items: [
+      'Andromeda: how Meta picks which ad each person sees',
+      "GEM: Meta's generative ads model, and why creative is the new targeting",
+      'Lattice: how Meta ranks ads and learns from every result',
+    ],
+  },
+  {
+    k: 'build',
+    t: 'Build campaigns',
+    items: ['Objectives and broad audiences', 'Creative and copy the algorithm can work with', 'Lead generation and WhatsApp', 'Sales and e-commerce'],
+  },
+  {
+    k: 'live',
+    t: 'Launch and scale',
+    items: ['Launch a live campaign', 'Read the numbers and optimise', 'Scale what works'],
+  },
+  {
+    k: 'claude',
+    t: 'Claude with Meta',
+    tag: 'AI workflow',
+    items: ['Connect Claude to your Meta ad account', 'Ask your account questions in plain English', 'Faster audits, reports and next steps'],
+  },
+  {
+    k: 'career',
+    t: 'Audit and career',
+    items: ['Audit any ad account', 'Plan your next step: clients, a job or your own brand'],
+  },
 ] as const;
-
-
-
 
 export const INCLUDED = [
   '10 live sessions, 2 hours a day',

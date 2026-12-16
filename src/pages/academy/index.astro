@@ -8,7 +8,7 @@ import Placeholder from '../../components/Placeholder.astro';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, wa } from '../../data/site';
 import {
-  AUDIENCE, DAYS, ENQUIRY_FIELDS, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
+  AUDIENCE, ENQUIRY_FIELDS, MODULES, ENROLMENT, FAQS, INCLUDED, MENTOR_STATS, NEXT_BATCH, TESTIMONIALS,
 } from '../../data/academy';
 
 const title = 'Performance Marketing Course | Tisvia Marketing Academy';
@@ -20,6 +20,7 @@ const enquiry = wa(hello);
 
 const sections = [
   { href: '#course', label: 'Course' },
+  { href: '#learn', label: 'Curriculum' },
   { href: '#mentor', label: 'Mentor' },
   { href: '#reviews', label: 'Reviews' },
   { href: '#fee', label: 'Fee and enrolment' },
@@ -37,9 +38,11 @@ const schema = [
     teaches: [
       'Meta Ads campaign structure',
       'Meta Pixel and Conversions API tracking',
-      'Audience targeting and ad creative',
+      'Meta Andromeda, GEM and Lattice',
+      'Creative strategy for Meta ads',
       'Lead generation and WhatsApp campaigns',
-      'Performance analysis, optimisation and scaling',
+      'Optimisation and scaling',
+      'Connecting Claude with Meta Ads',
     ],
     provider: {
       '@type': 'Organization',
@@ -72,10 +75,11 @@ const schema = [
       availability: 'https://schema.org/InStock',
       url: `${SITES.academy}/#fee`,
     },
-    syllabusSections: DAYS.map((d, i) => ({
+    syllabusSections: MODULES.map((m, i) => ({
       '@type': 'Syllabus',
       position: i + 1,
-      name: `Day ${d.n}: ${d.t}`,
+      name: m.t,
+      description: m.items.join('. '),
     })),
   },
   {
@@ -121,6 +125,7 @@ const schema = [
       </a>
       <nav class="bar__nav" aria-label="Sections" data-spy>
         <a href="#course">Course</a>
+        <a href="#learn">Curriculum</a>
         <a href="#mentor">Mentor</a>
         <a href="#reviews">Reviews</a>
         <a href="#fee">Fee</a>
@@ -132,26 +137,26 @@ const schema = [
 
   <main id="main">
     <!-- ───────── hero ───────── -->
-    <section class="hero" id="top">
+    <section class="hero scene" id="top">
       <div class="hero__bg" aria-hidden="true">
-        <span class="glow glow--1"></span>
-        <span class="glow glow--2"></span>
-        <span class="glow glow--3"></span>
+        <span class="glow glow--1" data-depth="1.6"></span>
+        <span class="glow glow--2" data-depth="-1.2"></span>
+        <span class="glow glow--3" data-depth="2.4"></span>
       </div>
 
       <div class="wrap hero__inner">
-        <h1>Learn performance marketing.<br />Run ads that bring sales.</h1>
+        <div class="hero__move" data-par="-0.18">
+        <h1 class="split">Learn performance marketing.<br />Run ads that bring sales.</h1>
 
         <p class="hero__sub">
-          A 10-day live course on Meta ads. Two hours a day, on a real ad account,
-          in Malayalam and English.
+          A 10-day live course on Meta ads and Meta's new AI. In Malayalam and English.
         </p>
 
         <div class="hero__cta">
           <a class="btn btn--solid magnet" href={enquiry} data-cta="academy-hero" target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Ask for the next batch
           </a>
-          <a class="btn btn--line" href="#course">See what you learn</a>
+          <a class="btn btn--line" href="#learn">See what you learn</a>
         </div>
 
         <p class="hero__batch">
@@ -162,18 +167,15 @@ const schema = [
         {!NEXT_BATCH.date && (
           <div class="hero__ph"><Placeholder dark label="Next batch date, times and seats" need="Set NEXT_BATCH in src/data/academy.ts (or send me the date, morning/evening times and seat limit)." /></div>
         )}
+        </div>
       </div>
     </section>
 
     <!-- ───────── 1 · the course ───────── -->
     <section class="section" id="course">
       <div class="wrap">
-        <h2 class="reveal">What the course is</h2>
-        <p class="lede reveal" style="margin-top:18px">
-          Ten days. One live session a day, two hours long, on Zoom with Ads Manager on screen.
-          Every session is recorded and the recordings are yours. You work in a real ad account
-          from the first week, and you get your work checked.
-        </p>
+        <h2 class="split">Ten days. Live. On a real ad account.</h2>
+        <p class="lede reveal" style="margin-top:18px">Two hours a day on Zoom. Every session recorded.</p>
 
         <h3 class="sub-h reveal">Who it is for</h3>
         <ul class="aud reveal stagger">
@@ -181,30 +183,44 @@ const schema = [
             <li class="spot"><b>{a.t}</b><span>{a.d}</span></li>
           ))}
         </ul>
+      </div>
+    </section>
 
-        <h3 class="sub-h reveal">What you learn, day by day</h3>
-        <ol class="days reveal stagger" aria-label="The ten days">
-          {DAYS.map((d) => (
-            <li><span>{d.n}</span>{d.t}</li>
+    <!-- ───────── 2 · what you learn ───────── -->
+    <section class="learn" id="learn">
+      <div class="wrap">
+        <p class="learn__eyebrow">What you learn</p>
+        <h2 class="split">From the basics to <em>Meta's AI.</em></h2>
+        <p class="learn__lede reveal">Six stages. One line each. No fluff.</p>
+
+        <ol class="curr" data-scrub>
+          {MODULES.map((m, i) => (
+            <li class:list={['stage reveal', { 'stage--hot': 'tag' in m }]} style={`--k:${i / (MODULES.length - 1)}`}>
+              <span class="stage__n">{String(i + 1).padStart(2, '0')}</span>
+              <div class="stage__body spot">
+                <h3>{m.t}{'tag' in m && <small>{m.tag}</small>}</h3>
+                <ul>
+                  {m.items.map((it) => <li>{it}</li>)}
+                </ul>
+              </div>
+            </li>
           ))}
         </ol>
-
-        <h3 class="sub-h reveal">What you get</h3>
-        <ul class="ticks reveal">
-          {INCLUDED.map((i) => (
-            <li><Icon name="check" />{i}</li>
-          ))}
-        </ul>
+        {SHOW_PLACEHOLDERS && (
+          <div style="margin-top:28px">
+            <Placeholder dark label="Day-by-day order from the course PDF" need="Upload the curriculum PDF so the stages match the exact days and topics." />
+          </div>
+        )}
       </div>
     </section>
 
     <!-- ───────── 2 · mentor and reviews ───────── -->
     <section class="section section--defer" id="mentor">
       <div class="wrap">
-        <h2 class="reveal">Your mentor</h2>
+        <h2 class="split">Your mentor</h2>
 
         <div class="mentor reveal">
-          <picture>
+          <picture class="tilt">
             <source
               srcset="/tismin-sm.webp 560w, /tismin.webp 900w"
               sizes="min(100vw - 36px, 360px)"
@@ -225,8 +241,7 @@ const schema = [
           <div class="mentor__text">
             <h3>Tismin Manoj</h3>
             <p class="lede" style="margin-top:14px">
-              Performance marketer. Four years running Meta and Google ads for clients in India
-              and abroad. He teaches the same account work he does every day.
+              Four years running ads for clients in India and abroad. He teaches what he does every day.
             </p>
 
             <ul class="stats">
@@ -270,7 +285,7 @@ const schema = [
     <!-- ───────── 3 · fee and questions ───────── -->
     <section class="section section--defer" id="fee">
       <div class="wrap">
-        <h2 class="reveal">Fee</h2>
+        <h2 class="split">One fee. Everything included.</h2>
 
         <div class="fee-grid">
         <div class="price reveal spot">
@@ -570,54 +585,71 @@ const schema = [
   }
   .aud b { color: var(--ink); font-size: 16px; }
 
-  /* ---- the ten days ---- */
-  .days {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0 clamp(20px, 4vw, 48px);
-  }
-  @media (max-width: 680px) { .days { grid-template-columns: 1fr; } }
-
-  .days li {
-    display: flex;
-    gap: 14px;
-    align-items: baseline;
-    padding: 13px 0;
-    border-top: 1px solid var(--line);
-    font-size: 16.5px;
-    font-weight: 500;
-    letter-spacing: 0;
-    color: var(--ink);
-  }
-  .days li { transition: padding-left .25s ease, color .2s ease, background-color .2s ease; }
-  .days li:hover { padding-left: 10px; color: var(--blue-deep); background: linear-gradient(90deg, var(--blue-wash), transparent 70%); }
-  .days li:hover span { color: var(--blue); }
-  .aud li { transition: border-color .2s ease, box-shadow .2s ease; }
-  .aud li:hover { border-color: #c7d0ff; box-shadow: 0 12px 30px rgba(35, 64, 217, .08); }
+  .aud li { transition: border-color .2s ease, box-shadow .2s ease, transform .25s ease; }
+  .aud li:hover { border-color: #c7d0ff; box-shadow: 0 12px 30px rgba(35, 64, 217, .08); transform: translateY(-3px); }
   .shots img { transition: transform .3s ease, box-shadow .3s ease; }
-  .shots figure:hover img { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10, 15, 31, .12); }
-  .days li span {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    color: var(--muted);
-    flex: none;
+  .shots figure:hover img { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 18px 40px rgba(10, 15, 31, .12); }
+
+  /* ---- what you learn: a dark stage, the line fills as you scroll ---- */
+  .learn {
+    position: relative;
+    padding-block: var(--sec);
+    background:
+      radial-gradient(60vmax 40vmax at 100% 0%, rgba(61, 90, 254, .35), transparent 70%),
+      radial-gradient(40vmax 30vmax at 0% 100%, rgba(111, 139, 255, .18), transparent 70%),
+      #070b1a;
+    color: rgba(255, 255, 255, .78);
+    scroll-margin-top: 64px;
+  }
+  .learn__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a9bcff; margin-bottom: 16px; }
+  .learn h2 { color: #fff; font-size: clamp(32px, 5vw, 60px); max-width: 16ch; }
+  .learn h2 em { font-style: normal; background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .split--on em .w > span { background: inherit; -webkit-background-clip: text; background-clip: text; }
+  .learn__lede { margin-top: 16px; font-size: clamp(17px, 2vw, 20px); color: rgba(255, 255, 255, .72); }
+
+  .curr { --p: 0; position: relative; margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 16px; padding-left: 72px; }
+  .curr::before, .curr::after { content: ''; position: absolute; left: 23px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: rgba(255, 255, 255, .12); }
+  .curr::after { background: linear-gradient(180deg, #3d5afe, #4ade80); transform: scaleY(var(--p)); transform-origin: 50% 0; }
+  .stage { position: relative; --on: clamp(0, calc((var(--p) - var(--k)) * 10 + .25), 1); }
+  .stage__n {
+    position: absolute;
+    left: -72px;
+    top: 14px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, #3d5afe calc(var(--on) * 100%), rgba(255, 255, 255, .2));
+    background: color-mix(in srgb, #3d5afe calc(var(--on) * 100%), #070b1a);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
-
-  /* ---- what you get ---- */
-  .ticks { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
-  .ticks li {
-    display: grid;
-    grid-template-columns: 18px 1fr;
-    gap: 12px;
-    font-size: 16.5px;
-    line-height: 1.55;
-    letter-spacing: 0;
-    color: var(--ink);
+  .stage__body {
+    --spot-c: rgba(140, 160, 255, .12);
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    background: rgba(255, 255, 255, .03);
+    transition: border-color .25s ease, transform .25s ease;
   }
-  .ticks :global(svg) { width: 16px; height: 16px; color: var(--blue); margin-top: 4px; }
+  .stage__body:hover { border-color: rgba(169, 188, 255, .45); transform: translateX(6px); }
+  .stage h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: #fff; font-size: clamp(19px, 2.2vw, 23px); }
+  .stage h3 small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0a0f1f; background: #4ade80; padding: 4px 9px; border-radius: 6px; }
+  .stage ul { margin-top: 12px; display: grid; gap: 8px; }
+  .stage ul li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+  .stage ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: #a9bcff; }
+  .stage--hot .stage__body { border-color: rgba(74, 222, 128, .35); background: linear-gradient(135deg, rgba(61, 90, 254, .22), rgba(74, 222, 128, .06)); }
+  .stage--hot .stage__body:hover { border-color: rgba(74, 222, 128, .7); }
+  @media (max-width: 560px) {
+    .curr { padding-left: 56px; }
+    .curr::before, .curr::after { left: 17px; }
+    .stage__n { left: -56px; width: 38px; height: 38px; font-size: 12.5px; }
+  }
+
 
   /* ---- mentor ---- */
   .mentor {

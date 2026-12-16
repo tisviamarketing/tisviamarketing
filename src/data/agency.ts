@@ -34,7 +34,7 @@ export const OFFER = {
   per: 'a month',
   hire: '₹35,000+',
   /** What agencies typically charge for the same service (owner, 16 Dec 2026). The price counts down from it. */
-  agency: '₹65,000',
+  agency: '₹45,000+',
 } as const;
 
 export const ROLES = [

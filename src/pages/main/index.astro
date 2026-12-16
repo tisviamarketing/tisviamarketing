@@ -269,6 +269,7 @@ const floats = [
         <div class="versus reveal">
           <div class="vs vs--them">
             <p class="vs__k">Hire one performance marketer</p>
+            <span class="vs__was" aria-hidden="true"></span>
             <p class="vs__n"><span data-count>{OFFER.hire}</span></p>
             <p class="vs__per">a month, for one professional with 4+ years’ experience</p>
           </div>
@@ -666,21 +667,31 @@ const floats = [
   }
   .offer h2 { font-size: clamp(36px, 6vw, 72px); }
   .offer h2 em { font-style: normal; color: #4ade80; }
-  .versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: clamp(14px, 3vw, 32px); max-width: 900px; margin-inline: auto; }
-  @media (max-width: 720px) { .versus { grid-template-columns: 1fr; } .vs__or { justify-self: center; } }
-  .vs { padding: clamp(22px, 3vw, 34px); border-radius: 24px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
-  .vs__or { align-self: center; }
-  .vs__was { margin-top: 10px; font-size: 14.5px; color: rgba(255, 255, 255, .85); }
-  .vs__was b { font-weight: 700; }
+  /* Both boxes share one set of rows (subgrid), so the label, the line
+     above the price, the price and the line under it sit level across the
+     two boxes, side by side on every screen size: ₹35,000+ and ₹25,000
+     read in one eye line. */
+  .versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: repeat(4, auto); column-gap: clamp(8px, 3vw, 32px); max-width: 900px; margin-inline: auto; }
+  .vs { grid-row: 1 / span 4; display: grid; grid-template-rows: subgrid; row-gap: 10px; align-items: end; padding: clamp(16px, 3vw, 34px) clamp(12px, 3vw, 34px); border-radius: clamp(18px, 3vw, 24px); text-align: center; }
+  .vs__k { align-self: start; }
+  .vs__or { grid-row: 1 / span 4; align-self: center; }
+  .vs__was { font-size: 14.5px; color: rgba(255, 255, 255, .85); }
+  .vs__was b { font-weight: 700; white-space: nowrap; }
   .vs--them { border: 1px dashed rgba(255, 255, 255, .22); }
   .vs--them .vs__n { color: rgba(255, 255, 255, .62); }
   .vs--us { --spot-c: rgba(255, 255, 255, .16); background: linear-gradient(160deg, #3d5afe, #2340d9); box-shadow: 0 30px 80px rgba(61, 90, 254, .35); color: #fff; }
   .vs__k { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .vs--us .vs__k { color: #fff; }
-  .vs__n { margin-top: 8px; font-size: clamp(40px, 6vw, 68px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-  .vs__per { margin-top: 8px; font-size: 15.5px; }
+  .vs__n { font-size: clamp(24px, 6vw, 68px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vs__per { align-self: start; font-size: 15.5px; }
   .vs--us .vs__per { color: rgba(255, 255, 255, .9); }
   .vs__or { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: rgba(255, 255, 255, .6); }
+  @media (max-width: 720px) {
+    .vs__k { font-size: 11px; letter-spacing: .06em; }
+    .vs__was { font-size: 12.5px; }
+    .vs__per { font-size: 12.5px; }
+    .vs__or { font-size: 11px; letter-spacing: .08em; }
+  }
 
   .roles { margin: clamp(40px, 6vw, 64px) auto 0; max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 720px) { .roles { grid-template-columns: 1fr; } }

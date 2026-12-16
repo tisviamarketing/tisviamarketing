@@ -58,26 +58,30 @@
       ticking = false;
       var vh = window.innerHeight;
       var max = doc.scrollHeight - doc.clientHeight;
-      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? doc.scrollTop / max : 0) + ')';
-      for (var i = 0; i < par.length; i++) {
-        var el = par[i];
-        var r = el.parentNode.getBoundingClientRect();
+      var top = doc.scrollTop;
+      // read every position first, then write: no forced layout per element
+      var pr = [], sr = [], i, j;
+      for (i = 0; i < par.length; i++) pr.push(par[i].parentNode.getBoundingClientRect());
+      for (j = 0; j < scrub.length; j++) sr.push(scrub[j].getBoundingClientRect());
+      for (i = 0; i < par.length; i++) {
+        var r = pr[i];
         if (r.bottom < -200 || r.top > vh + 200) continue;
-        var off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute('data-par'));
-        el.style.translate = '0 ' + off.toFixed(1) + 'px';
+        var off = (r.top + r.height / 2 - vh / 2) * parseFloat(par[i].getAttribute('data-par'));
+        par[i].style.translate = '0 ' + off.toFixed(1) + 'px';
       }
-      for (var j = 0; j < scrub.length; j++) {
-        var s = scrub[j].getBoundingClientRect();
+      for (j = 0; j < scrub.length; j++) {
+        var s = sr[j];
         // 0 when its top reaches 85% of the screen, 1 when its bottom reaches 55%
         var p = (vh * 0.85 - s.top) / (s.height + vh * 0.3);
         scrub[j].style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
       }
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? top / max : 0) + ')';
     };
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(frame); }
     }, { passive: true });
     window.addEventListener('resize', frame);
-    frame();
+    requestAnimationFrame(frame);
 
     if (calm) return;
 

@@ -13,7 +13,8 @@ const { dark = false, cta, lead = 'Not ready for monthly management? Start here'
   <div class="audit__head">
     <p class="audit__lead">{lead}</p>
     <h3>Meta ad account audit and growth consultation</h3>
-    <p class="audit__price"><b data-count>{AUDIT.price}</b><span>one time</span></p>
+    <p class="audit__was">Agencies typically charge <b>{AUDIT.typical}</b> for an audit</p>
+    <p class="audit__price"><b data-count={AUDIT.typical.replace(/\D/g, '')}>{AUDIT.price}</b><span>one time</span></p>
     <a class="btn btn--solid magnet" href={wa(AUDIT.msg)} data-cta={cta} target="_blank" rel="noopener">
       <Icon name="whatsapp" /> Book the audit
     </a>
@@ -45,7 +46,10 @@ const { dark = false, cta, lead = 'Not ready for monthly management? Start here'
   @media (max-width: 760px) { .audit { grid-template-columns: 1fr; } }
   .audit__lead { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-deep); }
   .audit h3 { margin-top: 10px; font-size: clamp(21px, 2.6vw, 27px); line-height: 1.2; color: var(--ink); }
-  .audit__price { margin: 16px 0 20px; display: flex; align-items: baseline; gap: 10px; }
+  .audit__was { margin-top: 14px; font-size: 14.5px; color: var(--body); }
+  .audit__was b { font-weight: 700; white-space: nowrap; }
+  .audit--dark .audit__was { color: rgba(255, 255, 255, .85); }
+  .audit__price { margin: 6px 0 20px; display: flex; align-items: baseline; gap: 10px; }
   .audit__price b { font-size: clamp(36px, 5vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
   .audit__price span { font-size: 14px; color: var(--muted); }
   .audit__core { display: grid; gap: 10px; }

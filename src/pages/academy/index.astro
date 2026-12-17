@@ -359,7 +359,7 @@ const schema = [
   </a>
 
   <Reveal />
-  <Quiz config={ACADEMY_QUIZ} offer={offerOn && ENROLMENT.offer.endsLabel ? `${ENROLMENT.offer.label}: ${ENROLMENT.offer.regular} → ${ENROLMENT.fee}` : ''} />
+  <Quiz config={ACADEMY_QUIZ} offer={offerOn && ENROLMENT.offer.endsLabel ? { label: ENROLMENT.offer.label, was: ENROLMENT.offer.regular, now: ENROLMENT.fee, note: `${ENROLMENT.offer.note}. Ends ${ENROLMENT.offer.endsLabel}.` } : null} />
   <Interact />
   <script is:inline>
     (function () {

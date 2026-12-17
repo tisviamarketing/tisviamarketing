@@ -3,17 +3,18 @@
  * A playful entry quiz in a native <dialog>. It opens on every visit, a few
  * seconds after they arrive or on their first scroll, never for crawlers or
  * test browsers (add ?quiz to the URL to force it). Every answer is a big tap
- * target; the end screen opens WhatsApp with the answers written out.
+ * target; the end screen opens WhatsApp with the answers written out. When
+ * an offer runs (academy), finishing the quiz pops confetti and reveals it.
  */
 import type { QuizConfig } from '../data/quiz';
 import { CONTACT } from '../data/site';
 
 interface Props {
   config: QuizConfig;
-  /** Academy only: a banner line for a running offer. */
-  offer?: string;
+  /** Academy only: a running offer, revealed with confetti once the quiz is done. */
+  offer?: { label: string; was: string; now: string; note: string } | null;
 }
-const { config, offer = '' } = Astro.props;
+const { config, offer = null } = Astro.props;
 const data = { ...config, offer, wa: CONTACT.whatsapp };
 ---
 <dialog class:list={['qz', `qz--${config.site}`]} id="quiz" aria-labelledby="qz-title">
@@ -50,21 +51,20 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
 
     var intro = function () {
       progress(0);
-      var off = data.offer ? '<p class="qz__offer">' + esc(data.offer) + '</p>' : '';
-      if (data.site === 'academy') { step(0, off); return; }
-      swap(off + '<p class="qz__kicker">30-second quiz</p><h2 id="qz-title">' + esc(data.hello) + '</h2><p class="qz__p">' + esc(data.intro) + '</p>' +
+      if (data.site === 'academy') { step(0); return; }
+      swap('<p class="qz__kicker">30-second quiz</p><h2 id="qz-title">' + esc(data.hello) + '</h2><p class="qz__p">' + esc(data.intro) + '</p>' +
         '<div class="qz__row"><button class="qz__go" type="button" data-go>' + esc(data.start) + ' →</button><button class="qz__skip" type="button" data-qz-close>Just looking</button></div>');
       body.querySelector('[data-go]').onclick = function () { track('quiz_start', {}); step(0); };
     };
 
-    var step = function (i, lead) {
+    var step = function (i) {
       var s = steps[i];
       progress(i + (data.site === 'agency' ? 1 : 0));
       var opts = s.options.map(function (o, k) {
         return '<button class="qz__opt" type="button" data-k="' + k + '" style="--d:' + (k * 60) + 'ms"><span class="qz__e" aria-hidden="true">' + o.emoji + '</span><span>' + esc(o.t) + '</span></button>';
       }).join('');
       var count = data.site === 'agency' ? '<p class="qz__kicker">Question ' + (i + 1) + ' of ' + steps.length + '</p>' : (i ? '<p class="qz__kicker">Question ' + i + ' of ' + (steps.length - 1) + '</p>' : '<p class="qz__kicker">30-second quiz</p>');
-      swap((lead || '') + count + '<h2 id="qz-title">' + esc(s.q) + '</h2><div class="qz__opts">' + opts + '</div>');
+      swap(count + '<h2 id="qz-title">' + esc(s.q) + '</h2><div class="qz__opts">' + opts + '</div>');
       body.querySelectorAll('.qz__opt').forEach(function (b) {
         b.onclick = function () {
           var o = s.options[+b.dataset.k];
@@ -81,12 +81,42 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
       var key = persona || String(answers[answers.length - 1].k);
       var e = data.endings[key];
       var lines = answers.map(function (x) { return '• ' + x.q + ' ' + x.a; }).join('\n');
-      var href = 'https://wa.me/' + data.wa + '?text=' + encodeURIComponent(data.msg + '\n\n' + lines);
+      var claim = data.offer ? '\n\nI would like to claim the ' + data.offer.label + ' offer.' : '';
+      var href = 'https://wa.me/' + data.wa + '?text=' + encodeURIComponent(data.msg + claim + '\n\n' + lines);
       track('quiz_complete', { result: key });
+      var o = data.offer;
+      var deal = o ? '<div class="qz__deal"><p class="qz__deal-k">Unlocked: ' + esc(o.label) + ' is live</p>' +
+        '<p class="qz__deal-n"><s aria-label="Regular fee ' + esc(o.was) + '">' + esc(o.was) + '</s> <b>' + esc(o.now) + '</b></p>' +
+        '<p class="qz__deal-t">' + esc(o.note) + '</p></div>' : '';
       swap('<p class="qz__kicker">Your result</p><div class="qz__burst" aria-hidden="true">🎉</div><h2 id="qz-title">' + esc(e.title) + '</h2><p class="qz__p">' + esc(e.body) + '</p>' +
-        (data.offer ? '<p class="qz__offer">' + esc(data.offer) + '</p>' : '') +
-        '<a class="qz__go" href="' + href + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(e.cta) + '</a>' +
+        deal +
+        '<a class="qz__go" href="' + href + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(o ? 'Claim ' + o.label + ' on WhatsApp' : e.cta) + '</a>' +
         '<button class="qz__skip" type="button" data-qz-close>Keep exploring the site</button>');
+      if (o) confetti();
+    };
+
+    // A party popper: a burst of paper from the 🎉, falling with a little
+    // gravity. Plain DOM and CSS, gone after two seconds; skipped entirely
+    // when the visitor prefers reduced motion.
+    var confetti = function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var src = body.querySelector('.qz__burst');
+      var box = d.getBoundingClientRect(), at = src ? src.getBoundingClientRect() : box;
+      var layer = document.createElement('div');
+      layer.className = 'qz__confetti';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.left = (at.left - box.left + at.width / 2) + 'px';
+      layer.style.top = (at.top - box.top + d.scrollTop + at.height / 2) + 'px';
+      var cols = ['#3d5afe', '#4ade80', '#facc15', '#f472b6', '#38bdf8', '#fb923c'];
+      for (var n = 0; n < 90; n++) {
+        var p = document.createElement('i');
+        var a = (-90 + (Math.random() - .5) * 300) * Math.PI / 180;
+        var v = 70 + Math.random() * 200;
+        p.style.cssText = '--x:' + Math.round(Math.cos(a) * v) + 'px;--y:' + Math.round(Math.sin(a) * v) + 'px;--r:' + Math.round((Math.random() - .5) * 1080) + 'deg;--t:' + (1.4 + Math.random() * .9).toFixed(2) + 's;--w:' + (5 + Math.round(Math.random() * 5)) + 'px;background:' + cols[n % cols.length] + (n % 3 ? '' : ';border-radius:50%');
+        layer.appendChild(p);
+      }
+      d.appendChild(layer);
+      setTimeout(function () { layer.remove(); }, 2600);
     };
 
     var close = function () {
@@ -138,7 +168,20 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-deep); }
   .qz h2 { font-size: clamp(22px, 5.6vw, 27px); line-height: 1.2; letter-spacing: -0.015em; padding-right: 30px; }
   .qz__p { font-size: 16px; line-height: 1.5; color: var(--body); }
-  .qz__offer { align-self: flex-start; padding: 8px 12px; border-radius: 10px; background: #dcfce7; color: #14532d; font-weight: 700; font-size: 14px; }
+  .qz__deal { position: relative; padding: 16px 18px; border-radius: 18px; background: linear-gradient(135deg, #ecfdf3, #e0e7ff); box-shadow: inset 0 0 0 1px rgba(22, 163, 74, .25); animation: qz-deal .7s .25s cubic-bezier(.2, 1.5, .4, 1) both; }
+  .qz__deal-k { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #15803d; }
+  .qz__deal-n { margin-top: 4px; display: flex; align-items: baseline; gap: 10px; }
+  .qz__deal-n s { font-size: 18px; font-weight: 600; color: var(--muted); }
+  .qz__deal-n b { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .qz__deal-t { margin-top: 2px; font-size: 14px; color: var(--body); }
+  .qz__confetti { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 3; }
+  .qz__confetti i { position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * 1.6); border-radius: 2px; opacity: 0; animation: qz-paper var(--t) cubic-bezier(.15, .7, .4, 1) forwards; }
+  @keyframes qz-paper {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.6); }
+    55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * .6)) scale(1); }
+    100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), calc(var(--y) + 420px)) rotate(var(--r)) scale(1); }
+  }
+  @keyframes qz-deal { from { opacity: 0; transform: scale(.8); } }
   .qz__opts { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
   .qz__opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 16px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; animation: qz-up .4s ease both; animation-delay: var(--d); }
   .qz__opt:hover, .qz__opt:focus-visible { border-color: var(--blue); background: var(--blue-wash); transform: translateX(4px); }
@@ -152,6 +195,6 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   @keyframes qz-pop { from { opacity: 0; transform: scale(.85) translateY(20px); } }
   @keyframes qz-up { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) {
-    .qz[open], .qz__in > *, .qz__opt, .qz__burst { animation: none; }
+    .qz[open], .qz__in > *, .qz__opt, .qz__burst, .qz__deal { animation: none; }
   }
 </style>

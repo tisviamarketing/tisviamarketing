@@ -194,6 +194,9 @@ export const CASES = [
 export const AUDIT = {
   price: '₹1,999',
   priceAmount: '1999',
+  /** What agencies typically charge for an audit (owner's figure, 17 Dec 2026).
+   *  The price counts down from it. A market comparison, not a former price. */
+  typical: '₹4,999+',
   core: [
     'A one-to-one growth consultation on Google Meet',
     'A report with an action plan: what is failing, where your funnel leaks, the campaign structure and budget to run, and how to track ROAS and ROI',

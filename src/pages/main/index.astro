@@ -24,7 +24,7 @@ import { AGENCY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
 import {
-  AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER,
+  AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER, CLIENTS,
 } from '../../data/agency';
 
 const title = 'Tisvia Marketing | Meta Ads Agency in Kerala';
@@ -217,11 +217,26 @@ const floats = [
 
     <!-- ───────── results ───────── -->
     <section class="results" id="results">
+      <div class="brands" aria-labelledby="brands-h">
+        <p class="brands__h" id="brands-h">Brands we've worked with</p>
+        {[CLIENTS.slice(0, 10), CLIENTS.slice(10)].map((row, r) => (
+          <div class:list={['marquee brands__row', { 'brands__row--rev': r === 1 }]}>
+            <div class="marquee__track">
+              <ul class="brands__list">
+                {row.map((c) => <li>{c}</li>)}
+              </ul>
+              <ul class="brands__list" aria-hidden="true">
+                {row.map((c) => <li>{c}</li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow eyebrow--dark">Results</p>
           <h2 class="split">Real campaigns. Real numbers.</h2>
-          <p class="lede">Straight from Meta Ads Manager. Client names stay private.</p>
+          <p class="lede">Straight from Meta Ads Manager.</p>
         </div>
 
         <div class="stack">
@@ -259,7 +274,7 @@ const floats = [
             <Icon name="whatsapp" /> Book a discovery call
           </a>
         </div>
-        <p class="results__more reveal">Our full client list? <b>We share it on the discovery call.</b></p>
+        <p class="results__more reveal">Want the story behind these numbers? <b>We share it on the discovery call.</b></p>
 
         <Quotes quotes={CLIENT_QUOTES} dark />
       </div>
@@ -722,6 +737,35 @@ const floats = [
   .case__shot img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: contain; border-radius: 8px; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
   .case__shot:hover img { transform: scale(1.03); }
   .results__note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }
+
+  /* client names: two rows drifting in opposite directions, wordmarks only */
+  .brands { margin-bottom: clamp(48px, 7vw, 84px); }
+  .brands__h { margin: 0 0 18px; text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a9bcff; }
+  .brands__row { padding-block: 6px; }
+  .brands__row + .brands__row { margin-top: 10px; }
+  .brands__row .marquee__track { animation-duration: 55s; }
+  .brands__row--rev .marquee__track { animation-direction: reverse; animation-duration: 62s; }
+  .brands__list { margin: 0; padding: 0; list-style: none; display: flex; }
+  .brands__list li {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(22px, 3vw, 36px);
+    padding-right: clamp(22px, 3vw, 36px);
+    white-space: nowrap;
+    font-size: clamp(19px, 2.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: rgba(255, 255, 255, .82);
+    transition: color .25s ease;
+  }
+  .brands__list li:hover { color: #fff; }
+  .brands__list li::after { content: ''; width: 7px; height: 7px; rotate: 45deg; border-radius: 1px; background: linear-gradient(135deg, #3d5afe, #4ade80); }
+  @media (prefers-reduced-motion: reduce) {
+    .brands__row .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; }
+    .brands__list { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+    .brands__list[aria-hidden] { display: none; }
+    .marquee.brands__row { mask-image: none; -webkit-mask-image: none; }
+  }
   .results__more { margin-top: 30px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; color: rgba(255, 255, 255, .74); letter-spacing: -0.01em; }
   .results__more b { color: #fff; }
 

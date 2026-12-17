@@ -90,7 +90,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can we see your client list?',
-    a: 'Yes, on the discovery call. We keep client names off the website.',
+    a: 'Some of them scroll across this page. On the discovery call we walk you through the full list and the work behind it.',
   },
   {
     q: 'Is there a lock-in?',
@@ -224,3 +224,15 @@ export const CLIENT_QUOTES: { n: number; quote: string; who: string; role: strin
   { n: 5, quote: 'Having an ads manager and a creative strategist on our account meant we always knew what to make next.', who: 'Sahal', role: 'Owner, Solinify' },
   { n: 6, quote: 'The leads we get now are people who really want the treatment, and we get them without overspending.', who: 'Zayd', role: 'Owner, Hairloom' },
 ];
+
+/**
+ * Ongoing and previous clients, names exactly as the owner gave them
+ * (17 Dec 2026). Shown as text wordmarks in a scrolling band; no logos.
+ * The case studies stay sector-only.
+ */
+export const CLIENTS = [
+  'Venu Events', 'Henzo Care', 'Race Grid Kochi', 'Topper Car Care', 'Hair Loom',
+  'Mayhem Entertainments', 'Headz Hair Fixing', 'Hopefy', 'Woodova', 'Solinify',
+  'Feel The Foam', 'Quantec AI', 'Home Deals Canada', 'Elanza Unisex Salon', 'Kaps Luxe & Kaps Cars',
+  'Veloura Skin & Hair Clinic', 'Dermis Aesthetics', 'Acadex Academy', 'Hyson Tata', 'Encreators',
+] as const;

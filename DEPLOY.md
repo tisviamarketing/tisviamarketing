@@ -255,3 +255,4 @@ npm run build
 ## Positioning (owner, 17 Dec 2026)
 - The agency is always a **Meta ads agency**, never a "performance marketing agency": titles, meta descriptions, share images, schema, manifests, llms.txt, legal pages and copy. ("Hire one performance marketer" in the price comparison is about a job role, not us.)
 - No em dashes or en dashes anywhere, including titles, alt text and comments that ship in the HTML.
+- Client names (owner, 17 Dec 2026): the 20 ongoing and previous clients scroll as text wordmarks at the top of Results (CLIENTS in src/data/agency.ts). Names exactly as the owner gave them; no logos. Case studies stay sector-only.

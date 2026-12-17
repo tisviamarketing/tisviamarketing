@@ -177,11 +177,12 @@ export const ENROLMENT = {
   offer: { regular: '₹19,999', label: '50% off', note: 'Christmas and year-end offer', ends: '2026-12-31', endsLabel: '31 December 2026' },
 } as const;
 
+/** Founder and mentor figures, owner's own wording (17 Dec 2026). Shared by both sites. */
 export const MENTOR_STATS = [
-  { n: '4+', s: 'Years on live accounts' },
-  { n: '100+', s: 'Clients worked with' },
-  { n: '₹10 Cr', s: 'Ad spend managed, up to' },
-  { n: '100+', s: 'People mentored' },
+  { n: '4+', s: 'Years of live Meta ads, across markets and currencies' },
+  { n: '50+', s: 'Clients, from local brands to global names' },
+  { n: '₹10 Cr+', s: 'In ad spend, run by his team under his lead' },
+  { n: '100+', s: 'Mentees, from business owners and marketers to first-timers' },
 ] as const;
 
 /**

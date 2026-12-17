@@ -17,6 +17,8 @@ import Quotes from '../../components/Quotes.astro';
 import Audit from '../../components/Audit.astro';
 import Podcast from '../../components/Podcast.astro';
 import Clip from '../../components/Clip.astro';
+import Founder from '../../components/Founder.astro';
+import { MENTOR_STATS } from '../../data/academy';
 import Quiz from '../../components/Quiz.astro';
 import { AGENCY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
@@ -344,19 +346,23 @@ const floats = [
 
     <!-- ───────── founder ───────── -->
     <section class="section section--soft" id="about">
-      <div class="wrap about">
-        <div class="about__photo reveal">
-          <Clip name="founder" title={VIDEOS.founder.name} length="0:08" />
-        </div>
-        <div class="about__text">
-          <p class="eyebrow">About</p>
-          <h2 class="split">Run by a Meta ads specialist.</h2>
-          <p class="lede reveal">Founded by Tismin Manoj. Four years of live Meta ad accounts.</p>
-          <p class="about__p reveal">Guest lecturer and Meta ads mentor at HACA Marketing School. He teaches the same playbook at Tisvia Marketing Academy.</p>
-          <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
-            Tismin on LinkedIn <Icon name="arrow" />
-          </a>
-        </div>
+      <div class="wrap">
+        <Founder
+          eyebrow="About"
+          heading="Run by a Meta ads specialist."
+          name="Tismin Manoj"
+          role="Founder, Tisvia Marketing"
+          lede="Four years of live Meta ad accounts, for clients in India and abroad."
+          creds={[
+            { icon: 'lecture', text: 'Guest lecturer and Meta ads mentor, HACA Marketing School' },
+            { icon: 'mic', text: 'Featured on the HACA podcast' },
+            { icon: 'academy', text: 'Teaches the same playbook at Tisvia Marketing Academy' },
+          ]}
+          stats={MENTOR_STATS}
+          clip={{ name: 'founder', title: VIDEOS.founder.name, length: '0:08' }}
+          tag="Founder"
+          link={{ href: CONTACT.linkedin, label: 'Tismin on LinkedIn' }}
+        />
       </div>
     </section>
 
@@ -805,14 +811,7 @@ const floats = [
   .inline-link:hover { gap: 11px; }
 
   /* ---- about ---- */
-  .about { display: grid; grid-template-columns: 380px 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about__photo { max-width: 360px; } }
-  .about__photo img { width: 100%; height: auto; border-radius: 20px; background: var(--bg-soft); }
-  .about h2 { font-size: clamp(28px, 3.6vw, 40px); }
-  .about .lede { margin-top: 18px; max-width: 52ch; }
-  .about__p { margin: 12px 0 20px; max-width: 58ch; }
 
-  .about__photo { overflow: hidden; border-radius: 20px; }
 
   /* ---- faq ---- */
   .faq-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 5vw, 64px); align-items: start; }

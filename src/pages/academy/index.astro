@@ -6,8 +6,8 @@ import Reveal from '../../components/Reveal.astro';
 import Interact from '../../components/Interact.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import Quotes from '../../components/Quotes.astro';
+import Founder from '../../components/Founder.astro';
 import Podcast from '../../components/Podcast.astro';
-import Clip from '../../components/Clip.astro';
 import Quiz from '../../components/Quiz.astro';
 import { ACADEMY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
@@ -234,28 +234,22 @@ const schema = [
     <!-- ───────── 2 · mentor and reviews ───────── -->
     <section class="section section--defer" id="mentor">
       <div class="wrap">
-        <h2 class="split">Your mentor</h2>
-
-        <div class="mentor reveal">
-          <Clip name="mentor" title={VIDEOS.mentor.name} length="0:59" class="mentor__clip" />
-
-          <div class="mentor__text">
-            <h3>Tismin Manoj</h3>
-            <p class="lede" style="margin-top:14px">
-              Four years running Meta ads for clients in India and abroad. Guest lecturer and Meta ads mentor at HACA Marketing School.
-            </p>
-
-            <ul class="stats">
-              {MENTOR_STATS.map((s) => (
-                <li><b data-count>{s.n}</b><span>{s.s}</span></li>
-              ))}
-            </ul>
-
-            <a class="inline-link" href={CONTACT.linkedin} target="_blank" rel="noopener">
-              LinkedIn <Icon name="arrow" />
-            </a>
-          </div>
-        </div>
+        <Founder
+          eyebrow="Your mentor"
+          heading="Learn from a mentor who runs ads every day."
+          name="Tismin Manoj"
+          role="Meta ads mentor"
+          lede="Four years running Meta ads for clients in India and abroad."
+          creds={[
+            { icon: 'lecture', text: 'Guest lecturer and Meta ads mentor, HACA Marketing School' },
+            { icon: 'mic', text: 'Featured on the HACA podcast' },
+            { icon: 'founder', text: 'Founder of Tisvia Marketing, a Meta ads agency' },
+          ]}
+          stats={MENTOR_STATS}
+          clip={{ name: 'mentor', title: VIDEOS.mentor.name, length: '0:59' }}
+          tag="Your mentor"
+          link={{ href: CONTACT.linkedin, label: 'Tismin on LinkedIn' }}
+        />
 
         <h3 class="sub-h reveal" id="reviews">Reviews</h3>
         <Quotes quotes={MENTEE_QUOTES} />
@@ -684,61 +678,6 @@ const schema = [
     .stage__n { left: -56px; width: 38px; height: 38px; font-size: 12.5px; }
   }
 
-
-  /* ---- mentor ---- */
-  .mentor {
-    margin-top: clamp(26px, 3.5vw, 38px);
-    display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: clamp(28px, 5vw, 60px);
-    align-items: start;
-  }
-  .mentor img {
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    background: var(--bg-soft);
-  }
-  .mentor__text h3 { font-size: clamp(22px, 2.8vw, 28px); }
-  @media (max-width: 860px) {
-    .mentor { grid-template-columns: 1fr; gap: 28px; }
-    .mentor :global(.mentor__clip) { max-width: 340px; margin-inline: 0; }
-  }
-
-  .inline-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 26px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--blue-deep);
-    transition: gap .2s ease;
-  }
-  .inline-link :global(svg) { width: 15px; height: 15px; }
-  .inline-link:hover { gap: 11px; }
-
-  /* ---- stats ---- */
-  .stats {
-    margin-top: 30px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--glass-l-line);
-    border: 1px solid var(--glass-l-line);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--glass-l-shadow);
-  }
-  .stats li {
-    background: var(--bg);
-    padding: 18px clamp(14px, 2vw, 22px);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .stats b { font-size: clamp(22px, 3vw, 29px); color: var(--blue); letter-spacing: -0.02em; line-height: 1.1; }
-  .stats span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 
   /* ---- reviews ---- */
   /* three equal frames in one row: every chat screenshot sits whole inside

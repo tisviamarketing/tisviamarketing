@@ -21,6 +21,7 @@ interface Props {
 const { site, title, heading, description, updated } = Astro.props;
 
 const isAcademy = site === 'academy';
+const email = isAcademy ? CONTACT.academyEmail : CONTACT.email;
 const origin = isAcademy ? SITES.academy : SITES.agency;
 const brand = isAcademy ? 'Tisvia Marketing Academy' : 'Tisvia Marketing';
 const logo = isAcademy ? '/logo-academy.png' : '/logo-marketing.png';
@@ -59,7 +60,7 @@ const publicPath = Astro.url.pathname.replace(/^\/(main|academy)(?=\/)/, '');
         <p>
           {brand}<br />
           {CONTACT.location}<br />
-          Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />
+          Email <a href={`mailto:${email}`}>{email}</a><br />
           WhatsApp <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
             +{CONTACT.whatsapp}
           </a>

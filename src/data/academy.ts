@@ -30,7 +30,7 @@ export const MODULES = [
     items: [
       'Meta ads and the sales funnel',
       'Meta Business Portfolio: who really owns your ad account',
-      'Getting access back from an agency, the right way',
+      'Getting your ad account back from an agency',
       'Pixel and Conversions API',
     ],
   },
@@ -39,16 +39,16 @@ export const MODULES = [
     t: "Inside Meta's AI",
     tag: 'The new rules',
     items: [
-      'Andromeda 2.0: how Meta picks which ad each person sees',
-      "Meta GEM: the generative ads model, and why creative is the new targeting",
-      'Meta Lattice: how Meta ranks ads and learns from every result',
+      'Andromeda 2.0: how Meta picks the ad each person sees',
+      "Meta GEM: why creative is the new targeting",
+      'Meta Lattice: how Meta ranks ads and learns',
     ],
   },
   {
     k: 'build',
     t: 'Build campaigns',
     tag: 'Set up right, built properly',
-    items: ['Campaign setup done properly, step by step', 'Objectives and broad audiences', 'Creative and copy the algorithm can work with', 'Lead generation and WhatsApp', 'Sales and e-commerce'],
+    items: ['Campaign setup, step by step', 'Objectives and broad audiences', 'Creative and copy the algorithm can work with', 'Lead generation and WhatsApp', 'Sales and e-commerce'],
   },
   {
     k: 'live',
@@ -61,8 +61,8 @@ export const MODULES = [
     t: 'Claude with Meta',
     tag: 'Built live, from scratch',
     items: [
-      'Screen shared, step by step: connect the Meta Ads MCP to Claude',
-      'Link it to your ad account and set it up from zero',
+      'Connect the Meta Ads MCP to Claude, step by step',
+      'Link it to your ad account, from zero',
       'Automate audits, reports and next steps',
     ],
   },
@@ -71,9 +71,9 @@ export const MODULES = [
     t: 'Audit and career',
     tag: 'Audit any account, plan your path',
     items: [
-      'Businesses need audits: find what is wasting their money',
-      'Marketers running campaigns need audits too: check your own accounts',
-      'New to marketing or switching careers: your options, from clients to a job to your own brand',
+      'Audit a business: find what wastes its money',
+      'Audit your own accounts as a marketer',
+      'Your path: clients, a job or your own brand',
     ],
   },
 ] as const;
@@ -91,10 +91,10 @@ export const INCLUDED = [
  * switchers. One line each, no promises of income or jobs.
  */
 export const AUDIENCE = [
-  { t: 'Business owners', d: 'Stop guessing. Know exactly what your ads, or your agency, should be doing.' },
-  { t: 'Marketers', d: 'Get ahead on Meta’s AI and Claude with Meta before the rest catch up.' },
+  { t: 'Business owners', d: 'Know exactly what your ads, or your agency, should be doing.' },
+  { t: 'Marketers', d: 'Get ahead on Meta’s AI and Claude before the rest catch up.' },
   { t: 'Newcomers', d: 'Start at zero. Finish running live campaigns.' },
-  { t: 'Career switchers', d: 'Every business needs Meta ads. Build a new career on a skill in demand.' },
+  { t: 'Career switchers', d: 'Build a new career on a skill every business needs.' },
 ] as const;
 
 /**
@@ -145,7 +145,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How do I pay?',
-    a: 'One single payment, by bank transfer, UPI or card. There is no EMI or instalment option.',
+    a: 'One single payment, by bank transfer, UPI or card. No EMI or instalments.',
   },
   {
     q: 'When does the next batch start?',
@@ -163,7 +163,7 @@ export const FAQS: { q: string; a: string }[] = [
 
 /** Enrolment terms. Morning and evening batches exist but are not published yet. */
 export const ENROLMENT = {
-  pay: 'One single payment by bank transfer, UPI or card. No EMI or instalments.',
+  pay: 'Single payment by bank transfer, UPI or card. No EMI.',
   fee: '₹9,999',
   feeUnit: 'per person',
   feeAmount: '9999',
@@ -179,10 +179,10 @@ export const ENROLMENT = {
 
 /** Founder and mentor figures, owner's own wording (17 Dec 2026). Shared by both sites. */
 export const MENTOR_STATS = [
-  { n: '4+', s: 'Years of live Meta ads, across markets and currencies' },
-  { n: '50+', s: 'Clients, from local brands to global names' },
+  { n: '4+', s: 'Years of live Meta ads, across regions and currencies' },
+  { n: '50+', s: 'Clients, from local to global brands' },
   { n: '₹10 Cr+', s: 'In ad spend, run by his team under his lead' },
-  { n: '100+', s: 'Mentees, from business owners and marketers to first-timers' },
+  { n: '100+', s: 'Mentees: business owners, marketers and beginners' },
 ] as const;
 
 /**

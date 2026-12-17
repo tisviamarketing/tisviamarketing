@@ -13,7 +13,7 @@ const { dark = false, cta, lead = 'Not ready for monthly management? Start here'
   <div class="audit__head">
     <p class="audit__lead">{lead}</p>
     <h3>Meta ad account audit and growth consultation</h3>
-    <p class="audit__was">Agencies typically charge <b>{AUDIT.typical}</b> for an audit</p>
+    <p class="audit__was">Agencies typically charge <b>{AUDIT.typical}</b></p>
     <p class="audit__price"><b data-count={AUDIT.typical.replace(/\D/g, '')}>{AUDIT.price}</b><span>one time</span></p>
     <a class="btn btn--solid magnet" href={wa(AUDIT.msg)} data-cta={cta} target="_blank" rel="noopener">
       <Icon name="whatsapp" /> Book the audit

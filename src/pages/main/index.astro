@@ -123,11 +123,11 @@ const schema = [
 
 // floating proof in the hero: real figures from the cases below
 // each card turns over on hover to show whose result it is, and jumps to it
-const floats: { n: string; s: string; sm?: string; c: string; d: number; p: number; to: number; back: string }[] = [
-  { n: '1,014', s: 'online sales', c: 'f1', d: 1.4, p: -0.10, to: 1, back: 'Skincare brand' },
-  { n: '9.0x', s: 'return on ad spend', c: 'f2', d: 2.2, p: -0.18, to: 2, back: 'Car care brand' },
-  { n: '₹11.88', s: 'per WhatsApp chat', sm: 'per chat', c: 'f3', d: 1.0, p: -0.06, to: 4, back: 'Kochi business' },
-  { n: '2.3M', s: 'people reached', c: 'f4', d: 1.8, p: -0.14, to: 1, back: 'Skincare brand' },
+const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: number; p: number; to: number; back: string }[] = [
+  { n: '1,014', s: 'online sales', xs: 'online sales', c: 'f1', d: 1.4, p: -0.10, to: 1, back: 'Skincare brand' },
+  { n: '9.0x', s: 'return on ad spend', xs: 'ROAS', c: 'f2', d: 2.2, p: -0.18, to: 2, back: 'Car care brand' },
+  { n: '₹11.88', s: 'per WhatsApp chat', sm: 'per chat', xs: 'per chat', c: 'f3', d: 1.0, p: -0.06, to: 4, back: 'Kochi business' },
+  { n: '2.3M', s: 'people reached', xs: 'reached', c: 'f4', d: 1.8, p: -0.14, to: 1, back: 'Skincare brand' },
 ];
 ---
 
@@ -186,7 +186,7 @@ const floats: { n: string; s: string; sm?: string; c: string; d: number; p: numb
                   <span class="float__face">
                     <i class="float__live" aria-hidden="true"></i>
                     <b data-count>{f.n}</b>
-                    {f.sm ? <span><span class="float__l">{f.s}</span><span class="float__sm">{f.sm}</span></span> : <span>{f.s}</span>}
+                    <span><span class="float__wide">{f.sm ? <><span class="float__l">{f.s}</span><span class="float__sm">{f.sm}</span></> : f.s}</span><span class="float__xs">{f.xs}</span></span>
                   </span>
                   <span class="float__face float__face--back">
                     <span>{f.back}</span>
@@ -636,8 +636,8 @@ const floats: { n: string; s: string; sm?: string; c: string; d: number; p: numb
   .f3 .float__in { animation-delay: -4s; }
   .f3 b { color: #4ade80; }
   /* a shorter label where the cards are narrow, so it never wraps onto three lines */
-  .float__sm { display: none; }
-  @media (max-width: 860px) { .float__l { display: none; } .float__sm { display: inline; } }
+  .float__sm, .float__xs { display: none; }
+  @media (max-width: 860px) { .float__l { display: none; } .float__sm { display: inline; } .float__face { justify-content: flex-start; } }
   .f4 .float__in { animation-delay: -1s; }
   @keyframes bob { 50% { transform: translateY(-10px); } }
   @media (max-width: 900px) {
@@ -663,6 +663,11 @@ const floats: { n: string; s: string; sm?: string; c: string; d: number; p: numb
     .float b { font-size: clamp(17px, 5vw, 21px); }
     .float__face > span { font-size: 11px; line-height: 1.25; }
     .float__live { display: none; }
+    /* every card the same: number on top, one short label under it, both centred */
+    .float__face { align-items: center; justify-content: center; text-align: center; padding: 12px 4px; gap: 4px; }
+    .float b { font-size: clamp(16px, 4.7vw, 20px); white-space: nowrap; }
+    .float__wide { display: none; }
+    .float__xs { display: inline; white-space: nowrap; }
   }
 
   /* ---- stats ---- */

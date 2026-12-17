@@ -52,7 +52,7 @@ const other = isAcademy
       <a href={`mailto:${email}`} data-cta={`${site}-footer`}>{email}</a>
       {!isAcademy && <a href={CONTACT.gbp} target="_blank" rel="noopener">Find us on Google</a>}
       <a class="sf__other" href={other.href}>
-        {other.label} <Icon name="arrow" />
+        <span class="sf__ol">{other.label} <Icon name="arrow" /></span>
         <small>{other.note}</small>
       </a>
     </nav>
@@ -83,6 +83,12 @@ const other = isAcademy
   }
   .sf__grid--2 { grid-template-columns: 1.4fr 1.2fr; }
   @media (max-width: 760px) { .sf__grid { grid-template-columns: 1fr; } }
+  /* phones: the section links run across in a short block, not one long column */
+  @media (max-width: 760px) {
+    .sf__col[aria-label="On this page"] { flex-direction: row; flex-wrap: wrap; column-gap: 20px; }
+    .sf__col[aria-label="On this page"] b { flex-basis: 100%; }
+  }
+  .sf__ol { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
 
   .sf b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 10px; }
   .sf__brand p { color: var(--muted); line-height: 1.55; margin-bottom: 4px; max-width: 34ch; }

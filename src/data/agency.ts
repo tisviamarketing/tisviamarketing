@@ -16,9 +16,9 @@
 /** Same figures as the founder and mentor cards (owner, 17 Dec 2026). */
 export const STATS = [
   { n: '4+', s: 'years on live Meta ad accounts' },
-  { n: '50+', s: 'clients, from local to global brands' },
+  { n: '50+', s: 'brands worked on, from local to global' },
   { n: '₹10 Cr+', s: 'in ad spend, run by our founder-led team' },
-  { n: 'Global', s: 'clients in India and abroad' },
+  { n: 'Global', s: 'brands in India and abroad' },
 ] as const;
 
 /**
@@ -232,8 +232,10 @@ export const CLIENT_QUOTES: { n: number; quote: string; who: string; role: strin
 ];
 
 /**
- * Ongoing and previous clients, names exactly as the owner gave them
- * (17 Dec 2026). Shown as text wordmarks in a scrolling band; no logos.
+ * Brands the founder and team have worked with, names exactly as the owner
+ * gave them (17 Dec 2026). Some are agency clients, some are companies the
+ * founder worked at as an employee, so the band never calls them all
+ * clients (owner, 17 Dec 2026). Shown as text wordmarks in a scrolling band; no logos.
  * The case studies stay sector-only.
  */
 export const CLIENTS = [

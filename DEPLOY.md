@@ -251,3 +251,7 @@ npm run build
 - Surfaces use the glass tokens in global.css (--glass-d / --glass-l and their line and shadow). The look comes from translucent fills, a lit top edge and soft colour washes behind; there is no blur on cards.
 - Real backdrop blur (--frost) is allowed ONLY on the sticky header, the phone dock, the quiz and the zoom view. Never on cards, sections or anything animated: that is what made phones crawl before. The results cards stay opaque because they stack over each other.
 - Menu links use the glide in Interact.astro (eased, 0.9 to 1.8 s, stops on touch, wheel or key; instant under reduced motion).
+
+## Positioning (owner, 17 Dec 2026)
+- The agency is always a **Meta ads agency**, never a "performance marketing agency": titles, meta descriptions, share images, schema, manifests, llms.txt, legal pages and copy. ("Hire one performance marketer" in the price comparison is about a job role, not us.)
+- No em dashes or en dashes anywhere, including titles, alt text and comments that ship in the HTML.

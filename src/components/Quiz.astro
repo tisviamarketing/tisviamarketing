@@ -107,13 +107,14 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
           '<p class="qz__deal-t">' + esc(p.t) + '</p></div>';
       }
       var go = o ? 'Claim ' + o.label + ' on WhatsApp' : e.cta;
-      swap('<p class="qz__kicker">Your result</p><div class="qz__burst" aria-hidden="true">🎉</div><h2 id="qz-title">' + esc(e.title) + '</h2><p class="qz__p">' + esc(e.body) + '</p>' +
+      swap('<p class="qz__kicker">Your result</p>' + (o ? '<div class="qz__burst" aria-hidden="true">🎉</div>' : '') + '<h2 id="qz-title">' + esc(e.title) + '</h2><p class="qz__p">' + esc(e.body) + '</p>' +
         card +
         '<a class="qz__go" href="' + wa(data.msg + claim) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(go) + '</a>' +
         '<p class="qz__nudge">' + esc(data.nudge) + '</p>' +
         (data.alt ? '<a class="qz__alt" href="' + wa(data.alt.msg) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz-audit">' + esc(data.alt.label) + ' →</a>' : '') +
         '<button class="qz__skip" type="button" data-qz-close>Keep exploring the site</button>');
-      if (card) confetti();
+      // the party popper celebrates the academy's offer only (owner's call)
+      if (o) confetti();
     };
 
     // A party popper: a burst of paper from the 🎉, falling with a little

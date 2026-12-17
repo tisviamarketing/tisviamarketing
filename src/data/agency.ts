@@ -17,7 +17,7 @@
 export const STATS = [
   { n: '4+', s: 'years running live ad accounts' },
   { n: '100+', s: 'clients worked with' },
-  { n: '₹10 Cr', s: 'ad spend managed, up to' },
+  { n: '₹10 Cr+', s: 'ad spend by our team, under the founder\'s supervision' },
   { n: 'Global', s: 'clients in India and abroad' },
 ] as const;
 

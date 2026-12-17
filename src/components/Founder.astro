@@ -197,7 +197,7 @@ const marks: Record<Mark, string> = {
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .fc__stats li {
@@ -209,7 +209,7 @@ const marks: Record<Mark, string> = {
     flex-direction: column;
     gap: 4px;
   }
-  .fc__stats b { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+  .fc__stats b { white-space: nowrap; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
   .fc__stats span { font-size: 12.5px; line-height: 1.35; color: rgba(255, 255, 255, .64); }
 
   .fc__link {
@@ -229,9 +229,6 @@ const marks: Record<Mark, string> = {
   .fc__link :global(svg) { width: 16px; height: 16px; }
   .fc__link:hover { gap: 13px; border-color: rgba(169, 188, 255, .6); }
 
-  @media (max-width: 1100px) {
-    .fc__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
   @media (max-width: 860px) {
     .fc { grid-template-columns: 1fr; gap: 44px; }
     .fc__media { width: min(100%, 320px); margin-inline: auto; }

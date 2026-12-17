@@ -180,7 +180,7 @@ export const ENROLMENT = {
 export const MENTOR_STATS = [
   { n: '4+', s: 'Years on live accounts' },
   { n: '100+', s: 'Clients worked with' },
-  { n: '₹10 Cr', s: 'Ad spend managed, up to' },
+  { n: '₹10 Cr+', s: 'Ad spend by his agency team, under his supervision' },
   { n: '100+', s: 'People mentored' },
 ] as const;
 

@@ -179,10 +179,10 @@ export const ENROLMENT = {
 
 /** Founder and mentor figures, owner's own wording (17 Dec 2026). Shared by both sites. */
 export const MENTOR_STATS = [
-  { n: '4+', s: 'Years on live Meta ad accounts, across currencies and regions' },
-  { n: '50+', s: 'Clients, from small businesses to global brands' },
-  { n: '₹10 Cr+', s: 'Ad spend by his team, under his supervision' },
-  { n: '100+', s: 'Mentees: business owners, marketers and beginners' },
+  { n: '4+', s: 'Years of live Meta ads, across markets and currencies' },
+  { n: '50+', s: 'Clients, from local brands to global names' },
+  { n: '₹10 Cr+', s: 'In ad spend, run by his team under his lead' },
+  { n: '100+', s: 'Mentees, from business owners and marketers to first-timers' },
 ] as const;
 
 /**

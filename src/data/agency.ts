@@ -16,8 +16,8 @@
 /** Same figures as the founder and mentor cards (owner, 17 Dec 2026). */
 export const STATS = [
   { n: '4+', s: 'years on live Meta ad accounts' },
-  { n: '50+', s: 'clients, small businesses to global brands' },
-  { n: '₹10 Cr+', s: 'ad spend by our team, under the founder\'s supervision' },
+  { n: '50+', s: 'clients, from local brands to global names' },
+  { n: '₹10 Cr+', s: 'in ad spend, run by our team under the founder\'s lead' },
   { n: 'Global', s: 'clients in India and abroad' },
 ] as const;
 

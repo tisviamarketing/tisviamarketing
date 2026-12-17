@@ -20,6 +20,7 @@ import Clip from '../../components/Clip.astro';
 import Founder from '../../components/Founder.astro';
 import { MENTOR_STATS } from '../../data/academy';
 import Quiz from '../../components/Quiz.astro';
+import Menu from '../../components/Menu.astro';
 import { AGENCY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
@@ -126,7 +127,7 @@ const schema = [
 const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: number; p: number; to: number; back: string }[] = [
   { n: '1,014', s: 'online sales', xs: 'online sales', c: 'f1', d: 1.4, p: -0.10, to: 1, back: 'Skincare brand' },
   { n: '9.0x', s: 'return on ad spend', xs: 'ROAS', c: 'f2', d: 2.2, p: -0.18, to: 2, back: 'Car care brand' },
-  { n: '₹11.88', s: 'per WhatsApp chat', sm: 'per chat', xs: 'per chat', c: 'f3', d: 1.0, p: -0.06, to: 4, back: 'Kochi business' },
+  { n: '₹11.88', s: 'per WhatsApp chat', sm: 'per chat', xs: 'per chat', c: 'f3', d: 1.0, p: -0.06, to: 4, back: 'F1 sim hub, Kochi' },
   { n: '2.3M', s: 'people reached', xs: 'reached', c: 'f4', d: 1.8, p: -0.14, to: 1, back: 'Skincare brand' },
 ];
 ---
@@ -153,6 +154,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
       <a class="btn btn--solid bar__cta" href={cta} data-cta="agency-header" target="_blank" rel="noopener" aria-label="Talk to us on WhatsApp">
         <Icon name="whatsapp" /> <span>Talk to us</span>
       </a>
+      <Menu sections={sections} cta={cta} ctaLabel="Talk to us on WhatsApp" ctaId="agency-menu" tone="dark" />
     </div>
   </header>
 
@@ -947,10 +949,17 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
     :global(.sf) { padding-bottom: 80px; }
   }
 
-  @media (max-width: 430px) {
-    .bar__cta span { display: none; }
-    .bar__cta { width: 46px; padding: 0; }
+  /* ---- menu (phones and tablets; the panel itself is in Menu.astro) ---- */
+  .bar :global(.bar__menu) { color: #fff; border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); }
+  @media (max-width: 960px) {
+    .bar :global(.bar__menu) { display: grid; margin-right: -4px; }
   }
+  @media (max-width: 720px) {
+    /* the dock carries WhatsApp on phones, so the header keeps just the menu */
+    .bar__cta { display: none; }
+    .bar :global(.bar__menu) { margin-left: auto; }
+  }
+  @media (min-width: 721px) { .bar :global(.menu__cta) { display: none; } }
 
   /* a step lights up as the line reaches it (--p from the scroll, --k per step) */
   .journey li { --on: clamp(0, calc((var(--p) - var(--k)) * 12 + .2), 1); }

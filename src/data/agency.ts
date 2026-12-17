@@ -180,10 +180,10 @@ export const CASES = [
     img: { src: '/r/r3', w: 900, h: 661, alt: 'Meta Ads Manager performance overview: 105 website purchases, ₹11,858.97 spent, purchase ROAS 4.46, between 2 September and 1 October 2026.' },
   },
   {
-    sector: 'Local business, Kochi',
+    sector: 'F1 simulator gaming hub, Kochi',
     big: '500',
     unit: 'WhatsApp enquiries',
-    line: 'Real people, starting real chats, at ₹11.88 each.',
+    line: 'Racing fans starting real chats, at ₹11.88 each.',
     runs: [
       { t: 'Click to WhatsApp', r: '500 chats on ₹5,939' },
       { t: 'Interest based, Kochi', r: '87,981 local people reached' },
@@ -226,7 +226,7 @@ export const CLIENT_QUOTES: { n: number; quote: string; who: string; role: strin
   { n: 1, quote: 'Over a thousand online sales from one broad campaign in three months. They knew when to scale and when to switch an ad off.', who: 'Badusha', role: 'Owner, Henzo Care' },
   { n: 2, quote: 'Our 5-in-1 combo returned 9x on ad spend, and every product campaign made back far more than it cost.', who: 'Althaf', role: 'Owner, Topper Car Care' },
   { n: 3, quote: '105 sales in 30 days from one product. The WhatsApp campaign brought us chats for under ₹5 each.', who: 'Ashique', role: 'Owner, Woodova' },
-  { n: 4, quote: 'Five hundred people messaged us on WhatsApp, at under ₹12 a chat. Real customers, right here in Kochi.', who: 'Kiran', role: 'Owner, Race Grid Kochi' },
+  { n: 4, quote: 'Five hundred people messaged us on WhatsApp about racing on our F1 simulators, at under ₹12 a chat.', who: 'Kiran', role: 'Owner, Race Grid Kochi' },
   { n: 5, quote: 'Having an ads manager and a creative strategist on our account meant we always knew what to make next.', who: 'Sahal', role: 'Owner, Solinify' },
   { n: 6, quote: 'The leads we get now are people who really want the treatment, and we get them without overspending.', who: 'Zayd', role: 'Owner, Hairloom' },
 ];

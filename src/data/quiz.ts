@@ -5,9 +5,13 @@
  * A step is either a question (`q`, `options`) or, for the academy, a persona
  * pick whose option `to` names the question list that follows.
  */
+import { AUDIT, OFFER } from './agency';
+
 export interface Opt { t: string; emoji: string; to?: string }
 export interface Q { q: string; hint?: string; options: Opt[] }
 export interface Ending { title: string; body: string; cta: string }
+/** Agency only: a price card on the result, picked from what they pay today. */
+export interface Pitch { k: string; big: string; unit: string; vs: string; t: string }
 
 export interface QuizConfig {
   site: 'agency' | 'academy';
@@ -22,6 +26,12 @@ export interface QuizConfig {
   endings: Record<string, Ending>;
   /** First line of the WhatsApp message. */
   msg: string;
+  /** One line under the WhatsApp button: why sending now is worth it. */
+  nudge: string;
+  /** Agency only: the reality-check card, keyed by the fee answer ('diy' when they run ads themselves). */
+  pitch?: Record<string, Pitch>;
+  /** Agency only: a smaller second way in. */
+  alt?: { label: string; msg: string };
 }
 
 export const AGENCY_QUIZ: QuizConfig = {
@@ -47,11 +57,13 @@ export const AGENCY_QUIZ: QuizConfig = {
       ],
     },
     {
-      q: 'What do you pay for ads and management each month?',
+      q: 'What do you pay for Meta ads management each month?',
+      hint: 'The fee for managing your ads, not the ad spend itself.',
       options: [
         { emoji: '💸', t: 'Under ₹25,000' },
         { emoji: '💰', t: '₹25,000 to ₹1 lakh' },
         { emoji: '🏦', t: 'More than ₹1 lakh' },
+        { emoji: '🙋', t: 'Nothing, I run them myself' },
       ],
     },
     {
@@ -64,11 +76,19 @@ export const AGENCY_QUIZ: QuizConfig = {
     },
   ],
   endings: {
-    '0': { title: 'Sounds like a targeting and funnel problem.', body: 'Cheap leads that never buy usually mean the wrong audience or a leaky funnel. That is exactly what our audit finds.', cta: 'Book the ₹1,999 audit on WhatsApp' },
-    '1': { title: "Meta changed. Your setup didn't.", body: 'Since Andromeda, old campaign structures fade fast. We rebuild them around fresh creative and broad audiences.', cta: 'Talk to us on WhatsApp' },
-    '2': { title: "If you can't see it, you can't fix it.", body: 'We set up tracking that shows ROAS and ROI, then report in plain language every week.', cta: 'Talk to us on WhatsApp' },
+    '0': { title: 'Sounds like a targeting and funnel problem.', body: 'Cheap leads that never buy usually mean the wrong audience or a leaky funnel. That is exactly what we fix first.', cta: 'Send my answers on WhatsApp' },
+    '1': { title: "Meta changed. Your setup didn't.", body: 'Since Andromeda, old campaign structures fade fast. We rebuild them around fresh creative and broad audiences.', cta: 'Send my answers on WhatsApp' },
+    '2': { title: "If you can't see it, you can't fix it.", body: 'We set up tracking that shows ROAS and ROI, then report in plain language every week.', cta: 'Send my answers on WhatsApp' },
   },
-  msg: "Hi Tisvia, I just took the quiz on your website.",
+  msg: "Hi Tisvia, I just took the quiz on your website. Here is where my Meta ads stand:",
+  nudge: 'Your answers go with the message, so the first chat is about your fix, not a sales pitch.',
+  pitch: {
+    '0': { k: 'What ₹25,000 gets you', big: OFFER.price, unit: OFFER.per, vs: 'Two specialists, not one person stretched thin', t: 'A dedicated Meta ads manager and a creative strategist, reporting ROAS and ROI.' },
+    '1': { k: 'Reality check', big: OFFER.price, unit: OFFER.per, vs: `Agencies typically charge ${OFFER.agency}`, t: 'Two dedicated experts on your account, for one fee.' },
+    '2': { k: 'Reality check', big: OFFER.price, unit: OFFER.per, vs: `Agencies typically charge ${OFFER.agency}`, t: 'Two dedicated experts on your account. Keep the difference for ad spend.' },
+    diy: { k: 'Reality check', big: OFFER.price, unit: OFFER.per, vs: `One hire with 4+ years costs ${OFFER.hire}`, t: 'Two specialists for less: a Meta ads manager and a creative strategist.' },
+  },
+  alt: { label: `Not ready? Start with the ${AUDIT.price} audit`, msg: AUDIT.msg },
 };
 
 export const ACADEMY_QUIZ: QuizConfig = {
@@ -114,10 +134,12 @@ export const ACADEMY_QUIZ: QuizConfig = {
     ],
   },
   endings: {
-    owner: { title: 'You should not depend on anyone to read your own ads.', body: 'In 10 live days you learn to run, read and audit your own Meta ads, on a real account.', cta: 'Ask about the next batch on WhatsApp' },
-    marketer: { title: "Meta's AI changed the rules. Let's catch you up.", body: 'Andromeda, GEM, Lattice and Claude with Meta, live on screen, from someone running ads every day.', cta: 'Ask about the next batch on WhatsApp' },
-    freelancer: { title: 'Better results means better clients.', body: 'Learn the setup, scaling and audits that let you charge what you are worth.', cta: 'Ask about the next batch on WhatsApp' },
-    new: { title: 'Everyone starts somewhere. Start with real ads.', body: 'From the basics to live campaigns, plus the career options open to you after.', cta: 'Ask about the next batch on WhatsApp' },
+    owner: { title: 'Stop paying for ads you cannot read.', body: `Agencies typically charge ${OFFER.agency} a month. In 10 live days you learn to run and audit your own Meta ads, for a one-time fee.`, cta: 'Ask about the next batch on WhatsApp' },
+    marketer: { title: "Be the marketer who knows Meta's new rules.", body: 'Andromeda, GEM, Lattice and Claude with Meta, live on screen. The skills brands pay more for.', cta: 'Ask about the next batch on WhatsApp' },
+    freelancer: { title: 'Better results. Better clients. Higher fees.', body: 'Learn the setup, scaling and audits that clients pay well for, from someone running ads every day.', cta: 'Ask about the next batch on WhatsApp' },
+    new: { title: 'Start with a skill every business pays for.', body: 'Meta ads is a high-income skill. Go from zero to running real campaigns in 10 live days.', cta: 'Ask about the next batch on WhatsApp' },
+    switcher: { title: 'Switch into a skill every business needs.', body: 'Meta ads is a skill companies pay well for. Go from zero to running real campaigns in 10 live days.', cta: 'Ask about the next batch on WhatsApp' },
   },
   msg: "Hi, I just took the quiz on the academy website. I'm interested in the 10-day live Meta ads mentorship program.",
+  nudge: 'Your answers go with the message, so we can suggest the right batch for you.',
 };

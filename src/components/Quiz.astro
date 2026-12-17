@@ -64,7 +64,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
         return '<button class="qz__opt" type="button" data-k="' + k + '" style="--d:' + (k * 60) + 'ms"><span class="qz__e" aria-hidden="true">' + o.emoji + '</span><span>' + esc(o.t) + '</span></button>';
       }).join('');
       var count = data.site === 'agency' ? '<p class="qz__kicker">Question ' + (i + 1) + ' of ' + steps.length + '</p>' : (i ? '<p class="qz__kicker">Question ' + i + ' of ' + (steps.length - 1) + '</p>' : '<p class="qz__kicker">30-second quiz</p>');
-      swap(count + '<h2 id="qz-title">' + esc(s.q) + '</h2><div class="qz__opts">' + opts + '</div>');
+      swap(count + '<h2 id="qz-title">' + esc(s.q) + '</h2>' + (s.hint ? '<p class="qz__hint">' + esc(s.hint) + '</p>' : '') + '<div class="qz__opts">' + opts + '</div>');
       body.querySelectorAll('.qz__opt').forEach(function (b) {
         b.onclick = function () {
           var o = s.options[+b.dataset.k];
@@ -76,22 +76,44 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
       });
     };
 
+    // The result: a diagnosis, then the card that makes the case (the
+    // academy's offer, or the agency's price reality check), then WhatsApp
+    // with every answer written out, so the team knows the problem first.
     var end = function () {
       progress(total() + 1);
       var key = persona || String(answers[answers.length - 1].k);
+      // career switchers get their own ending inside the "new" path
+      if (persona === 'new' && answers[1] && answers[1].k === 1 && data.endings.switcher) key = 'switcher';
       var e = data.endings[key];
       var lines = answers.map(function (x) { return '• ' + x.q + ' ' + x.a; }).join('\n');
-      var claim = data.offer ? '\n\nI would like to claim the ' + data.offer.label + ' offer.' : '';
-      var href = 'https://wa.me/' + data.wa + '?text=' + encodeURIComponent(data.msg + claim + '\n\n' + lines);
-      track('quiz_complete', { result: key });
       var o = data.offer;
-      var deal = o ? '<div class="qz__deal"><p class="qz__deal-k">Unlocked: ' + esc(o.label) + ' is live</p>' +
-        '<p class="qz__deal-n"><s aria-label="Regular fee ' + esc(o.was) + '">' + esc(o.was) + '</s> <b>' + esc(o.now) + '</b></p>' +
-        '<p class="qz__deal-t">' + esc(o.note) + '</p></div>' : '';
-      swap('<p class="qz__kicker">Your result</p><div class="qz__burst" aria-hidden="true">🎉</div><h2 id="qz-title">' + esc(e.title) + '</h2><p class="qz__p">' + esc(e.body) + '</p>' +
-        deal +
-        '<a class="qz__go" href="' + href + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(o ? 'Claim ' + o.label + ' on WhatsApp' : e.cta) + '</a>' +
+      var claim = o ? '\n\nI would like to claim the ' + o.label + ' offer.' : '';
+      var wa = function (first) { return 'https://wa.me/' + data.wa + '?text=' + encodeURIComponent(first + '\n\n' + lines); };
+      track('quiz_complete', { result: key });
+      var card = '';
+      if (o) {
+        card = '<div class="qz__deal"><p class="qz__deal-k">Unlocked: ' + esc(o.label) + ' is live</p>' +
+          '<p class="qz__deal-n"><s aria-label="Regular fee ' + esc(o.was) + '">' + esc(o.was) + '</s> <b>' + esc(o.now) + '</b></p>' +
+          '<p class="qz__deal-t">' + esc(o.note) + '</p></div>';
+      } else if (data.pitch) {
+        // the fee question, or "I run them myself" earlier on, picks the card
+        // agency questions: [0] what they sell, [1] who runs the ads, [2] the fee, [3] results
+        var fee = answers[2];
+        var diy = (answers[1] && answers[1].k === 2) || (fee && fee.k === 3);
+        var p = data.pitch[diy ? 'diy' : String(fee ? fee.k : 1)] || data.pitch['1'];
+        card = '<div class="qz__deal"><p class="qz__deal-k">' + esc(p.k) + '</p>' +
+          '<p class="qz__deal-n"><b>' + esc(p.big) + '</b> <span>' + esc(p.unit) + '</span></p>' +
+          '<p class="qz__deal-vs">' + esc(p.vs) + '</p>' +
+          '<p class="qz__deal-t">' + esc(p.t) + '</p></div>';
+      }
+      var go = o ? 'Claim ' + o.label + ' on WhatsApp' : e.cta;
+      swap('<p class="qz__kicker">Your result</p>' + (o ? '<div class="qz__burst" aria-hidden="true">🎉</div>' : '') + '<h2 id="qz-title">' + esc(e.title) + '</h2><p class="qz__p">' + esc(e.body) + '</p>' +
+        card +
+        '<a class="qz__go" href="' + wa(data.msg + claim) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(go) + '</a>' +
+        '<p class="qz__nudge">' + esc(data.nudge) + '</p>' +
+        (data.alt ? '<a class="qz__alt" href="' + wa(data.alt.msg) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz-audit">' + esc(data.alt.label) + ' →</a>' : '') +
         '<button class="qz__skip" type="button" data-qz-close>Keep exploring the site</button>');
+      // the party popper celebrates the academy's offer only (owner's call)
       if (o) confetti();
     };
 
@@ -174,6 +196,12 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__deal-n s { font-size: 18px; font-weight: 600; color: var(--muted); }
   .qz__deal-n b { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
   .qz__deal-t { margin-top: 2px; font-size: 14px; color: var(--body); }
+  .qz__deal-n span { font-size: 15px; color: var(--muted); }
+  .qz__deal-vs { font-size: 14.5px; font-weight: 700; color: #15803d; }
+  .qz__hint { margin-top: -4px; font-size: 14px; color: var(--muted); }
+  .qz__nudge { margin-top: -2px; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-align: center; }
+  .qz__alt { align-self: center; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; color: var(--blue-deep); }
+  .qz__alt:hover { text-decoration: underline; }
   .qz__confetti { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 3; }
   .qz__confetti i { position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * 1.6); border-radius: 2px; opacity: 0; animation: qz-paper var(--t) cubic-bezier(.15, .7, .4, 1) forwards; }
   @keyframes qz-paper {

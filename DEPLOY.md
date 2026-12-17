@@ -264,3 +264,12 @@ No line may end with a lone word or two. global.css balances short text
 `pretty`. Keep copy short enough to sit on one line where it can. Check with a
 script that flags any wrapped block whose last line is under 45% of its widest
 line, at 360, 390, 768 and 1366 px.
+
+## Quiz results (owner, 17 Dec 2026)
+Every quiz ends on a result with a card (confetti on the academy only), then WhatsApp with every
+answer written out, so the team knows the problem before the first call.
+Agency: the card is a price reality check picked from the fee answer
+(`pitch` in `src/data/quiz.ts`, prices from `OFFER`), plus a smaller link to
+the audit. Academy: one ending per persona (career switchers get their own),
+with the 50% off card while the offer runs. Never promise jobs, placements or
+income: "a skill companies pay well for" is the limit.

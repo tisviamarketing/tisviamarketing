@@ -283,7 +283,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   max-height: calc(100dvh - 24px);
   overflow: visible;
 }
-.zoom::backdrop { background: rgba(7, 11, 26, .86); }
+.zoom::backdrop { background: rgba(7, 11, 26, .86); transition: opacity .34s ease; }
+.zoom[open]::backdrop { animation: fade-in .4s ease; }
+.zoom.is-out::backdrop { opacity: 0; }
+.zoom img { will-change: transform; }
+.zoom__x { animation: fade-in .3s .2s ease both; transition: opacity .2s ease; }
+.zoom.is-out .zoom__x { opacity: 0; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ---- questions (both sites): the plus turns back as soon as one closes ---- */
+.faq .faq__i { transition: transform .4s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, color .3s ease !important; }
+.faq details.is-closing .faq__i { transform: none; border-color: var(--line-strong); color: var(--body); }
+.faq summary { -webkit-tap-highlight-color: transparent; }
 .zoom img { display: block; max-width: 100%; max-height: calc(100dvh - 24px); width: auto; height: auto; border-radius: 12px; }
 .zoom__x {
   position: absolute;

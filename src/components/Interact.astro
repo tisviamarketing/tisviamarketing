@@ -17,6 +17,7 @@
  *   .progress         reading-progress bar at the very top
  *   a[href^="#"]      lands its section centred below the sticky header
  *   [data-zoom]       tap opens the screenshot large; .guard blocks save
+ *   .faq details      questions glide open and shut instead of jumping
  *
  * Content is always in the HTML at its final value: with JS off, or with
  * reduced motion, nothing moves and nothing is hidden.
@@ -135,7 +136,25 @@
     document.addEventListener('dragstart', function (e) {
       if (e.target.closest && e.target.closest('.guard, .zoom')) e.preventDefault();
     });
-    var zoom = null;
+    var EASE = 'cubic-bezier(.22, 1, .36, 1)';
+    var zoom = null, from = null, busy = false;
+    // scale and shift that lay box b over box r (both from getBoundingClientRect)
+    var flip = function (r, b) {
+      var k = Math.min(r.width / b.width, r.height / b.height);
+      return 'translate(' + ((r.left + r.width / 2) - (b.left + b.width / 2)) + 'px,' + ((r.top + r.height / 2) - (b.top + b.height / 2)) + 'px) scale(' + k + ')';
+    };
+    var onScreen = function (r) { return r && r.width && r.bottom > 0 && r.top < window.innerHeight; };
+    var shut = function () {
+      if (!zoom || !zoom.open || busy) return;
+      var big = zoom.querySelector('img');
+      if (calm || !big.animate) { zoom.close(); return; }
+      busy = true;
+      zoom.classList.add('is-out');
+      var r = from && from.getBoundingClientRect();
+      var end = onScreen(r) ? { transform: flip(r, big.getBoundingClientRect()), opacity: .5 } : { transform: 'scale(.94)', opacity: 0 };
+      var a = big.animate([{ transform: 'none', opacity: 1 }, end], { duration: 340, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+      a.onfinish = a.oncancel = function () { zoom.close(); zoom.classList.remove('is-out'); busy = false; };
+    };
     document.addEventListener('click', function (e) {
       var z = e.target.closest && e.target.closest('[data-zoom]');
       if (!z) return;
@@ -146,13 +165,64 @@
         zoom = document.createElement('dialog');
         zoom.className = 'zoom guard';
         zoom.innerHTML = '<img alt="" draggable="false" /><button type="button" class="zoom__x" aria-label="Close">×</button>';
-        zoom.addEventListener('click', function (ev) { if (ev.target === zoom || ev.target.closest('.zoom__x')) zoom.close(); });
+        zoom.addEventListener('click', function (ev) { if (ev.target === zoom || ev.target.closest('.zoom__x')) shut(); });
+        zoom.addEventListener('cancel', function (ev) { ev.preventDefault(); shut(); });
         document.body.appendChild(zoom);
       }
+      if (zoom.open || busy) return;
+      from = img;
       var big = zoom.querySelector('img');
-      big.src = (img.currentSrc || img.src).replace('-sm.webp', '.webp');
+      var small = img.currentSrc || img.src;
+      var large = small.replace('-sm.webp', '.webp');
+      // Start from the picture already on screen and fix the size up front,
+      // so the sharper file can slip in later without anything jumping.
+      var ratio = (img.naturalWidth / img.naturalHeight) || 1;
+      var maxW = Math.min(1100, window.innerWidth - 24), maxH = window.innerHeight - 24;
+      big.style.width = Math.round(Math.min(maxW, maxH * ratio)) + 'px';
+      big.src = small;
       big.alt = img.alt;
       zoom.showModal();
+      if (!calm && big.animate) {
+        big.animate([{ transform: flip(img.getBoundingClientRect(), big.getBoundingClientRect()), opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: EASE });
+      }
+      if (large !== small) {
+        var hi = new Image();
+        hi.src = large;
+        (hi.decode ? hi.decode() : Promise.resolve()).then(function () { if (from === img && zoom.open) big.src = large; }).catch(function () {});
+      }
+    });
+
+    /* ---- questions: open and close with a smooth height glide ---- */
+    $$('.faq details').forEach(function (det) {
+      var sum = det.querySelector('summary');
+      var body = sum && sum.nextElementSibling;
+      var run = null;
+      if (!sum) return;
+      sum.addEventListener('click', function (e) {
+        if (calm || !det.animate) return;
+        e.preventDefault();
+        var opening = run ? det.classList.contains('is-closing') : !det.open;
+        var h0 = det.offsetHeight;
+        if (run) { run.onfinish = null; run.cancel(); }
+        det.style.overflow = 'hidden';
+        var h1;
+        if (opening) {
+          det.classList.remove('is-closing');
+          det.open = true;
+          h1 = det.offsetHeight;
+          if (body) body.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60, easing: EASE, fill: 'backwards' });
+        } else {
+          det.classList.add('is-closing');
+          h1 = sum.offsetHeight + (det.offsetHeight - det.clientHeight);
+          if (body) body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+        }
+        run = det.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: opening ? 460 : 360, easing: EASE });
+        run.onfinish = function () {
+          if (!opening) { det.open = false; det.classList.remove('is-closing'); if (body) body.getAnimations().forEach(function (a) { a.cancel(); }); }
+          det.style.overflow = '';
+          run = null;
+        };
+      });
     });
 
     /* ---- one scroll loop: progress bar, parallax, scrub ---- */

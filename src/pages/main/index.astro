@@ -18,6 +18,7 @@ import Audit from '../../components/Audit.astro';
 import Podcast from '../../components/Podcast.astro';
 import Clip from '../../components/Clip.astro';
 import Founder from '../../components/Founder.astro';
+import { MENTOR_STATS } from '../../data/academy';
 import Quiz from '../../components/Quiz.astro';
 import { AGENCY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
@@ -353,11 +354,11 @@ const floats = [
           role="Founder, Tisvia Marketing"
           lede="Four years of live Meta ad accounts, for clients in India and abroad."
           creds={[
-            { icon: 'years', text: '4+ years running live Meta ad accounts' },
             { icon: 'lecture', text: 'Guest lecturer and Meta ads mentor, HACA Marketing School' },
             { icon: 'mic', text: 'Featured on the HACA podcast' },
             { icon: 'academy', text: 'Teaches the same playbook at Tisvia Marketing Academy' },
           ]}
+          stats={MENTOR_STATS}
           clip={{ name: 'founder', title: VIDEOS.founder.name, length: '0:08' }}
           tag="Founder"
           link={{ href: CONTACT.linkedin, label: 'Tismin on LinkedIn' }}

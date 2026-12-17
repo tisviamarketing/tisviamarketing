@@ -13,10 +13,10 @@
  *  - no result is guaranteed; past results are not a promise.
  */
 
-/** Same figures as the academy mentor block. Owner to reconfirm. */
+/** Same figures as the founder and mentor cards (owner, 17 Dec 2026). */
 export const STATS = [
-  { n: '4+', s: 'years running live ad accounts' },
-  { n: '100+', s: 'clients worked with' },
+  { n: '4+', s: 'years on live Meta ad accounts' },
+  { n: '50+', s: 'clients, small businesses to global brands' },
   { n: '₹10 Cr+', s: 'ad spend by our team, under the founder\'s supervision' },
   { n: 'Global', s: 'clients in India and abroad' },
 ] as const;

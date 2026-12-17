@@ -3,8 +3,6 @@
  * Testimonial cards. A quote goes live only once it has a name (`who`).
  * Unnamed quotes show on previews only, tagged with their number so the
  * owner can say which name goes with which quote.
- * Every card carries a faint "TISVIA MARKETING" pattern and a domain mark,
- * so a screenshot of a review still says where it came from (owner, 17 Dec).
  */
 import { SHOW_PLACEHOLDERS } from '../data/site';
 
@@ -24,7 +22,6 @@ const shown = quotes.filter((q) => q.who || SHOW_PLACEHOLDERS);
           <b>{q.who || `Name needed for #${q.n}`}</b>
           <span>{q.role}</span>
         </figcaption>
-        <span class="q__wm" aria-hidden="true">tisviamarketing.in</span>
       </figure>
     ))}
   </div>
@@ -72,20 +69,6 @@ const shown = quotes.filter((q) => q.who || SHOW_PLACEHOLDERS);
     transition: transform .25s ease, border-color .25s ease;
   }
   .q:hover { transform: translateY(-4px); border-color: #c7d0ff; }
-  /* watermark: faint brand pattern behind the words, domain in the corner */
-  .q::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: -1;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='140'%3E%3Ctext x='150' y='78' text-anchor='middle' transform='rotate(-24 150 70)' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='22' letter-spacing='1' fill='%233d5afe' fill-opacity='.07'%3ETISVIA MARKETING%3C/text%3E%3C/svg%3E") center / 300px 140px repeat;
-  }
-  .q__wm { align-self: flex-end; margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: rgba(61, 90, 254, .55); user-select: none; }
-  .qs--dark .q::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='140'%3E%3Ctext x='150' y='78' text-anchor='middle' transform='rotate(-24 150 70)' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='22' letter-spacing='1' fill='%23ffffff' fill-opacity='.07'%3ETISVIA MARKETING%3C/text%3E%3C/svg%3E"); }
-  .qs--dark .q__wm { color: rgba(255, 255, 255, .45); }
-
   .q__mark { font-size: 54px; line-height: .6; font-weight: 800; color: var(--blue); height: 26px; }
   .q blockquote { margin: 10px 0 0; flex: 1; color: var(--ink); font-size: 17px; line-height: 1.55; font-weight: 500; }
   .q figcaption { margin-top: 16px; display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; color: var(--muted); }

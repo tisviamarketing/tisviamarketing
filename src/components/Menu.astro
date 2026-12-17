@@ -1,0 +1,177 @@
+---
+/**
+ * The phone and tablet menu (owner, 17 Dec 2026): a round button at the top
+ * right that opens a glass panel of the section links, gliding down from the
+ * header. On phones it replaces the header's WhatsApp/Enquire button, since
+ * the bottom dock already carries that; the panel ends with the same button.
+ *
+ * Place it inside the sticky header's row. The panel is absolutely placed
+ * under the header, which is its nearest positioned ancestor. Each page
+ * decides at which width the button shows (`.bar__menu { display: grid }`)
+ * and its colour over its own header.
+ *
+ * A link closes the panel and the shared in-page handler (Interact) glides
+ * to the section. Escape, a tap outside or tabbing away closes it; Escape
+ * returns focus to the button. The section on screen is marked, as in the
+ * desktop header.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  sections: { href: string; label: string }[];
+  cta: string;
+  ctaLabel: string;
+  ctaId: string;
+  /** 'dark' for the agency's ink header, 'light' for the academy's white one. */
+  tone: 'dark' | 'light';
+}
+const { sections, cta, ctaLabel, ctaId, tone } = Astro.props;
+---
+<button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu">
+  <span></span><span></span><span></span>
+</button>
+<nav class:list={['menu', `menu--${tone}`]} id="menu" aria-label="Sections" data-spy-menu hidden>
+  <div class="wrap menu__inner">
+    <ul class="menu__list">
+      {sections.map((s, i) => (
+        <li style={`--i:${i}`}><a href={s.href}><span class="menu__n">0{i + 1}</span>{s.label}<Icon name="arrow" /></a></li>
+      ))}
+    </ul>
+    <a class="btn btn--solid menu__cta" style={`--i:${sections.length}`} href={cta} data-cta={ctaId} target="_blank" rel="noopener">
+      <Icon name="whatsapp" /> {ctaLabel}
+    </a>
+  </div>
+</nav>
+
+<script is:inline>
+  (function () {
+    var btn = document.querySelector('.bar__menu');
+    var menu = document.getElementById('menu');
+    if (!btn || !menu) return;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var EASE = 'cubic-bezier(.22, 1, .36, 1)';
+    var SHUT = 'inset(0 0 100% 0)', SHOWN = 'inset(0 0 0 0)';
+    var anim = null;
+    function isOpen() { return btn.getAttribute('aria-expanded') === 'true'; }
+    function open(byKey) {
+      if (isOpen()) return;
+      if (anim) anim.cancel();
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'Close the menu');
+      menu.hidden = false;
+      menu.classList.add('is-open');
+      document.documentElement.classList.add('menu-open');
+      if (!calm && menu.animate) anim = menu.animate([{ opacity: 0, clipPath: SHUT }, { opacity: 1, clipPath: SHOWN }], { duration: 480, easing: EASE });
+      // keyboard users land on the first link; a tap leaves no focus ring
+      var first = menu.querySelector('a');
+      if (first && byKey) first.focus({ preventScroll: true });
+    }
+    function close(back) {
+      if (!isOpen()) return;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open the menu');
+      document.documentElement.classList.remove('menu-open');
+      if (back) btn.focus({ preventScroll: true });
+      var done = function () { menu.hidden = true; menu.classList.remove('is-open'); };
+      if (anim) anim.cancel();
+      if (calm || !menu.animate) { done(); return; }
+      anim = menu.animate([{ opacity: 1, clipPath: SHOWN }, { opacity: 0, clipPath: SHUT }], { duration: 320, easing: EASE });
+      anim.onfinish = function () { anim = null; done(); };
+    }
+    btn.addEventListener('click', function (e) { isOpen() ? close(false) : open(e.detail === 0); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(true); });
+    document.addEventListener('click', function (e) { if (isOpen() && !e.target.closest('.bar')) close(false); });
+    menu.addEventListener('focusout', function (e) { if (isOpen() && e.relatedTarget && !e.relatedTarget.closest('.bar')) close(false); });
+    window.addEventListener('resize', function () { if (getComputedStyle(btn).display === 'none') close(false); });
+  })();
+</script>
+
+<style>
+  .bar__menu {
+    display: none;
+    place-content: center;
+    gap: 5px;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color .25s ease, color .3s ease;
+  }
+  .bar__menu span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+  }
+  .bar__menu[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .bar__menu[aria-expanded='true'] span:nth-child(2) { opacity: 0; transform: scaleX(.3); }
+  .bar__menu[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100svh - var(--bar-h, 64px));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  /* the panel sits inside the blurred header, where a second blur cannot
+     see the page, so it is solid instead */
+  .menu[hidden] { display: none; }
+  .menu--dark {
+    background: #0a0f22;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
+    --m-ink: #fff;
+    --m-soft: rgba(255, 255, 255, .78);
+    --m-line: rgba(255, 255, 255, .09);
+    --m-n: #8ea2ff;
+  }
+  .menu--light {
+    background: #fff;
+    border-bottom: 1px solid rgba(30, 45, 110, .08);
+    box-shadow: 0 30px 60px rgba(20, 30, 90, .16);
+    --m-ink: var(--ink);
+    --m-soft: var(--body);
+    --m-line: rgba(30, 45, 110, .09);
+    --m-n: var(--blue);
+  }
+  .menu__inner { padding-block: 6px 22px; }
+  .menu__list { list-style: none; margin: 0; padding: 0; }
+  .menu__list li + li { border-top: 1px solid var(--m-line); }
+  .menu__list a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 58px;
+    color: var(--m-soft);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+  .menu__list a:hover, .menu__list a.is-active { color: var(--m-ink); }
+  .menu__n { width: 22px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--m-n); }
+  .menu__list a :global(svg) { margin-left: auto; width: 18px; height: 18px; opacity: .45; transition: transform .3s ease, opacity .3s ease; }
+  .menu__list a:hover :global(svg), .menu__list a.is-active :global(svg) { opacity: 1; transform: translateX(3px); }
+  .menu__cta { width: 100%; justify-content: center; min-height: 52px; margin-top: 12px; }
+
+  .menu.is-open .menu__list li, .menu.is-open .menu__cta {
+    animation: menu-in .5s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: calc(var(--i) * 40ms + 60ms);
+  }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .menu.is-open .menu__list li, .menu.is-open .menu__cta { animation: none; }
+  }
+</style>

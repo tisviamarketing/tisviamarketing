@@ -9,6 +9,7 @@ import Quotes from '../../components/Quotes.astro';
 import Founder from '../../components/Founder.astro';
 import Podcast from '../../components/Podcast.astro';
 import Quiz from '../../components/Quiz.astro';
+import Menu from '../../components/Menu.astro';
 import { ACADEMY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
@@ -140,6 +141,7 @@ const schema = [
         <a href="#faq">Questions</a>
       </nav>
       <a class="btn btn--solid bar__cta" href={enquiry} data-cta="academy-header" target="_blank" rel="noopener">Enquire</a>
+      <Menu sections={sections} cta={enquiry} ctaLabel="Enquire on WhatsApp" ctaId="academy-menu" tone="light" />
     </div>
   </header>
 
@@ -450,6 +452,23 @@ const schema = [
     .bar__brand img { width: 72px; }
     .bar__cta { padding: 0 16px; }
   }
+
+  /* ---- menu (phones and tablets; the panel itself is in Menu.astro) ---- */
+  .bar :global(.bar__menu) { color: var(--ink); border-color: rgba(30, 45, 110, .16); background: rgba(255, 255, 255, .6); }
+  .bar--over :global(.bar__menu) { color: #fff; border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .1); }
+  /* once open, the bar turns solid so the panel reads as one sheet */
+  :global(.menu-open) .bar--over { background: #fff; }
+  :global(.menu-open) .bar--over .bar__brand img { filter: none; }
+  :global(.menu-open) .bar--over :global(.bar__menu) { color: var(--ink); border-color: rgba(30, 45, 110, .16); background: rgba(255, 255, 255, .6); }
+  @media (max-width: 880px) {
+    .bar :global(.bar__menu) { display: grid; margin-right: -4px; }
+  }
+  @media (max-width: 720px) {
+    /* the dock carries the enquiry on phones, so the header keeps just the menu */
+    .bar__cta { display: none; }
+    .bar :global(.bar__menu) { margin-left: auto; }
+  }
+  @media (min-width: 721px) { .bar :global(.menu__cta) { display: none; } }
 
   /* ---- hero ---- */
   .hero {

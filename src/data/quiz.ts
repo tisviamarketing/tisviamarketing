@@ -5,10 +5,14 @@
  * A step is either a question (`q`, `options`) or, for the academy, a persona
  * pick whose option `to` names the question list that follows.
  */
-import { AUDIT, OFFER } from './agency';
+import { AD_BUDGETS, AUDIT, MGMT_FEES, OFFER } from './agency';
 
-export interface Opt { t: string; emoji: string; to?: string }
-export interface Q { q: string; hint?: string; options: Opt[] }
+/**
+ * `skip` drops later questions by id (no fee question for people who run
+ * their own ads); `pitch` picks the agency's price card.
+ */
+export interface Opt { t: string; emoji: string; to?: string; skip?: string[]; pitch?: string }
+export interface Q { id?: string; q: string; hint?: string; options: Opt[] }
 export interface Ending { title: string; body: string; cta: string }
 /** Agency only: a price card on the result, picked from what they pay today. */
 export interface Pitch { k: string; big: string; unit: string; vs: string; t: string }
@@ -28,7 +32,7 @@ export interface QuizConfig {
   msg: string;
   /** One line under the WhatsApp button: why sending now is worth it. */
   nudge: string;
-  /** Agency only: the reality-check card, keyed by the fee answer ('diy' when they run ads themselves). */
+  /** Agency only: the reality-check card, keyed by the last answer's `pitch`. */
   pitch?: Record<string, Pitch>;
   /** Agency only: a smaller second way in. */
   alt?: { label: string; msg: string };
@@ -37,7 +41,7 @@ export interface QuizConfig {
 export const AGENCY_QUIZ: QuizConfig = {
   site: 'agency',
   hello: 'Quick check, business owner?',
-  intro: 'Four taps. We will tell you what is probably going on with your Meta ads.',
+  intro: 'A few quick taps. We will tell you what is probably going on with your Meta ads.',
   start: "Let's go",
   steps: [
     {
@@ -53,17 +57,22 @@ export const AGENCY_QUIZ: QuizConfig = {
       options: [
         { emoji: '🏢', t: 'An agency' },
         { emoji: '🧑‍💻', t: 'A freelancer or my own marketer' },
-        { emoji: '🙋', t: 'Me, or nobody yet' },
+        { emoji: '🙋', t: 'Me, or nobody yet', skip: ['fee'], pitch: 'diy' },
       ],
     },
     {
-      q: 'What do you pay for Meta ads management each month?',
-      hint: 'The fee for managing your ads, not the ad spend itself.',
+      id: 'budget',
+      q: 'Your monthly Meta ad budget?',
+      hint: 'What goes to Meta for ads each month, or what you plan to spend.',
+      options: AD_BUDGETS.map((t, i) => ({ emoji: ['🌱', '💵', '💰', '📈', '🚀', '🏦'][i], t })),
+    },
+    {
+      id: 'fee',
+      q: 'What do they charge to manage your ads?',
+      hint: 'Their monthly fee, not the ad budget.',
       options: [
-        { emoji: '💸', t: 'Under ₹25,000' },
-        { emoji: '💰', t: '₹25,000 to ₹1 lakh' },
-        { emoji: '🏦', t: 'More than ₹1 lakh' },
-        { emoji: '🙋', t: 'Nothing, I run them myself' },
+        ...MGMT_FEES.map((t, i) => ({ emoji: ['💸', '💰', '💳', '🏦', '👑'][i], t, pitch: ['0', '1', '2', '2', '2'][i] })),
+        { emoji: '🙋', t: 'Nothing, I run them myself', pitch: 'diy' },
       ],
     },
     {
@@ -109,6 +118,8 @@ export const ACADEMY_QUIZ: QuizConfig = {
   ],
   paths: {
     owner: [
+      { q: 'How much do you spend on Meta ads a month?', options: [
+        { emoji: '🌱', t: 'Not running ads yet' }, { emoji: '💵', t: 'Under ₹10,000' }, { emoji: '💰', t: '₹10,000 to ₹30,000' }, { emoji: '📈', t: '₹30,000 to ₹1 lakh' }, { emoji: '🚀', t: '₹1 lakh+' } ] },
       { q: "Ever felt your agency's report looks great but sales don't?", options: [
         { emoji: '😤', t: 'All the time' }, { emoji: '🤔', t: 'Sometimes' }, { emoji: '🙋', t: 'I run my own ads' } ] },
       { q: 'What would you rather do?', options: [

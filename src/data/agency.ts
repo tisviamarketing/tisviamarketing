@@ -98,6 +98,15 @@ export const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+/**
+ * Money bands, shared by the entry quiz and the enquiry form so a visitor
+ * sees the same ranges everywhere (owner, 17 Dec 2026: fees start at
+ * ₹10,000; ad budgets in steps of ₹10,000 up to ₹50,000, then ₹1 lakh+).
+ */
+export const AD_BUDGETS = ['Under ₹10,000', '₹10,000 to ₹20,000', '₹20,000 to ₹30,000', '₹30,000 to ₹50,000', '₹50,000 to ₹1 lakh', '₹1 lakh+'] as const;
+/** What an agency or freelancer charges today to manage the ads. */
+export const MGMT_FEES = ['₹10,000 to ₹25,000', '₹25,000 to ₹45,000', '₹45,000 to ₹75,000', '₹75,000 to ₹1 lakh', '₹1 lakh+'] as const;
+
 export const ENQUIRY_FIELDS = [
   { name: 'name', label: 'Your name', type: 'text', required: true, autocomplete: 'name' },
   { name: 'biz', label: 'Business and what you sell', type: 'text', required: true, placeholder: 'e.g. Interior design studio, Kochi', autocomplete: 'organization' },
@@ -113,13 +122,13 @@ export const ENQUIRY_FIELDS = [
     label: 'Monthly ad budget',
     type: 'select',
     required: true,
-    options: ['Under ₹25,000', '₹25,000 to ₹1 lakh', '₹1 lakh to ₹5 lakh', 'Above ₹5 lakh', 'Not decided yet'],
+    options: [...AD_BUDGETS, 'Not decided yet'],
   },
   {
     name: 'now',
-    label: 'Running ads today?',
+    label: 'Ads management fee',
     type: 'select',
-    options: ['No', 'Yes, ourselves', 'Yes, with an agency or freelancer'],
+    options: ['Not running ads yet', 'We run them ourselves', ...MGMT_FEES],
   },
   { name: 'msg', label: 'Anything else', type: 'textarea', placeholder: 'Your website, current results, what you have tried…' },
 ] as const;

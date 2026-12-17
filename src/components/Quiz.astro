@@ -43,9 +43,15 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
     var track = function (n, p) { if (window.tvTrack) window.tvTrack(n, p); };
     var total = function () { return data.paths ? 3 : steps.length; };
     var progress = function (i) { bar.style.transform = 'scaleX(' + (i / (total() + 1)) + ')'; };
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var EASE = 'cubic-bezier(.22, 1, .36, 1)';
     var swap = function (html) {
+      var h0 = d.open ? d.offsetHeight : 0;
       body.classList.remove('qz__in'); void body.offsetWidth;
       body.innerHTML = html; body.classList.add('qz__in');
+      // the card glides to its new height instead of snapping
+      var h1 = d.offsetHeight;
+      if (h0 && h0 !== h1 && !calm && d.animate) d.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: EASE });
       var f = body.querySelector('button, a'); if (f) f.focus({ preventScroll: true });
     };
 
@@ -141,9 +147,16 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
       setTimeout(function () { layer.remove(); }, 2600);
     };
 
+    var shutting = false;
     var close = function () {
-      d.close();
+      if (!d.open || shutting) return;
+      if (calm || !d.animate) { d.close(); return; }
+      shutting = true;
+      d.classList.add('is-out');
+      var a = d.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(16px) scale(.97)' }], { duration: 280, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+      a.onfinish = a.oncancel = function () { d.close(); d.classList.remove('is-out'); shutting = false; };
     };
+    d.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
     d.addEventListener('click', function (e) {
       if (e.target.closest('[data-qz-close]') || e.target === d) close();
     });
@@ -176,8 +189,12 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
     box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, .5), 0 40px 100px rgba(10, 15, 31, .45);
     overflow: hidden auto;
   }
-  .qz[open] { animation: qz-pop .45s cubic-bezier(.2, 1.3, .4, 1); }
-  .qz::backdrop { background: rgba(7, 11, 26, .5); }
+  .qz[open] { animation: qz-in .5s cubic-bezier(.22, 1, .36, 1); }
+  .qz::backdrop { background: rgba(7, 11, 26, .5); transition: opacity .28s ease; }
+  .qz[open]::backdrop { animation: qz-fade .4s ease; }
+  .qz.is-out::backdrop { opacity: 0; }
+  @keyframes qz-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+  @keyframes qz-fade { from { opacity: 0; } }
   .qz__bar { height: 5px; background: var(--line); }
   .qz__bar span { display: block; height: 100%; background: linear-gradient(90deg, #3d5afe, #4ade80); transform-origin: 0 50%; transform: scaleX(0); transition: transform .4s ease; }
   .qz__x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--bg-soft); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
@@ -223,6 +240,6 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   @keyframes qz-pop { from { opacity: 0; transform: scale(.85) translateY(20px); } }
   @keyframes qz-up { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) {
-    .qz[open], .qz__in > *, .qz__opt, .qz__burst, .qz__deal { animation: none; }
+    .qz[open], .qz[open]::backdrop, .qz__in > *, .qz__opt, .qz__burst, .qz__deal { animation: none; }
   }
 </style>

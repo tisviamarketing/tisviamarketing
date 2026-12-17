@@ -98,7 +98,7 @@ set to redirect in the Vercel dashboard (Domains), not here. The academy page is
 regression here.
 
 Legal qualifiers are deliberate and must survive edits:
-- Ad spend is *"up to ₹10 crore managed"*.
+- Ad spend is *"₹10 Cr+"*, spent by the agency team under the founder's supervision (never "up to").
 - Live advertising spend is **separate from the programme fee**.
 - The certificate is conditional on completing the program (no assignments
   or final project since 16 Dec 2026, owner's decision).
@@ -107,9 +107,10 @@ Legal qualifiers are deliberate and must survive edits:
 
 The message screenshots in `public/t/` are cropped and redacted: a student's
 phone number is blurred in `t2`, and the student's name is blurred in `t3` (a student's chat, academy only).
-Clients are kept anonymous on both sites (owner's decision, Dec 2026): the
-case studies in `src/data/agency.ts` and the crops in `public/r/` name the
-sector only. Never add a client name, logo or identifying ad name. Do not re-crop from the originals on the
+The case studies in `src/data/agency.ts` and the crops in `public/r/` name the
+sector only. Client names appear only in the names band (owner's decision,
+17 Dec 2026) and on testimonials the owner confirmed. Never add a client name,
+logo or identifying ad name to a case card. Do not re-crop from the originals on the
 client's machine without redacting again.
 
 ## Still needed before this is advertised
@@ -256,3 +257,10 @@ npm run build
 - The agency is always a **Meta ads agency**, never a "performance marketing agency": titles, meta descriptions, share images, schema, manifests, llms.txt, legal pages and copy. ("Hire one performance marketer" in the price comparison is about a job role, not us.)
 - No em dashes or en dashes anywhere, including titles, alt text and comments that ship in the HTML.
 - Client names (owner, 17 Dec 2026): the 20 ongoing and previous clients scroll as text wordmarks at the top of Results (CLIENTS in src/data/agency.ts). Names exactly as the owner gave them; no logos. Case studies stay sector-only.
+
+## Line breaks (owner, 17 Dec 2026)
+No line may end with a lone word or two. global.css balances short text
+(p, li, blockquote, figcaption, span and more); only the policy pages use
+`pretty`. Keep copy short enough to sit on one line where it can. Check with a
+script that flags any wrapped block whose last line is under 45% of its widest
+line, at 360, 390, 768 and 1366 px.

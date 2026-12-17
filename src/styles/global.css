@@ -112,7 +112,12 @@ h3, h4 {
 /* figures line up in columns and read as data, not prose */
 b, strong { font-variant-numeric: tabular-nums; }
 
-p { margin: 0; text-wrap: pretty; }
+p { margin: 0; }
+/* No line ends with a lone word or two: short text (most of the copy on
+   these pages) is balanced so its lines come out even. Long reading text,
+   such as the policy pages, only avoids a single last word. */
+p, li, blockquote, figcaption, dt, dd, summary, label, span { text-wrap: balance; }
+.doc p, .doc li { text-wrap: pretty; }
 
 a { color: inherit; text-decoration: none; }
 

@@ -24,7 +24,7 @@ import { AGENCY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
 import {
-  AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, TICKER, CLIENTS,
+  AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, CLIENTS,
 } from '../../data/agency';
 
 const title = 'Tisvia Marketing | Meta Ads Agency in Kerala';
@@ -208,11 +208,6 @@ const floats = [
         </ul>
       </div>
 
-      <div class="marquee ticker" aria-hidden="true">
-        <div class="marquee__track">
-          {[...TICKER, ...TICKER].map((t) => <span>{t}</span>)}
-        </div>
-      </div>
     </section>
 
     <!-- ───────── results ───────── -->
@@ -457,11 +452,21 @@ const floats = [
         var hb = head ? head.offsetHeight : 64;
         var dock = window.innerWidth <= 720 ? 84 : 16;
         var step = window.innerWidth <= 720 ? 10 : 18;
-        for (var i = 0; i < cards.length; i++) {
+        var low = 0, n = cards.length, last = cards[n - 1], stop = 0;
+        last.style.minHeight = '';
+        for (var i = 0; i < n; i++) {
           var want = hb + 20 + i * step;
           var fit = vh - dock - cards[i].offsetHeight;
-          cards[i].style.setProperty('--stick', Math.round(Math.min(want, fit)) + 'px');
+          stop = Math.round(Math.min(want, fit));
+          cards[i].style.setProperty('--stick', stop + 'px');
+          low = Math.max(low, stop + cards[i].offsetHeight);
         }
+        /* The last card lands lowest. When it is shorter than the cards
+           under it, their bottoms stick out below it, and because the list
+           ends with it, it drags them out of line as it lands. Stretching
+           it to reach the lowest bottom fixes both. */
+        var need = low - stop;
+        if (need > last.offsetHeight) last.style.minHeight = need + 'px';
       }
       place();
       window.addEventListener('resize', place);
@@ -525,7 +530,7 @@ const floats = [
   }
   /* The first screen: headline, podcast and the four result cards fill the
      space under the header exactly and sit centred in it, so nothing is cut
-     off before the visitor scrolls. Track record and ticker follow below. */
+     off before the visitor scrolls. The track record follows below. */
   .hero__fold {
     min-height: calc(100svh - var(--bar-h));
     display: flex;
@@ -660,6 +665,7 @@ const floats = [
   /* ---- stats ---- */
   .stats {
     margin-top: clamp(8px, 2vw, 24px);
+    margin-bottom: clamp(36px, 5vw, 56px);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     border-top: 1px solid rgba(255, 255, 255, .14);
@@ -674,9 +680,6 @@ const floats = [
   }
 
 
-  .ticker { margin-top: clamp(36px, 5vw, 56px); border-block: 1px solid rgba(255, 255, 255, .1); padding-block: 16px; }
-  .ticker span { display: inline-flex; align-items: center; gap: 18px; padding-right: 18px; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: rgba(255, 255, 255, .62); }
-  .ticker span::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #3d5afe; }
 
   .eyebrow--dark { color: #a9bcff; }
 
@@ -693,6 +696,7 @@ const floats = [
     top: var(--stick, calc(84px + var(--i) * 18px));
     display: grid;
     grid-template-columns: 1fr 1.1fr;
+    align-content: center;
     gap: clamp(24px, 4vw, 56px);
     padding: clamp(24px, 4vw, 48px);
     border-radius: 28px;

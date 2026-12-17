@@ -183,12 +183,6 @@ export const CASES = [
   },
 ] as const;
 
-/** The strip under the hero: what every client gets (owner, 16 Dec 2026). */
-export const TICKER = [
-  'Full Meta ads management', 'Dedicated Meta ads manager', 'Creative strategist', 'Reports and insights',
-  'Creative direction', 'Hooks and angles', 'Focused on ROAS and ROI', 'Fast replies, no delays',
-] as const;
-
 /**
  * The ₹1,999 Meta ad account audit and growth consultation (owner, 16 Dec
  * 2026). Agency site only: the academy stays on the mentorship program.

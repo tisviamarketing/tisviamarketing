@@ -452,11 +452,21 @@ const floats = [
         var hb = head ? head.offsetHeight : 64;
         var dock = window.innerWidth <= 720 ? 84 : 16;
         var step = window.innerWidth <= 720 ? 10 : 18;
-        for (var i = 0; i < cards.length; i++) {
+        var low = 0, n = cards.length, last = cards[n - 1], stop = 0;
+        last.style.minHeight = '';
+        for (var i = 0; i < n; i++) {
           var want = hb + 20 + i * step;
           var fit = vh - dock - cards[i].offsetHeight;
-          cards[i].style.setProperty('--stick', Math.round(Math.min(want, fit)) + 'px');
+          stop = Math.round(Math.min(want, fit));
+          cards[i].style.setProperty('--stick', stop + 'px');
+          low = Math.max(low, stop + cards[i].offsetHeight);
         }
+        /* The last card lands lowest. When it is shorter than the cards
+           under it, their bottoms stick out below it, and because the list
+           ends with it, it drags them out of line as it lands. Stretching
+           it to reach the lowest bottom fixes both. */
+        var need = low - stop;
+        if (need > last.offsetHeight) last.style.minHeight = need + 'px';
       }
       place();
       window.addEventListener('resize', place);
@@ -686,6 +696,7 @@ const floats = [
     top: var(--stick, calc(84px + var(--i) * 18px));
     display: grid;
     grid-template-columns: 1fr 1.1fr;
+    align-content: center;
     gap: clamp(24px, 4vw, 56px);
     padding: clamp(24px, 4vw, 48px);
     border-radius: 28px;

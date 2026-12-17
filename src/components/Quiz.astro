@@ -70,13 +70,14 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
         return '<button class="qz__opt" type="button" data-k="' + k + '" style="--d:' + (k * 60) + 'ms"><span class="qz__e" aria-hidden="true">' + o.emoji + '</span><span>' + esc(o.t) + '</span></button>';
       }).join('');
       var count = data.site === 'agency' ? '<p class="qz__kicker">Question ' + (i + 1) + ' of ' + steps.length + '</p>' : (i ? '<p class="qz__kicker">Question ' + i + ' of ' + (steps.length - 1) + '</p>' : '<p class="qz__kicker">30-second quiz</p>');
-      swap(count + '<h2 id="qz-title">' + esc(s.q) + '</h2>' + (s.hint ? '<p class="qz__hint">' + esc(s.hint) + '</p>' : '') + '<div class="qz__opts">' + opts + '</div>');
+      swap(count + '<h2 id="qz-title">' + esc(s.q) + '</h2>' + (s.hint ? '<p class="qz__hint">' + esc(s.hint) + '</p>' : '') + '<div class="qz__opts' + (s.options.length > 4 ? ' qz__opts--many' : '') + '">' + opts + '</div>');
       body.querySelectorAll('.qz__opt').forEach(function (b) {
         b.onclick = function () {
           var o = s.options[+b.dataset.k];
           b.classList.add('is-picked');
-          answers.push({ q: s.q, a: o.t, k: +b.dataset.k });
+          answers.push({ q: s.q, a: o.t, k: +b.dataset.k, p: o.pitch });
           if (o.to && data.paths) { persona = o.to; steps = steps.concat(data.paths[o.to]); track('quiz_start', { persona: o.to }); }
+          if (o.skip) steps = steps.filter(function (x, j) { return j <= i || o.skip.indexOf(x.id) < 0; });
           setTimeout(function () { i + 1 < steps.length ? step(i + 1) : end(); }, 260);
         };
       });
@@ -102,11 +103,11 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
           '<p class="qz__deal-n"><s aria-label="Regular fee ' + esc(o.was) + '">' + esc(o.was) + '</s> <b>' + esc(o.now) + '</b></p>' +
           '<p class="qz__deal-t">' + esc(o.note) + '</p></div>';
       } else if (data.pitch) {
-        // the fee question, or "I run them myself" earlier on, picks the card
-        // agency questions: [0] what they sell, [1] who runs the ads, [2] the fee, [3] results
-        var fee = answers[2];
-        var diy = (answers[1] && answers[1].k === 2) || (fee && fee.k === 3);
-        var p = data.pitch[diy ? 'diy' : String(fee ? fee.k : 1)] || data.pitch['1'];
+        // the last answer that names a card picks it: the fee band, or
+        // "I run them myself" (which also skips the fee question)
+        var pk = '1';
+        answers.forEach(function (x) { if (x.p) pk = x.p; });
+        var p = data.pitch[pk] || data.pitch['1'];
         card = '<div class="qz__deal"><p class="qz__deal-k">' + esc(p.k) + '</p>' +
           '<p class="qz__deal-n"><b>' + esc(p.big) + '</b> <span>' + esc(p.unit) + '</span></p>' +
           '<p class="qz__deal-vs">' + esc(p.vs) + '</p>' +
@@ -117,7 +118,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
         card +
         '<a class="qz__go" href="' + wa(data.msg + claim) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(go) + '</a>' +
         '<p class="qz__nudge">' + esc(data.nudge) + '</p>' +
-        (data.alt ? '<a class="qz__alt" href="' + wa(data.alt.msg) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz-audit">' + esc(data.alt.label) + ' →</a>' : '') +
+        (data.alt ? '<a class="qz__alt" href="' + wa(data.alt.msg) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz-audit">' + esc(data.alt.label) + '&nbsp;→</a>' : '') +
         '<button class="qz__skip" type="button" data-qz-close>Keep exploring the site</button>');
       // the party popper celebrates the academy's offer only (owner's call)
       if (o) confetti();
@@ -232,8 +233,12 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__opt:hover, .qz__opt:focus-visible { border-color: var(--blue); background: var(--blue-wash); transform: translateX(4px); }
   .qz__opt.is-picked { border-color: #16a34a; background: #dcfce7; transform: scale(.98); }
   .qz__e { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--bg-soft); font-size: 19px; }
+  /* money bands: five or six short answers, packed tighter so the whole list fits a phone screen */
+  .qz__opts--many { gap: 8px; }
+  .qz__opts--many .qz__opt { min-height: 48px; padding: 7px 14px; font-size: 15.5px; border-radius: 14px; }
+  .qz__opts--many .qz__e { width: 30px; height: 30px; font-size: 17px; }
   .qz__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-  .qz__go { display: inline-flex; justify-content: center; align-items: center; text-align: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform .2s ease; }
+  .qz__go { text-wrap: balance; display: inline-flex; justify-content: center; align-items: center; text-align: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform .2s ease; }
   .qz__go:hover { transform: translateY(-2px); }
   .qz__skip { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
   .qz__burst { font-size: 44px; line-height: 1; animation: qz-pop .6s cubic-bezier(.2, 1.6, .4, 1) both; }

@@ -6,6 +6,8 @@
 export const CONTACT = {
   whatsapp: '918891365571',
   email: 'tisviamarketing@gmail.com',
+  /** The academy site uses its own inbox (owner, 17 Dec 2026). */
+  academyEmail: 'tisviamarketingacademy@gmail.com',
   instagram: 'https://www.instagram.com/tisviamarketing/',
   linkedin: 'https://www.linkedin.com/in/tisminmanoj/',
   location: 'Kerala, India',

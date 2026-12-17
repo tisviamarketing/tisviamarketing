@@ -242,7 +242,7 @@ npm run build
 ## Screenshots and in-page links (16 Dec 2026)
 
 - Every results (public/r) and review (public/t) screenshot has a "TISVIA MARKETING" watermark and a tisviamarketing.in badge baked into the file. Any new screenshot must be watermarked the same way before it goes on the site.
-- The same watermark is burned into the audit video (public/v/audit.mp4, it shows a client's Ads Manager) and its thumbnails, and every written review card (Quotes.astro) shows a faint "TISVIA MARKETING" pattern and a tisviamarketing.in mark. Any new result or testimonial, image, video or quote, gets the watermark too.
+- Owner's rule (17 Dec 2026): the watermark goes ONLY on Meta Ads Manager result screenshots and student chat screenshots. Never on videos, video thumbnails or the written review cards.
 - Screenshots sit in `.guard` frames (no drag, long-press or right-click save) and open large in the zoom view (`data-zoom`). This only slows people down: a phone screenshot can't be blocked, which is why the watermark is in the image itself.
 - In-page links (`href="#..."`) are handled in Interact.astro: a section that fits on screen is centred below the sticky header, a taller one or a lone heading starts 24px under it.
 

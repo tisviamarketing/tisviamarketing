@@ -155,10 +155,10 @@ const schema = [
       <div class="wrap hero__inner">
         <div class="hero__move" data-par="-0.18">
         <div class="hero__text">
-        <h1 class="split">Learn Meta ads.<br />Run ads that bring sales &amp; leads.</h1>
+        <h1 class="split">Learn Meta ads.<br />Run ads that bring <span class="nw">sales &amp; leads.</span></h1>
 
         <p class="hero__sub">
-          A 10-day live Meta ads mentorship program, from a mentor who runs ads every day.
+          A <span class="nw">10-day</span> live Meta ads mentorship program, from a mentor who runs ads every day.
         </p>
 
         <div class="hero__cta">
@@ -282,7 +282,7 @@ const schema = [
     <!-- ───────── 3 · fee and questions ───────── -->
     <section class="section section--defer" id="fee">
       <div class="wrap">
-        <h2 class="split">One fee. Ten days. A mentor in your corner.</h2>
+        <h2 class="split">One fee. Ten days. <span class="nw">A mentor</span> in your corner.</h2>
 
         <div class="fee-grid">
         <div class="price reveal spot">
@@ -665,7 +665,9 @@ const schema = [
   }
   .stage__body:hover { border-color: rgba(169, 188, 255, .45); transform: translateX(6px); }
   .stage h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: #fff; font-size: clamp(19px, 2.2vw, 23px); }
+  .stage h3 small { white-space: nowrap; }
   .stage h3 small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0a0f1f; background: #4ade80; padding: 4px 9px; border-radius: 6px; }
+  @media (max-width: 600px) { .stage h3 small { letter-spacing: .04em; font-size: 10.5px; } }
   .stage ul { margin-top: 12px; display: grid; gap: 8px; }
   .stage ul li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
   .stage ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: #a9bcff; }

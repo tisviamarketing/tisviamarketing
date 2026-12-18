@@ -8,13 +8,13 @@
  * wired the day tags are switched on.
  *
  * Only when PUBLIC_GA4_ID and/or this site's Meta Pixel ID
- * (PUBLIC_META_PIXEL_ID_AGENCY / _ACADEMY) are set in Vercel: a consent
- * banner, and GA4 / Meta Pixel loaded *after* the visitor accepts.
- * Nothing third-party loads before that, and nothing at all if they decline.
+ * (PUBLIC_META_PIXEL_ID_AGENCY / _ACADEMY) are set in Vercel: GA4 / Meta
+ * Pixel load on page view, and a small cookie notice bar (OK / Opt out)
+ * shows once. Opting out stops every tag on later page views.
  *
  * Conversions API: every Pixel event is also posted to /api/capi (a Vercel
  * function) with the same event_id, so Meta counts it once even when the
- * browser blocks the Pixel. Same consent rule: nothing is sent before Allow.
+ * browser blocks the Pixel. Nothing is sent for visitors who opted out.
  *
  * Events sent once consent is given:
  *   whatsapp_click  (GA4)  + Contact (Pixel)   any wa.me link
@@ -128,47 +128,48 @@ const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: pixelFor(site), on
 
     if (!C.on) return;
 
-    if (consent() === 'yes') load();
+    // Tracking starts on page load (owner, 18 Dec 2026). The bar below is a
+    // notice, not a question: OK hides it for good, "Opt out" stores 'no' and
+    // reloads without tags. Anyone who pressed Decline before stays out.
+    if (consent() !== 'no') load();
 
-    function banner() {
+    function bar() {
       var b = document.getElementById('consent');
       if (!b) return;
       b.hidden = false;
-      b.querySelector('[data-yes]').onclick = function () {
+      b.querySelector('[data-ok]').onclick = function () {
         try { localStorage.setItem(KEY, 'yes'); } catch (e) {}
         b.hidden = true;
-        load();
       };
       b.querySelector('[data-no]').onclick = function () {
         try { localStorage.setItem(KEY, 'no'); } catch (e) {}
-        b.hidden = true;
+        location.reload();
       };
     }
 
-    // "Cookie settings" in the footer asks again
+    // "Cookie settings" in the footer shows the bar again
     w.tvConsentReset = function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
-      banner();
+      bar();
     };
 
     function ready(fn) {
       if (document.readyState !== 'loading') fn();
       else document.addEventListener('DOMContentLoaded', fn);
     }
-    if (!consent()) ready(banner);
+    if (!consent()) ready(bar);
   })();
 </script>
 
 {TRACKING_ON && (
-  <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div id="consent" class="consent" role="region" aria-label="Cookie notice" hidden>
     <p>
-      We use Google Analytics and the Meta Pixel to see which pages bring enquiries and to
-      measure our own ads. They set cookies only if you allow it.
+      This site uses cookies to measure visits and our ads.
       <a href="/privacy/">Privacy policy</a>
     </p>
     <div class="consent__b">
-      <button type="button" class="btn btn--line" data-no>Decline</button>
-      <button type="button" class="btn btn--solid" data-yes>Allow</button>
+      <button type="button" class="consent__out" data-no>Opt out</button>
+      <button type="button" class="btn btn--solid" data-ok>OK</button>
     </div>
   </div>
 )}
@@ -180,24 +181,25 @@ const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: pixelFor(site), on
     left: 12px;
     right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom));
-    max-width: 640px;
+    max-width: 520px;
     margin-inline: auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 20px;
-    padding: 16px 18px;
+    gap: 10px 16px;
+    padding: 10px 12px 10px 16px;
     background: #fff;
     border: 1px solid var(--line-strong);
     border-radius: 16px;
     box-shadow: 0 12px 40px rgba(10, 15, 31, .18);
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 13.5px;
+    line-height: 1.45;
     color: var(--body);
   }
   .consent[hidden] { display: none; }
-  .consent p { flex: 1 1 300px; }
+  .consent p { flex: 1 1 240px; }
   .consent a { color: var(--blue-deep); text-decoration: underline; }
-  .consent__b { display: flex; gap: 8px; }
-  .consent .btn { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
+  .consent__b { display: flex; gap: 8px; align-items: center; }
+  .consent .btn { min-height: 38px; padding: 0 20px; font-size: 14px; }
+  .consent__out { background: none; border: 0; padding: 8px 6px; font: inherit; color: var(--muted, #667); text-decoration: underline; cursor: pointer; }
 </style>

@@ -9,16 +9,14 @@ import { AD_BUDGETS, AUDIT, MGMT_FEES, OFFER } from './agency';
 
 /**
  * `skip` drops later questions by id (no fee question for people who run
- * their own ads); `pitch` picks the agency's price card; `big` marks a
- * bigger account (ad budget from ₹20,000, or a fee from ₹25,000), which is
- * not offered the audit (owner, 18 Dec 2026: they should go for full
- * management).
+ * their own ads); `big` marks a bigger account (ad budget from ₹20,000, or
+ * a fee from ₹25,000), which is not offered the audit (owner, 18 Dec 2026:
+ * they should go for full management). The agency result has no price
+ * comparison card (owner, 18 Dec 2026).
  */
-export interface Opt { t: string; emoji: string; to?: string; skip?: string[]; pitch?: string; big?: boolean }
+export interface Opt { t: string; emoji: string; to?: string; skip?: string[]; big?: boolean }
 export interface Q { id?: string; q: string; hint?: string; options: Opt[] }
 export interface Ending { title: string; body: string; cta: string }
-/** Agency only: a price card on the result, picked from what they pay today. */
-export interface Pitch { k: string; big: string; unit: string; vs: string; t: string }
 
 export interface QuizConfig {
   site: 'agency' | 'academy';
@@ -35,8 +33,6 @@ export interface QuizConfig {
   msg: string;
   /** One line under the WhatsApp button: why sending now is worth it. */
   nudge: string;
-  /** Agency only: the reality-check card, keyed by the last answer's `pitch`. */
-  pitch?: Record<string, Pitch>;
   /** Agency only: a smaller second way in. */
   alt?: { label: string; msg: string };
 }
@@ -60,8 +56,8 @@ export const AGENCY_QUIZ: QuizConfig = {
       options: [
         { emoji: '🏢', t: 'An agency' },
         { emoji: '🧑‍💻', t: 'A freelancer or my own marketer' },
-        { emoji: '🙋', t: 'I run them myself', skip: ['fee'], pitch: 'diy' },
-        { emoji: '🌱', t: "I've never run ads yet", to: 'never', pitch: 'never' },
+        { emoji: '🙋', t: 'I run them myself', skip: ['fee'] },
+        { emoji: '🌱', t: "I've never run ads yet", to: 'never' },
       ],
     },
     {
@@ -75,8 +71,8 @@ export const AGENCY_QUIZ: QuizConfig = {
       q: 'What do they charge to manage your ads?',
       hint: 'Their monthly fee, not the ad budget.',
       options: [
-        ...MGMT_FEES.map((t, i) => ({ emoji: ['💸', '💰', '💳', '🏦', '👑'][i], t, pitch: ['0', '1', '2', '2', '2'][i], big: i >= 1 })),
-        { emoji: '🙋', t: 'Nothing, I run them myself', pitch: 'diy' },
+        ...MGMT_FEES.map((t, i) => ({ emoji: ['💸', '💰', '💳', '🏦', '👑'][i], t, big: i >= 1 })),
+        { emoji: '🙋', t: 'Nothing, I run them myself' },
       ],
     },
     {
@@ -89,10 +85,10 @@ export const AGENCY_QUIZ: QuizConfig = {
     },
   ],
   endings: {
-    '0': { title: 'Sounds like a targeting and funnel problem.', body: 'Cheap leads that never buy usually mean the wrong audience or a leaky funnel. That is exactly what we fix first.', cta: 'Send on WhatsApp' },
-    '1': { title: "Meta changed. Your setup didn't.", body: 'Since Andromeda, old campaign structures fade fast. We rebuild them around fresh creative and broad audiences.', cta: 'Send on WhatsApp' },
-    never: { title: 'Start right. Skip the costly mistakes.', body: 'We set up your ad account, tracking and first campaigns properly, so your first rupee on Meta works for you.', cta: 'Send on WhatsApp' },
-    '2': { title: "If you can't see it, you can't fix it.", body: 'We set up tracking that shows ROAS and ROI, then report in plain language every week.', cta: 'Send on WhatsApp' },
+    '0': { title: 'Sounds like a targeting and funnel problem.', body: 'Cheap leads that never buy usually mean the wrong audience or a leaky funnel. That is exactly what we fix first.', cta: 'Send my answers on WhatsApp' },
+    '1': { title: "Meta changed. Your setup didn't.", body: 'Since Andromeda, old campaign structures fade fast. We rebuild them around fresh creative and broad audiences.', cta: 'Send my answers on WhatsApp' },
+    never: { title: 'Start right. Skip the costly mistakes.', body: 'We set up your ad account, tracking and first campaigns properly, so your first rupee on Meta works for you.', cta: 'Send my answers on WhatsApp' },
+    '2': { title: "If you can't see it, you can't fix it.", body: 'We set up tracking that shows ROAS and ROI, then report in plain language every week.', cta: 'Send my answers on WhatsApp' },
   },
   // owners who have never run ads get their own questions (owner, 18 Dec 2026)
   paths: {
@@ -107,13 +103,6 @@ export const AGENCY_QUIZ: QuizConfig = {
   },
   msg: "Hi Tisvia, I just took the quiz on your website. Here are my answers:",
   nudge: 'Your answers go with the message, so the first chat is about your fix, not a sales pitch.',
-  pitch: {
-    '0': { k: 'What ₹25,000 gets you', big: OFFER.price, unit: OFFER.per, vs: 'Two specialists, not one person stretched thin', t: 'A dedicated Meta ads manager and a creative strategist, reporting ROAS and ROI.' },
-    '1': { k: 'Reality check', big: OFFER.price, unit: OFFER.per, vs: `Agencies typically charge ${OFFER.agency}`, t: 'Two dedicated experts on your account, for one fee.' },
-    '2': { k: 'Reality check', big: OFFER.price, unit: OFFER.per, vs: `Agencies typically charge ${OFFER.agency}`, t: 'Two dedicated experts on your account. Keep the difference for ad spend.' },
-    never: { k: 'Start with experts', big: OFFER.price, unit: OFFER.per, vs: `One hire with 4+ years costs ${OFFER.hire}`, t: 'Your account, tracking and first campaigns set up properly from day one.' },
-    diy: { k: 'Reality check', big: OFFER.price, unit: OFFER.per, vs: `One hire with 4+ years costs ${OFFER.hire}`, t: 'Two specialists for less: a Meta ads manager and a creative strategist.' },
-  },
   alt: { label: `Not ready? Start with the ${AUDIT.price} audit`, msg: AUDIT.msg },
 };
 

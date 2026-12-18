@@ -38,6 +38,7 @@ const cta = wa(hello);
 const sections = [
   { href: '#results', label: 'Results' },
   { href: '#pricing', label: 'Pricing' },
+  { href: '#audit', label: 'Audit' },
   { href: '#process', label: 'How it works' },
   { href: '#about', label: 'About' },
   { href: '#faq', label: 'FAQ' },
@@ -328,12 +329,16 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
             <Icon name="whatsapp" /> Book a discovery call
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ───────── audit ───────── -->
+    <section class="offer offer--audit" id="audit">
+      <div class="wrap">
         <div class="offer__audit">
           <Audit dark cta="agency-audit" />
-          <div class="offer__clip reveal">
-            <Clip name="audit" title={VIDEOS.audit.name} length="0:45" />
-            <p>A real audit, and what happened after it.</p>
-          </div>
+          <Clip name="audit" title={VIDEOS.audit.name} length="0:45" class="offer__clip reveal" />
+          <p class="offer__cap">A real audit, and what happened after it.</p>
         </div>
       </div>
     </section>
@@ -866,9 +871,20 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
   .role li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: #4ade80; }
   .fine { margin: 28px auto 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: 14px; color: rgba(255, 255, 255, .64); }
   .fine li::before { content: '· '; color: #a9bcff; }
-  .offer__audit { max-width: 1000px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
-  .offer__clip p { margin-top: 10px; text-align: center; font-size: 14px; color: rgba(255, 255, 255, .7); }
-  @media (max-width: 860px) { .offer__audit { grid-template-columns: 1fr; } .offer__clip { width: min(100%, 300px); margin-inline: auto; } }
+  /* The audit has its own section (and menu link). On wide screens the
+     card and the video share one row, so their tops and bottoms line up;
+     the caption sits in a second row under the video. */
+  .offer--audit { background: var(--ink-bg); border-top: 0; padding-top: clamp(8px, 2vw, 24px); }
+  .offer__audit { max-width: 1000px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 28px; row-gap: 10px; align-items: stretch; }
+  .offer__audit > :global(.audit) { margin-top: 0; grid-row: 1; grid-column: 1; align-content: center; }
+  .offer__audit > :global(.offer__clip) { grid-row: 1; grid-column: 2; align-self: center; }
+  .offer__cap { grid-row: 2; grid-column: 2; text-align: center; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  @media (max-width: 860px) {
+    .offer__audit { grid-template-columns: 1fr; row-gap: 0; }
+    .offer__audit > :global(.offer__clip), .offer__cap { grid-column: 1; width: min(100%, 300px); margin-inline: auto; }
+    .offer__audit > :global(.offer__clip) { grid-row: 2; margin-top: 28px; }
+    .offer__cap { grid-row: 3; margin-top: 10px; }
+  }
   .offer__cta { margin-top: 32px; display: flex; justify-content: center; }
   .offer__cta :global(.btn--solid), .hero__cta :global(.btn--solid) { background: #fff; color: var(--ink); }
   .offer__cta :global(.btn--solid:hover) { background: #e8ecff; }

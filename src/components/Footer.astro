@@ -4,7 +4,7 @@
  * `site` picks the brand, the WhatsApp message and the cross-link.
  */
 import Icon from './Icon.astro';
-import { CONTACT, SITES, TRACKING_ON, wa } from '../data/site';
+import { CONTACT, SITES, trackingOn, wa } from '../data/site';
 
 interface Props {
   site: 'agency' | 'academy';
@@ -64,7 +64,7 @@ const other = isAcademy
       <a href="/terms/">Terms</a>
       <a href="/privacy/">Privacy</a>
       <a href="/refund/">Refunds &amp; cancellation</a>
-      {TRACKING_ON && <button type="button" class="sf__cookie" onclick="window.tvConsentReset && window.tvConsentReset()">Cookie settings</button>}
+      {trackingOn(site) && <button type="button" class="sf__cookie" onclick="window.tvConsentReset && window.tvConsentReset()">Cookie settings</button>}
     </nav>
   </div>
 </footer>

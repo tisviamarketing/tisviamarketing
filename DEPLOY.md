@@ -81,13 +81,31 @@ schema gets a `courseSchedule`.
   message. Nothing is stored, which is what the privacy policies say.
 - `Analytics.astro` always ships a tiny click listener that pushes
   `whatsapp_click`, `email_click` and `generate_lead` to `dataLayer`.
-- **GA4 and the Meta Pixel load only when their IDs are set** as Vercel
-  environment variables `PUBLIC_GA4_ID` (`G-…`) and `PUBLIC_META_PIXEL_ID`
-  (digits), and only after the visitor presses Allow on the consent banner.
+- **GA4 and the Meta Pixels load only when their IDs are set** as Vercel
+  environment variables, and only after the visitor presses Allow on the
+  consent banner. Each site has its own pixel in the Tisvia Official
+  portfolio, shared to ad account BWT-1:
+  - `PUBLIC_META_PIXEL_ID_AGENCY` = `1826169208491590` (Tisvia Marketing Agency Website)
+  - `PUBLIC_META_PIXEL_ID_ACADEMY` = `1451044980343167` (Tisvia Marketing Academy Website)
+  - `PUBLIC_GA4_ID` (`G-…`), optional
+  The old shared `PUBLIC_META_PIXEL_ID` still works as a fallback for both.
   Set them for Production and redeploy. With them set, the "What this website
-  collects" section of both privacy policies (`SiteDataPolicy.astro`) switches
-  to describe the tags, and a "Cookie settings" link appears in the footer.
-  Malformed IDs are ignored.
+  collects" section of that site's privacy policy (`SiteDataPolicy.astro`)
+  switches to describe the tags, and a "Cookie settings" link appears in the
+  footer. Malformed IDs are ignored.
+- **Conversions API**: `api/capi.js` is a Vercel function. Every Pixel event
+  (PageView, Contact, Lead, QuizComplete) is also posted there with the same
+  event ID, and it forwards it to Meta so both copies count once. It needs
+  secret tokens, generated in Events Manager > the pixel > Settings >
+  Conversions API > Generate access token:
+  - `META_CAPI_TOKEN_AGENCY`, `META_CAPI_TOKEN_ACADEMY` (mark Sensitive,
+    Production only, never commit)
+  - `META_TEST_EVENT_CODE` optional, while checking Events Manager > Test events;
+    remove it afterwards.
+  Without a token the function accepts events and does nothing. It only
+  accepts posts from the live domains (and a preview from its own host), and
+  sends no form answers: only IP, browser, `_fbp`/`_fbc` cookies and the page
+  URL. `vercel.json` rewrites skip `/api/`, so keep that when editing them.
 
 ## Redirects
 `vercel.json` 301s `/main/*` and `/academy/*` to the right host, so neither

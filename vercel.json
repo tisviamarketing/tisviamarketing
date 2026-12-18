@@ -138,7 +138,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "has": [
         {
           "type": "host",
@@ -148,7 +148,7 @@
       "destination": "/academy/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/main/$1"
     }
   ],

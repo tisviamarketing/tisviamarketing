@@ -7,22 +7,30 @@
  * to `window.dataLayer`. That costs nothing and means the events are already
  * wired the day tags are switched on.
  *
- * Only when PUBLIC_GA4_ID and/or PUBLIC_META_PIXEL_ID are set in Vercel:
- * a consent banner, and GA4 / Meta Pixel loaded *after* the visitor accepts.
+ * Only when PUBLIC_GA4_ID and/or this site's Meta Pixel ID
+ * (PUBLIC_META_PIXEL_ID_AGENCY / _ACADEMY) are set in Vercel: a consent
+ * banner, and GA4 / Meta Pixel loaded *after* the visitor accepts.
  * Nothing third-party loads before that, and nothing at all if they decline.
+ *
+ * Conversions API: every Pixel event is also posted to /api/capi (a Vercel
+ * function) with the same event_id, so Meta counts it once even when the
+ * browser blocks the Pixel. Same consent rule: nothing is sent before Allow.
  *
  * Events sent once consent is given:
  *   whatsapp_click  (GA4)  + Contact (Pixel)   any wa.me link
  *   email_click     (GA4)  + Contact (Pixel)   any mailto: link
  *   generate_lead   (GA4)  + Lead    (Pixel)   enquiry form sent to WhatsApp
+ *   quiz_complete   (GA4)  + QuizComplete (custom Pixel event)
+ *   PageView (Pixel) on every page once allowed
  * Each carries `cta` (which button) and `site` (agency or academy).
  */
-import { ANALYTICS, TRACKING_ON } from '../data/site';
+import { ANALYTICS, pixelFor, trackingOn, type Site } from '../data/site';
 
-interface Props { site: 'agency' | 'academy'; }
+interface Props { site: Site; }
 const { site } = Astro.props;
+const TRACKING_ON = trackingOn(site);
 
-const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: ANALYTICS.pixel, on: TRACKING_ON });
+const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: pixelFor(site), on: TRACKING_ON });
 ---
 
 <!-- not define:vars: the IDs are validated in site.ts, and this keeps the
@@ -38,6 +46,31 @@ const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: ANALYTICS.pixel, o
 
     function consent() {
       try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+
+    function eid() {
+      return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    }
+
+    // Server copy of a Pixel event, for the Conversions API. The browser
+    // sends its own _fbp/_fbc cookies with this same-origin request.
+    function capi(name, data, id) {
+      try {
+        var body = JSON.stringify({
+          site: C.site, event_name: name, event_id: id,
+          event_source_url: location.href, custom_data: data || {}
+        });
+        if (navigator.sendBeacon && navigator.sendBeacon('/api/capi', new Blob([body], { type: 'application/json' }))) return;
+        fetch('/api/capi', { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'application/json' } });
+      } catch (e) {}
+    }
+
+    // Pixel + Conversions API, deduplicated by event_id.
+    function px(name, data, custom) {
+      if (!w.fbq) return;
+      var id = eid();
+      w.fbq(custom ? 'trackCustom' : 'track', name, data || {}, { eventID: id });
+      capi(name, data, id);
     }
 
     function load() {
@@ -63,7 +96,7 @@ const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: ANALYTICS.pixel, o
         s.src = 'https://connect.facebook.net/en_US/fbevents.js';
         document.head.appendChild(s);
         w.fbq('init', C.pixel);
-        w.fbq('track', 'PageView');
+        px('PageView');
       }
     }
 
@@ -73,9 +106,10 @@ const cfg = JSON.stringify({ site, ga4: ANALYTICS.ga4, pixel: ANALYTICS.pixel, o
       w.dataLayer.push(Object.assign({ event: name }, p));
       if (!loaded) return;
       if (w.gtag) w.gtag('event', name, p);
-      if (w.fbq) {
-        var px = name === 'generate_lead' ? 'Lead' : 'Contact';
-        w.fbq('track', px, { content_name: p.cta || name, content_category: C.site });
+      // Meta gets the enquiries plus the quiz result; quiz_start stays GA4 only.
+      var meta = { generate_lead: 'Lead', whatsapp_click: 'Contact', email_click: 'Contact', quiz_complete: 'QuizComplete' }[name];
+      if (w.fbq && meta) {
+        px(meta, { content_name: p.cta || p.result || name, content_category: C.site }, meta === 'QuizComplete');
       }
     };
 

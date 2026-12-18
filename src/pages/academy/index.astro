@@ -774,11 +774,22 @@ const schema = [
   .fee-grid {
     margin-top: clamp(22px, 3vw, 30px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(20px, 3vw, 32px);
-    align-items: start;
+    align-items: stretch;
   }
-  .fee-grid .price { margin-top: 0; max-width: none; }
+  /* side by side, the fee card and the batch form are the same width and
+     height (owner, 18 Dec 2026): the fee card's button and small print sit
+     at its foot, level with the form's send button */
+  .fee-grid .price { margin-top: 0; max-width: none; display: flex; flex-direction: column; }
+  .fee-grid .price__inc { flex: 1; justify-content: center; gap: 0; padding-bottom: 6px; }
+  .fee-grid .price__inc li { padding-block: 18px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  /* the form stays compact so the two cards balance */
+  .enrol :global(.eq__f) { grid-column: 1 / -1; }
+  .enrol :global(.eq textarea) { min-height: 64px; height: 64px; }
+  .fee-grid .price__inc li:last-child { border-bottom: 0; }
+  @media (max-width: 880px) { .fee-grid .price__inc { gap: 9px; padding-bottom: 0; } .fee-grid .price__inc li { padding-block: 0; border-bottom: 0; } }
+  .fee-grid .price__btn { align-self: stretch; }
   @media (max-width: 880px) { .fee-grid { grid-template-columns: 1fr; } }
 
   .enrol {

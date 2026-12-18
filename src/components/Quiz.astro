@@ -134,7 +134,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
       layer.setAttribute('aria-hidden', 'true');
       layer.style.left = (at.left - box.left + at.width / 2) + 'px';
       layer.style.top = (at.top - box.top + d.scrollTop + at.height / 2) + 'px';
-      var cols = ['#3d5afe', '#4ade80', '#facc15', '#f472b6', '#38bdf8', '#fb923c'];
+      var cols = ['#3d5afe', '#fde047', '#facc15', '#f472b6', '#38bdf8', '#fb923c'];
       for (var n = 0; n < 90; n++) {
         var p = document.createElement('i');
         var a = (-90 + (Math.random() - .5) * 300) * Math.PI / 180;
@@ -196,7 +196,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   @keyframes qz-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
   @keyframes qz-fade { from { opacity: 0; } }
   .qz__bar { height: 5px; background: var(--line); }
-  .qz__bar span { display: block; height: 100%; background: linear-gradient(90deg, #3d5afe, #4ade80); transform-origin: 0 50%; transform: scaleX(0); transition: transform .4s ease; }
+  .qz__bar span { display: block; height: 100%; background: linear-gradient(90deg, #3d5afe, #facc15); transform-origin: 0 50%; transform: scaleX(0); transition: transform .4s ease; }
   .qz__x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--bg-soft); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
   .qz__x:hover { background: var(--line); }
   .qz__body { padding: 30px 24px 26px; display: flex; flex-direction: column; gap: 12px; }
@@ -207,14 +207,14 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-deep); }
   .qz h2 { font-size: clamp(22px, 5.6vw, 27px); line-height: 1.2; letter-spacing: -0.015em; padding-right: 30px; }
   .qz__p { font-size: 16px; line-height: 1.5; color: var(--body); }
-  .qz__deal { position: relative; padding: 16px 18px; border-radius: 18px; background: linear-gradient(135deg, #ecfdf3, #e0e7ff); box-shadow: inset 0 0 0 1px rgba(22, 163, 74, .25); animation: qz-deal .7s .25s cubic-bezier(.2, 1.5, .4, 1) both; }
-  .qz__deal-k { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #15803d; }
+  .qz__deal { position: relative; padding: 16px 18px; border-radius: 18px; background: linear-gradient(135deg, #fefce8, #e0e7ff); box-shadow: inset 0 0 0 1px rgba(202, 138, 4, .3); animation: qz-deal .7s .25s cubic-bezier(.2, 1.5, .4, 1) both; }
+  .qz__deal-k { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #854d0e; }
   .qz__deal-n { margin-top: 4px; display: flex; align-items: baseline; gap: 10px; }
   .qz__deal-n s { font-size: 18px; font-weight: 600; color: var(--muted); }
   .qz__deal-n b { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
   .qz__deal-t { margin-top: 2px; font-size: 14px; color: var(--body); }
   .qz__deal-n span { font-size: 15px; color: var(--muted); }
-  .qz__deal-vs { font-size: 14.5px; font-weight: 700; color: #15803d; }
+  .qz__deal-vs { font-size: 14.5px; font-weight: 700; color: #854d0e; }
   .qz__hint { margin-top: -4px; font-size: 14px; color: var(--muted); }
   .qz__nudge { margin-top: -2px; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-align: center; }
   .qz__alt { align-self: center; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; color: var(--blue-deep); text-align: center; text-wrap: balance; }
@@ -223,7 +223,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__opts { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
   .qz__opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 16px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; animation: qz-up .4s ease both; animation-delay: var(--d); }
   .qz__opt:hover, .qz__opt:focus-visible { border-color: var(--blue); background: var(--blue-wash); transform: translateX(4px); }
-  .qz__opt.is-picked { border-color: #16a34a; background: #dcfce7; transform: scale(.98); }
+  .qz__opt.is-picked { border-color: #ca8a04; background: #fef9c3; transform: scale(.98); }
   .qz__e { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--bg-soft); font-size: 19px; }
   /* money bands: five or six short answers, packed tighter so the whole list fits a phone screen */
   .qz__opts--many { gap: 8px; }

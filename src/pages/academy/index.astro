@@ -649,12 +649,12 @@ const schema = [
   }
   .learn__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a9bcff; margin-bottom: 16px; }
   .learn h2 { color: #fff; font-size: clamp(32px, 5vw, 60px); max-width: 16ch; }
-  .learn h2 em { font-style: normal; background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .learn h2 em { font-style: normal; background: linear-gradient(90deg, #fef08a, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
   .learn__lede { margin-top: 16px; font-size: clamp(17px, 2vw, 20px); color: rgba(255, 255, 255, .72); }
 
   .curr { --p: 0; position: relative; margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 16px; padding-left: 72px; }
   .curr::before, .curr::after { content: ''; position: absolute; left: 23px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: rgba(255, 255, 255, .12); }
-  .curr::after { background: linear-gradient(180deg, #3d5afe, #4ade80); transform: scaleY(var(--p)); transform-origin: 50% 0; }
+  .curr::after { background: linear-gradient(180deg, #3d5afe, #facc15); transform: scaleY(var(--p)); transform-origin: 50% 0; }
   .stage { position: relative; --on: clamp(0, calc((var(--p) - var(--k)) * 10 + .25), 1); }
   .stage__n {
     position: absolute;
@@ -685,13 +685,13 @@ const schema = [
   .stage__body:hover { border-color: rgba(169, 188, 255, .45); transform: translateX(6px); }
   .stage h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: #fff; font-size: clamp(19px, 2.2vw, 23px); }
   .stage h3 small { white-space: nowrap; }
-  .stage h3 small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0a0f1f; background: #4ade80; padding: 4px 9px; border-radius: 6px; }
+  .stage h3 small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0a0f1f; background: #facc15; padding: 4px 9px; border-radius: 6px; }
   @media (max-width: 600px) { .stage h3 small { letter-spacing: .04em; font-size: 10.5px; } }
   .stage ul { margin-top: 12px; display: grid; gap: 8px; }
   .stage ul li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
   .stage ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: #a9bcff; }
-  .stage--hot .stage__body { border-color: rgba(74, 222, 128, .35); background: var(--glass-d), linear-gradient(135deg, rgba(61, 90, 254, .22), rgba(74, 222, 128, .06)); }
-  .stage--hot .stage__body:hover { border-color: rgba(74, 222, 128, .7); }
+  .stage--hot .stage__body { border-color: rgba(250, 204, 21, .35); background: var(--glass-d), linear-gradient(135deg, rgba(61, 90, 254, .22), rgba(250, 204, 21, .06)); }
+  .stage--hot .stage__body:hover { border-color: rgba(250, 204, 21, .7); }
   @media (max-width: 560px) {
     .curr { padding-left: 56px; }
     .curr::before, .curr::after { left: 17px; }
@@ -760,7 +760,7 @@ const schema = [
   .price__head { flex-wrap: wrap; }
   .price__was { font-size: 20px; font-weight: 600; color: var(--muted); text-decoration-thickness: 2px; }
   .price__offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; font-size: 14px; color: var(--body); }
-  .price__tag { padding: 6px 12px; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 700; font-size: 13.5px; }
+  .price__tag { padding: 6px 12px; border-radius: 8px; background: #facc15; color: #0a0f1f; font-weight: 700; font-size: 13.5px; }
   .price__offer em { font-style: normal; color: #b45309; font-weight: 600; }
 
   .price__btn { margin-top: 24px; width: 100%; }

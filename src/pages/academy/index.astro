@@ -574,6 +574,16 @@ const schema = [
   @media (max-width: 460px) {
     .hero__cta :global(.btn) { width: 100%; }
   }
+  /* phones: tighter spacing so the podcast video sits whole on the first
+     screen, not cut off at the bottom (owner, 18 Dec 2026) */
+  @media (max-width: 720px) {
+    .hero { padding-top: calc(var(--bar-h) + 18px); }
+    .hero__sub { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+    .hero__cta { margin-top: 20px; gap: 10px; }
+    .hero__cta :global(.btn) { min-height: 48px; }
+    .hero__batch { margin-top: 12px; font-size: 13px; line-height: 1.45; }
+    .hero__pod { margin-top: 18px; }
+  }
 
   /* ---- headings ---- */
   h2 { font-size: clamp(26px, 3.6vw, 38px); }

@@ -55,11 +55,22 @@ const pick = (v: string | undefined, shape: RegExp) => {
   const s = (v ?? '').trim();
   return shape.test(s) ? s : '';
 };
+const PIXEL = /^\d{8,20}$/;
+// Each site has its own Meta Pixel (owner, 18 Dec 2026). The old shared
+// PUBLIC_META_PIXEL_ID still works as a fallback for both.
+const sharedPixel = pick(process.env.PUBLIC_META_PIXEL_ID, PIXEL);
 export const ANALYTICS = {
   ga4: pick(process.env.PUBLIC_GA4_ID, /^G-[A-Z0-9]{4,16}$/),
-  pixel: pick(process.env.PUBLIC_META_PIXEL_ID, /^\d{8,20}$/),
+  pixels: {
+    agency: pick(process.env.PUBLIC_META_PIXEL_ID_AGENCY, PIXEL) || sharedPixel,
+    academy: pick(process.env.PUBLIC_META_PIXEL_ID_ACADEMY, PIXEL) || sharedPixel,
+  },
 };
-export const TRACKING_ON = Boolean(ANALYTICS.ga4 || ANALYTICS.pixel);
+export type Site = 'agency' | 'academy';
+/** The Meta Pixel ID for one site, or '' when none is set. */
+export const pixelFor = (site: Site) => ANALYTICS.pixels[site];
+/** True when any tag loads on this site, so the banner and policy apply. */
+export const trackingOn = (site: Site) => Boolean(ANALYTICS.ga4 || pixelFor(site));
 
 /**
  * The founder's podcast with HACA on YouTube. Paste the video id (the part

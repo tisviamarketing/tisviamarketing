@@ -565,11 +565,11 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
     mask-image: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), #000, transparent 75%);
     -webkit-mask-image: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), #000, transparent 75%);
   }
-  /* the green glow fades into the next section instead of stopping at a hard edge */
+  /* the yellow glow fades into the next section instead of stopping at a hard edge */
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 14vw, 180px); z-index: -1; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--ink-bg)); }
   .hero__orb { position: absolute; z-index: -2; border-radius: 50%; pointer-events: none; }
   .hero__orb--a { width: 70vmax; height: 70vmax; right: -25vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(61, 90, 254, .42), transparent); }
-  .hero__orb--b { width: 50vmax; height: 50vmax; left: -22vmax; bottom: -26vmax; background: radial-gradient(closest-side, rgba(74, 222, 128, .14), transparent); }
+  .hero__orb--b { width: 50vmax; height: 50vmax; left: -22vmax; bottom: -26vmax; background: radial-gradient(closest-side, rgba(250, 204, 21, .14), transparent); }
 
   .hero__inner {
     display: grid;
@@ -614,7 +614,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
   .hero__cta :global(.btn--line:hover) { border-color: #fff; background: rgba(255, 255, 255, .14); }
   .hero__micro { margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, .6); max-width: 50ch; }
 
-  .hero h1 em { background: linear-gradient(90deg, #a9bcff, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .hero h1 em { background: linear-gradient(90deg, #fef08a, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 
   /* floating proof */
   .floats { margin-top: clamp(22px, 4.5vh, 48px); list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -639,18 +639,18 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
-  .float__face--back { position: absolute; inset: 0; padding: 14px 18px; min-width: 0; transform: rotateY(180deg); background: linear-gradient(160deg, #4ade80, #16a34a); border-color: transparent; }
-  .float__face.float__face--back span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #052e16; }
-  .float__face.float__face--back em { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 13px; font-weight: 600; color: #052e16; }
+  .float__face--back { position: absolute; inset: 0; padding: 14px 18px; min-width: 0; transform: rotateY(180deg); background: linear-gradient(160deg, #fde047, #eab308); border-color: transparent; }
+  .float__face.float__face--back span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #1c1400; }
+  .float__face.float__face--back em { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 13px; font-weight: 600; color: #1c1400; }
   .float__face--back em :global(svg) { width: 13px; height: 13px; }
-  .float__live { position: absolute; top: 12px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); animation: live 2s ease-out infinite; }
-  @keyframes live { to { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } }
+  .float__live { position: absolute; top: 12px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #facc15; box-shadow: 0 0 0 0 rgba(250, 204, 21, .6); animation: live 2s ease-out infinite; }
+  @keyframes live { to { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); } }
   .float b { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: #fff; }
   .float__face > span { font-size: 13.5px; color: rgba(255, 255, 255, .72); }
   .f2 .float__face:not(.float__face--back) { background: linear-gradient(160deg, #3d5afe, #2340d9); border-color: transparent; }
   .f2 .float__in { animation-delay: -2s; }
   .f3 .float__in { animation-delay: -4s; }
-  .f3 b { color: #4ade80; }
+  .f3 b { color: #facc15; }
   /* a shorter label where the cards are narrow, so it never wraps onto three lines */
   .float__sm, .float__xs { display: none; }
   @media (max-width: 860px) { .float__l { display: none; } .float__sm { display: inline; } .float__face { justify-content: flex-start; } }
@@ -760,7 +760,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
      sliding over another never lets the one underneath show through */
   .case > * { opacity: calc(.35 + .65 * var(--q)); }
   .case__meter { display: block; margin-top: 22px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; position: relative; }
-  .case__meter::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #3d5afe, #4ade80); transform-origin: 0 50%; transform: scaleX(var(--q)); }
+  .case__meter::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #3d5afe, #facc15); transform-origin: 0 50%; transform: scaleX(var(--q)); }
   @media (prefers-reduced-motion: reduce) {
     .case { scale: none; opacity: 1; }
     .case__meter::after { transform: none; }
@@ -775,7 +775,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
   .runs { margin-top: 10px; }
   .runs li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 15px; }
   .runs span { color: rgba(255, 255, 255, .74); }
-  .runs b { color: #4ade80; font-weight: 700; }
+  .runs b { color: #facc15; font-weight: 700; }
   /* every screenshot sits in the same 2:1 glass frame, whatever its own
      shape, so the four cards line up; tap opens it full size */
   .case__shot { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 1; padding: 10px; cursor: zoom-in; margin-top: 18px; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-d-line); background: var(--glass-d), #0b1127; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
@@ -806,7 +806,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
     transition: color .25s ease;
   }
   .brands__list li:hover { color: #fff; }
-  .brands__list li::after { content: ''; width: 7px; height: 7px; rotate: 45deg; border-radius: 1px; background: linear-gradient(135deg, #3d5afe, #4ade80); }
+  .brands__list li::after { content: ''; width: 7px; height: 7px; rotate: 45deg; border-radius: 1px; background: linear-gradient(135deg, #3d5afe, #facc15); }
   @media (prefers-reduced-motion: reduce) {
     .brands__row .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; }
     .brands__list { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
@@ -833,7 +833,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
     scroll-margin-top: 64px;
   }
   .offer h2 { font-size: clamp(36px, 6vw, 72px); }
-  .offer h2 em { font-style: normal; color: #4ade80; }
+  .offer h2 em { font-style: normal; color: #facc15; }
   /* Both boxes share one set of rows (subgrid), so the label, the line
      above the price, the price and the line under it sit level across the
      two boxes, side by side on every screen size: ₹35,000+ and ₹25,000
@@ -872,7 +872,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
   .role h3 { margin-top: 16px; color: #fff; font-size: 21px; }
   .role ul { margin-top: 14px; display: grid; gap: 10px; }
   .role li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15.5px; line-height: 1.5; }
-  .role li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: #4ade80; }
+  .role li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: #facc15; }
   .fine { margin: 28px auto 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: 14px; color: rgba(255, 255, 255, .64); }
   .fine li::before { content: '· '; color: #a9bcff; }
   /* The audit has its own section (and menu link). On wide screens the
@@ -899,7 +899,7 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
   /* ---- journey: the line fills as you scroll ---- */
   .journey { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding-top: 8px; --p: 0; }
   .journey::before, .journey::after { content: ''; position: absolute; left: 20px; right: calc((100% - 70px) / 6 - 20px); top: 27px; height: 3px; border-radius: 3px; background: var(--line); }
-  .journey::after { background: linear-gradient(90deg, var(--blue), #4ade80); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+  .journey::after { background: linear-gradient(90deg, var(--blue), #facc15); transform: scaleX(var(--p)); transform-origin: 0 50%; }
   .journey li { position: relative; z-index: 1; }
   .journey__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 2px solid var(--line-strong); color: var(--ink); font-weight: 800; font-size: 15px; transition: background-color .35s ease, border-color .35s ease, color .35s ease, transform .35s ease; }
   .journey h3 { margin-top: 16px; font-size: 18px; }

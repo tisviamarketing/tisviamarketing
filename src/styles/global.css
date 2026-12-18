@@ -144,7 +144,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   /* a faint wash of the brand colours for the glass cards to sit on */
   background:
     radial-gradient(55% 45% at 0% 0%, rgba(61, 90, 254, .06), transparent 70%),
-    radial-gradient(45% 40% at 100% 100%, rgba(74, 222, 128, .05), transparent 70%);
+    radial-gradient(45% 40% at 100% 100%, rgba(250, 204, 21, .05), transparent 70%);
   scroll-margin-top: 76px;
 }
 .section + .section { border-top: 1px solid var(--line); }

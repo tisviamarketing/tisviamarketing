@@ -5,7 +5,7 @@
  * test browsers (add ?quiz to the URL to force it). Every answer is a big tap
  * target; the end screen opens WhatsApp with the answers written out. When
  * an offer runs (academy), finishing the quiz reveals it. No party popper
- * or confetti on either site (owner, 18 Dec 2026).
+ * on either site; confetti on the academy's offer reveal only (owner, 18 Dec 2026).
  */
 import type { QuizConfig } from '../data/quiz';
 import { CONTACT } from '../data/site';
@@ -120,6 +120,30 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
         '<p class="qz__nudge">' + esc(data.nudge) + '</p>' +
         (data.alt && !big && !persona ? '<a class="qz__alt" href="' + wa(data.alt.msg) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz-audit">' + esc(data.alt.label) + '&nbsp;→</a>' : '') +
         '<button class="qz__skip" type="button" data-qz-close>Keep exploring the site</button>');
+      // academy only: the 50% off reveal gets a burst of confetti (an effect,
+      // never the popper emoji; owner, 18 Dec 2026). The agency has none.
+      if (o) setTimeout(confetti, 180);
+    };
+
+    var confetti = function () {
+      if (calm) return;
+      var src = body.querySelector('.qz__deal');
+      var box = d.getBoundingClientRect(), at = src ? src.getBoundingClientRect() : box;
+      var layer = document.createElement('div');
+      layer.className = 'qz__confetti';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.left = (at.left - box.left + at.width / 2) + 'px';
+      layer.style.top = (at.top - box.top + d.scrollTop + at.height / 2) + 'px';
+      var cols = ['#3d5afe', '#4ade80', '#facc15', '#f472b6', '#38bdf8', '#fb923c'];
+      for (var n = 0; n < 90; n++) {
+        var p = document.createElement('i');
+        var a = (-90 + (Math.random() - .5) * 300) * Math.PI / 180;
+        var v = 70 + Math.random() * 200;
+        p.style.cssText = '--x:' + Math.round(Math.cos(a) * v) + 'px;--y:' + Math.round(Math.sin(a) * v) + 'px;--r:' + Math.round((Math.random() - .5) * 1080) + 'deg;--t:' + (1.4 + Math.random() * .9).toFixed(2) + 's;--w:' + (5 + Math.round(Math.random() * 5)) + 'px;background:' + cols[n % cols.length] + (n % 3 ? '' : ';border-radius:50%');
+        layer.appendChild(p);
+      }
+      d.appendChild(layer);
+      setTimeout(function () { layer.remove(); }, 2600);
     };
 
 
@@ -209,6 +233,13 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__go { text-wrap: balance; display: inline-flex; justify-content: center; align-items: center; text-align: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform .2s ease; }
   .qz__go:hover { transform: translateY(-2px); }
   .qz__skip { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+  .qz__confetti { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 3; }
+  .qz__confetti i { position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * 1.6); border-radius: 2px; opacity: 0; animation: qz-paper var(--t) cubic-bezier(.15, .7, .4, 1) forwards; }
+  @keyframes qz-paper {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.6); }
+    55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * .6)) scale(1); }
+    100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), calc(var(--y) + 420px)) rotate(var(--r)) scale(1); }
+  }
   @keyframes qz-up { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) {
     .qz[open], .qz[open]::backdrop, .qz__in > *, .qz__opt, .qz__deal { animation: none; }

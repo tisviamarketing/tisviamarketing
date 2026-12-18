@@ -33,6 +33,8 @@ export interface QuizConfig {
   msg: string;
   /** One line under the WhatsApp button: why sending now is worth it. */
   nudge: string;
+  /** Agency only: the plan card on the result (owner, 18 Dec 2026: show it like the academy's fee). */
+  plan?: { k: string; big: string; unit: string; t: string };
   /** Agency only: a smaller second way in. */
   alt?: { label: string; msg: string };
 }
@@ -103,6 +105,7 @@ export const AGENCY_QUIZ: QuizConfig = {
   },
   msg: "Hi Tisvia, I just took the quiz on your website. Here are my answers:",
   nudge: 'Your answers go with the message, so the first chat is about your fix, not a sales pitch.',
+  plan: { k: 'Two dedicated experts', big: OFFER.price, unit: OFFER.per, t: 'A Meta ads manager and a creative strategist on your account.' },
   alt: { label: `Not ready? Start with the ${AUDIT.price} audit`, msg: AUDIT.msg },
 };
 

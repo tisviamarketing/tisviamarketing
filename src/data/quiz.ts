@@ -92,15 +92,16 @@ export const AGENCY_QUIZ: QuizConfig = {
     never: { title: 'Start right. Skip the costly mistakes.', body: 'We set up your ad account, tracking and first campaigns properly, so your first rupee on Meta works for you.', cta: 'Send my answers on WhatsApp' },
     '2': { title: "If you can't see it, you can't fix it.", body: 'We set up tracking that shows ROAS and ROI, then report in plain language every week.', cta: 'Send my answers on WhatsApp' },
   },
-  // owners who have never run ads get their own questions (owner, 18 Dec 2026)
+  // owners who have never run ads get questions a first-timer can answer:
+  // no ad budget or fee, which they cannot know yet (owner, 18 Dec 2026)
   paths: {
     never: [
       { q: 'What should Meta ads bring you?', options: [
         { emoji: '🛒', t: 'Online sales' }, { emoji: '💬', t: 'WhatsApp enquiries and leads' }, { emoji: '🚶', t: 'More people at my shop or office' }, { emoji: '🤷', t: 'Not sure yet' } ] },
-      { q: "What has held you back so far?", options: [
-        { emoji: '🧭', t: 'Not sure where to start' }, { emoji: '💸', t: 'Scared of wasting money' }, { emoji: '⏳', t: 'No time to learn it' }, { emoji: '🤝', t: "Haven't found someone I trust" } ] },
-      { id: 'budget', q: 'What could you spend on ads each month?', hint: 'To start with. Starting small is fine.',
-        options: AD_BUDGETS.map((t, i) => ({ emoji: ['🌱', '💵', '💰', '📈', '🚀', '🏦'][i], t, big: i >= 2 })) },
+      { q: 'How do customers find you today?', options: [
+        { emoji: '🗣️', t: 'Word of mouth' }, { emoji: '📱', t: 'My Instagram or Facebook posts' }, { emoji: '📍', t: 'They walk in or find us nearby' }, { emoji: '🛍️', t: 'Amazon, Flipkart or other marketplaces' } ] },
+      { q: 'When would you like to start?', options: [
+        { emoji: '⚡', t: 'Right away' }, { emoji: '📅', t: 'In the next month or two' }, { emoji: '👀', t: 'Just exploring for now' } ] },
     ],
   },
   msg: "Hi Tisvia, I just took the quiz on your website. Here are my answers:",

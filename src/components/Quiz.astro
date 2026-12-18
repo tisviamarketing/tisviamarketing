@@ -76,7 +76,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
         b.onclick = function () {
           var o = s.options[+b.dataset.k];
           b.classList.add('is-picked');
-          answers.push({ q: s.q, a: o.t, k: +b.dataset.k, p: o.pitch });
+          answers.push({ q: s.q, a: o.t, k: +b.dataset.k, p: o.pitch, big: o.big });
           if (o.to && data.paths) { persona = o.to; steps = steps.slice(0, i + 1).concat(data.paths[o.to]); track('quiz_start', { persona: o.to }); }
           if (o.skip) steps = steps.filter(function (x, j) { return j <= i || o.skip.indexOf(x.id) < 0; });
           setTimeout(function () { i + 1 < steps.length ? step(i + 1) : end(); }, 260);
@@ -112,15 +112,20 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
         card = '<div class="qz__deal"><p class="qz__deal-k">' + esc(p.k) + '</p>' +
           '<p class="qz__deal-n"><b>' + esc(p.big) + '</b> <span>' + esc(p.unit) + '</span></p>' +
           '<p class="qz__deal-vs">' + esc(p.vs) + '</p>' +
-          '<p class="qz__deal-t">' + esc(p.t) + '</p></div>';
+          '</div>';
       }
       var go = o ? 'Claim ' + o.label + ' on WhatsApp' : e.cta;
-      swap('<p class="qz__kicker">Your result</p>' + (o ? '<div class="qz__burst" aria-hidden="true">🎉</div>' : '') + '<h2 id="qz-title">' + esc(e.title) + '</h2><p class="qz__p">' + esc(e.body) + '</p>' +
+      // the result stays short enough to read at a glance and fit one phone
+      // screen (owner, 18 Dec 2026): the title, the card, one button. The
+      // audit is offered only to smaller accounts; bigger ones are steered
+      // to full management.
+      var big = answers.some(function (x) { return x.big; });
+      swap('<p class="qz__kicker">Your result' + (o ? ' <span class="qz__burst" aria-hidden="true">🎉</span>' : '') + '</p><h2 id="qz-title">' + esc(e.title) + '</h2>' +
         card +
-        '<a class="qz__go" href="' + wa(data.msg + claim) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(go) + '</a>' +
-        '<p class="qz__nudge">' + esc(data.nudge) + '</p>' +
-        (data.alt ? '<a class="qz__alt" href="' + wa(data.alt.msg) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz-audit">' + esc(data.alt.label) + '&nbsp;→</a>' : '') +
-        '<button class="qz__skip" type="button" data-qz-close>Keep exploring the site</button>');
+        '<a class="qz__go qz__go--wide" href="' + wa(data.msg + claim) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz">' + esc(go) + '</a>' +
+        '<div class="qz__end">' +
+        (data.alt && !big ? '<a class="qz__alt" href="' + wa(data.alt.msg) + '" target="_blank" rel="noopener" data-cta="' + data.site + '-quiz-audit">' + esc(data.alt.label) + '&nbsp;→</a>' : '') +
+        '<button class="qz__skip" type="button" data-qz-close>Keep exploring</button></div>');
       // the party popper celebrates the academy's offer only (owner's call)
       if (o) confetti();
     };
@@ -217,6 +222,7 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__deal-t { margin-top: 2px; font-size: 14px; color: var(--body); }
   .qz__deal-n span { font-size: 15px; color: var(--muted); }
   .qz__deal-vs { font-size: 14.5px; font-weight: 700; color: #15803d; }
+  .qz__deal p { max-width: none; }
   .qz__hint { margin-top: -4px; font-size: 14px; color: var(--muted); }
   .qz__nudge { margin-top: -2px; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-align: center; }
   .qz__alt { align-self: center; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; color: var(--blue-deep); text-align: center; text-wrap: balance; }
@@ -242,7 +248,9 @@ const data = { ...config, offer, wa: CONTACT.whatsapp };
   .qz__go { text-wrap: balance; display: inline-flex; justify-content: center; align-items: center; text-align: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform .2s ease; }
   .qz__go:hover { transform: translateY(-2px); }
   .qz__skip { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
-  .qz__burst { font-size: 44px; line-height: 1; animation: qz-pop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .qz__burst { display: inline-block; font-size: 18px; line-height: 1; vertical-align: -2px; animation: qz-pop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .qz__go--wide { width: 100%; }
+  .qz__end { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: -4px; }
   @keyframes qz-pop { from { opacity: 0; transform: scale(.85) translateY(20px); } }
   @keyframes qz-up { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) {

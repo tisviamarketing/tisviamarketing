@@ -9,9 +9,12 @@ import { AD_BUDGETS, AUDIT, MGMT_FEES, OFFER } from './agency';
 
 /**
  * `skip` drops later questions by id (no fee question for people who run
- * their own ads); `pitch` picks the agency's price card.
+ * their own ads); `pitch` picks the agency's price card; `big` marks a
+ * bigger account (ad budget from ₹20,000, or a fee from ₹25,000), which is
+ * not offered the audit (owner, 18 Dec 2026: they should go for full
+ * management).
  */
-export interface Opt { t: string; emoji: string; to?: string; skip?: string[]; pitch?: string }
+export interface Opt { t: string; emoji: string; to?: string; skip?: string[]; pitch?: string; big?: boolean }
 export interface Q { id?: string; q: string; hint?: string; options: Opt[] }
 export interface Ending { title: string; body: string; cta: string }
 /** Agency only: a price card on the result, picked from what they pay today. */
@@ -65,14 +68,14 @@ export const AGENCY_QUIZ: QuizConfig = {
       id: 'budget',
       q: 'Your monthly Meta ad budget?',
       hint: 'What goes to Meta for ads each month, or what you plan to spend.',
-      options: AD_BUDGETS.map((t, i) => ({ emoji: ['🌱', '💵', '💰', '📈', '🚀', '🏦'][i], t })),
+      options: AD_BUDGETS.map((t, i) => ({ emoji: ['🌱', '💵', '💰', '📈', '🚀', '🏦'][i], t, big: i >= 2 })),
     },
     {
       id: 'fee',
       q: 'What do they charge to manage your ads?',
       hint: 'Their monthly fee, not the ad budget.',
       options: [
-        ...MGMT_FEES.map((t, i) => ({ emoji: ['💸', '💰', '💳', '🏦', '👑'][i], t, pitch: ['0', '1', '2', '2', '2'][i] })),
+        ...MGMT_FEES.map((t, i) => ({ emoji: ['💸', '💰', '💳', '🏦', '👑'][i], t, pitch: ['0', '1', '2', '2', '2'][i], big: i >= 1 })),
         { emoji: '🙋', t: 'Nothing, I run them myself', pitch: 'diy' },
       ],
     },
@@ -86,10 +89,10 @@ export const AGENCY_QUIZ: QuizConfig = {
     },
   ],
   endings: {
-    '0': { title: 'Sounds like a targeting and funnel problem.', body: 'Cheap leads that never buy usually mean the wrong audience or a leaky funnel. That is exactly what we fix first.', cta: 'Send my answers on WhatsApp' },
-    '1': { title: "Meta changed. Your setup didn't.", body: 'Since Andromeda, old campaign structures fade fast. We rebuild them around fresh creative and broad audiences.', cta: 'Send my answers on WhatsApp' },
-    never: { title: 'Start right. Skip the costly mistakes.', body: 'We set up your ad account, tracking and first campaigns properly, so your first rupee on Meta works for you.', cta: 'Send my answers on WhatsApp' },
-    '2': { title: "If you can't see it, you can't fix it.", body: 'We set up tracking that shows ROAS and ROI, then report in plain language every week.', cta: 'Send my answers on WhatsApp' },
+    '0': { title: 'Sounds like a targeting and funnel problem.', body: 'Cheap leads that never buy usually mean the wrong audience or a leaky funnel. That is exactly what we fix first.', cta: 'Send on WhatsApp' },
+    '1': { title: "Meta changed. Your setup didn't.", body: 'Since Andromeda, old campaign structures fade fast. We rebuild them around fresh creative and broad audiences.', cta: 'Send on WhatsApp' },
+    never: { title: 'Start right. Skip the costly mistakes.', body: 'We set up your ad account, tracking and first campaigns properly, so your first rupee on Meta works for you.', cta: 'Send on WhatsApp' },
+    '2': { title: "If you can't see it, you can't fix it.", body: 'We set up tracking that shows ROAS and ROI, then report in plain language every week.', cta: 'Send on WhatsApp' },
   },
   // owners who have never run ads get their own questions (owner, 18 Dec 2026)
   paths: {
@@ -99,7 +102,7 @@ export const AGENCY_QUIZ: QuizConfig = {
       { q: "What has held you back so far?", options: [
         { emoji: '🧭', t: 'Not sure where to start' }, { emoji: '💸', t: 'Scared of wasting money' }, { emoji: '⏳', t: 'No time to learn it' }, { emoji: '🤝', t: "Haven't found someone I trust" } ] },
       { id: 'budget', q: 'What could you spend on ads each month?', hint: 'To start with. Starting small is fine.',
-        options: AD_BUDGETS.map((t, i) => ({ emoji: ['🌱', '💵', '💰', '📈', '🚀', '🏦'][i], t })) },
+        options: AD_BUDGETS.map((t, i) => ({ emoji: ['🌱', '💵', '💰', '📈', '🚀', '🏦'][i], t, big: i >= 2 })) },
     ],
   },
   msg: "Hi Tisvia, I just took the quiz on your website. Here are my answers:",

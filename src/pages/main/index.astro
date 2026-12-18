@@ -204,7 +204,15 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
       <div class="wrap">
         <ul class="stats" aria-label="Track record">
           {STATS.map((s) => (
-            <li><b data-count>{s.n}</b><span>{s.s}</span></li>
+            <li>
+              <svg class="stats__ic" viewBox="0 0 24 24" aria-hidden="true">
+                {s.i === 'time' && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
+                {s.i === 'brands' && <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></>}
+                {s.i === 'spend' && <><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>}
+                {s.i === 'globe' && <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>}
+              </svg>
+              <b data-count>{s.n}</b><span>{s.s}</span>
+            </li>
           ))}
         </ul>
       </div>
@@ -671,21 +679,38 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
     .float__xs { display: inline; white-space: nowrap; }
   }
 
-  /* ---- stats ---- */
+  /* ---- stats: one glass card, four equal cells ---- */
   .stats {
     margin-top: clamp(8px, 2vw, 24px);
     margin-bottom: clamp(36px, 5vw, 56px);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 22px;
+    border: 1px solid var(--glass-d-line);
+    background: var(--glass-d);
+    box-shadow: var(--glass-d-shadow);
+    overflow: hidden;
   }
-  .stats li { padding: 22px 20px 4px 0; display: flex; flex-direction: column; gap: 4px; }
-  .stats b { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
-  .stats span { font-size: 13.5px; color: rgba(255, 255, 255, .64); line-height: 1.4; }
+  .stats li {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    padding: clamp(20px, 2.6vw, 30px) clamp(10px, 1.6vw, 20px);
+    transition: background-color .4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .stats li + li { border-left: 1px solid rgba(255, 255, 255, .09); }
+  .stats li:hover { background-color: rgba(255, 255, 255, .035); }
+  .stats__ic { width: 22px; height: 22px; margin-bottom: 4px; fill: none; stroke: #8fa2ff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .stats b {
+    font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap;
+    background: linear-gradient(180deg, #fff 30%, #b9c5ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stats span { font-size: 13.5px; color: rgba(255, 255, 255, .66); line-height: 1.4; text-wrap: balance; max-width: 28ch; }
   @media (max-width: 760px) {
-    .stats { grid-template-columns: 1fr 1fr; }
-    .stats li { padding: 18px 12px 14px 0; }
-    .stats li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .1); }
+    .stats { grid-template-columns: 1fr 1fr; border-radius: 20px; }
+    .stats li { padding: 20px 12px; }
+    .stats li + li { border-left: 0; }
+    .stats li:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, .09); }
+    .stats li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .09); }
+    .stats span { font-size: 13px; }
   }
 
 

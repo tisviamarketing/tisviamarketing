@@ -15,10 +15,10 @@
 
 /** Same figures as the founder and mentor cards (owner, 17 Dec 2026). */
 export const STATS = [
-  { n: '4+', s: 'years on live Meta ad accounts' },
-  { n: '50+', s: 'brands worked on, from local to global' },
-  { n: '₹10 Cr+', s: 'in ad spend, run by our founder-led team' },
-  { n: 'Global', s: 'brands in India and abroad' },
+  { n: '4+', s: 'Years on live Meta ad accounts', i: 'time' },
+  { n: '50+', s: 'Brands, from local to global', i: 'brands' },
+  { n: '₹10 Cr+', s: 'Ad spend run by our team', i: 'spend' },
+  { n: 'Global', s: 'Brands in India and abroad', i: 'globe' },
 ] as const;
 
 /**

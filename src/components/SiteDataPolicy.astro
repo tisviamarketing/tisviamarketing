@@ -4,7 +4,7 @@
  *
  * It follows the build: with no tracking IDs set it says the site records
  * nothing; once PUBLIC_GA4_ID / this site's Meta Pixel ID are set it describes
- * exactly the tags that load, and that they wait for consent.
+ * exactly the tags that load, and how to opt out.
  */
 import { ANALYTICS, pixelFor, trackingOn, type Site } from '../data/site';
 
@@ -22,7 +22,7 @@ const TRACKING_ON = trackingOn(site);
 {TRACKING_ON ? (
   <>
     <p>
-      With your permission, this site uses
+      This site uses
       {ANALYTICS.ga4 && pixel ? ' Google Analytics 4 and the Meta Pixel' : ANALYTICS.ga4 ? ' Google Analytics 4' : ' the Meta Pixel'}
       to understand how visitors use the site and to measure our own advertising. They record the
       pages you view, the buttons you press (for example "WhatsApp" or "Send on WhatsApp"), your
@@ -30,9 +30,10 @@ const TRACKING_ON = trackingOn(site);
       in your browser to do this.
     </p>
     <p>
-      None of this loads until you press <strong>Allow</strong> on the cookie banner. If you press
-      <strong>Decline</strong>, nothing is loaded and no cookies are set. You can change your
-      choice at any time with "Cookie settings" at the foot of any page.
+      A notice at the foot of the page tells you about this on your first visit. If you do not want
+      it, press <strong>Opt out</strong> on that notice, or "Cookie settings" at the foot of any
+      page and then <strong>Opt out</strong>. From then on, nothing is loaded and no new cookies
+      are set. You can also block or clear cookies in your browser at any time.
     </p>
     <ul>
       {ANALYTICS.ga4 && (
@@ -42,7 +43,7 @@ const TRACKING_ON = trackingOn(site);
         <li>The Meta Pixel is provided by Meta Platforms. See <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's privacy policy</a>. Meta may use this data to show you our ads on Facebook and Instagram.</li>
       )}
       {pixel && (
-        <li>When you allow it, the same events (page views and button presses) are also sent to Meta from our server through Meta's Conversions API, with your IP address, browser details and Meta's own cookie IDs, so our ad results are measured accurately. Nothing is sent this way if you decline.</li>
+        <li>The same events (page views and button presses) are also sent to Meta from our server through Meta's Conversions API, with your IP address, browser details and Meta's own cookie IDs, so our ad results are measured accurately. Nothing is sent this way if you opt out.</li>
       )}
     </ul>
     <p>We use this data only in aggregate and for our own marketing. We do not sell it.</p>

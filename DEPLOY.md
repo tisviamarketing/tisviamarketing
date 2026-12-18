@@ -82,8 +82,10 @@ schema gets a `courseSchedule`.
 - `Analytics.astro` always ships a tiny click listener that pushes
   `whatsapp_click`, `email_click` and `generate_lead` to `dataLayer`.
 - **GA4 and the Meta Pixels load only when their IDs are set** as Vercel
-  environment variables, and only after the visitor presses Allow on the
-  consent banner. Each site has its own pixel in the Tisvia Official
+  environment variables. They load on page view (owner's choice, 18 Dec 2026),
+  with a small cookie notice bar (OK / Opt out) shown once; opting out stops
+  every tag. Do not switch back to an Allow/Decline gate without asking.
+  Each site has its own pixel in the Tisvia Official
   portfolio, shared to ad account BWT-1:
   - `PUBLIC_META_PIXEL_ID_AGENCY` = `1826169208491590` (Tisvia Marketing Agency Website)
   - `PUBLIC_META_PIXEL_ID_ACADEMY` = `1451044980343167` (Tisvia Marketing Academy Website)

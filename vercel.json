@@ -4,6 +4,11 @@
   "framework": "astro",
   "redirects": [
     {
+      "source": "/og.png",
+      "destination": "/og.jpg",
+      "permanent": true
+    },
+    {
       "source": "/academy",
       "has": [
         {

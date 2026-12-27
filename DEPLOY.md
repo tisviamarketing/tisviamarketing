@@ -28,7 +28,7 @@ into `/main/`.
 Files that *do* exist at the output root (`/_astro/*`, `/favicon.png`, the
 logos) are matched by the filesystem first and so are shared by both hostnames
 without any rewrite. Anything that must differ per hostname — `robots.txt`,
-`sitemap.xml`, `og.png` — therefore lives in `public/main/` and
+`sitemap.xml`, `og.jpg` — therefore lives in `public/main/` and
 `public/academy/`, never at the root.
 
 If the academy subdomain changes, update the `has.value` host in `vercel.json`;
@@ -190,6 +190,16 @@ square — iOS rounds it itself), `icon-192.png`, `icon-512.png` and
 
 `site.webmanifest` is per host, in `public/main/` and `public/academy/`,
 because the name and theme colour differ. Its icons point at the root files.
+
+## Link preview images
+`public/main/og.jpg` and `public/academy/og.jpg` (1200 x 630) are what chat
+apps show when a link is shared. Both are drawn from `tools/og.html`; the steps
+are in its first comment. Each follows its own site's hero: navy with the
+yellow accent for the agency, bright blue for the academy.
+
+Apps crop the sides, so the logo and headline stay between x 285 and x 915.
+Apps also cache by address: **bump `?v=` on `og.jpg` whenever the artwork
+changes** (`Layout.astro` and both home pages). The old `/og.png` redirects.
 
 ## Type
 Inter, not Manrope. Inter is already a tight, even face, so the tracking is

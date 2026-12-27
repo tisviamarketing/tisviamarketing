@@ -224,7 +224,7 @@ export const TESTIMONIALS = [
  */
 export const MENTEE_QUOTES: { n: number; quote: string; who: string; role: string }[] = [
   { n: 6, quote: 'I started with zero Ads Manager experience. By day ten I had launched my own live campaign.', who: 'Joshua Vijayan', role: 'Newcomer' },
-  { n: 7, quote: 'As a business owner, I finally know what my agency should be doing, and what to ask them.', who: 'Anees Fithan', role: 'Business owner' },
+  { n: 7, quote: 'As a business owner, I finally know what my agency should be doing, and what to ask them.', who: 'Muhammed', role: 'Business owner' },
   { n: 8, quote: 'The sessions on Andromeda and GEM changed how I plan creatives. Nobody else was teaching this.', who: 'Sandra', role: 'Marketer' },
   { n: 9, quote: 'Connecting Claude to my Meta ad account changed how I do audits and reports.', who: 'Shabin', role: 'Marketer' },
   { n: 10, quote: 'One creative change from my mentor took my cost per result from ₹23 to ₹7.', who: 'Afrin Sulthana', role: 'Mentee' },

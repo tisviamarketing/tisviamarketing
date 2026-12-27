@@ -100,11 +100,11 @@ export const AUDIENCE = [
 /**
  * The next batch. Leave `date` empty until it is fixed: the page then sends
  * people to WhatsApp for it, and previews show a placeholder.
- * Example: { date: '2027-01-12', label: 'Monday 12 January 2027', seats: 20 }
+ * Example: { date: '2027-01-12', label: 'Tuesday 12 January 2027', seats: 20 }
  */
 export const NEXT_BATCH: { date: string; label: string; seats?: number } = {
-  date: '',
-  label: '',
+  date: '2027-01-11',
+  label: 'Monday 11 January 2027',
 };
 
 export const ENQUIRY_FIELDS = [
@@ -149,7 +149,9 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'When does the next batch start?',
-    a: 'Message us on WhatsApp for the next start date and session times. Seats in each batch are limited.',
+    a: NEXT_BATCH.date
+      ? `${NEXT_BATCH.label}. Message us on WhatsApp for the morning and evening session times. Seats in each batch are limited.`
+      : 'Message us on WhatsApp for the next start date and session times. Seats in each batch are limited.',
   },
   {
     q: 'Do I get a certificate?',

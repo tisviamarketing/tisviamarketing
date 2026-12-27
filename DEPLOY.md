@@ -69,8 +69,10 @@ them on in a local build with `SHOW_PLACEHOLDERS=1 npm run build`.
 
 ### Next batch
 Set `NEXT_BATCH` in `src/data/academy.ts`. While `date` is empty the page
-sends people to WhatsApp for it; once set, the hero shows it and the Course
-schema gets a `courseSchedule`.
+sends people to WhatsApp for it; once set, the hero, the enquiry form and the
+"When does the next batch start?" answer show it and the Course schema gets a
+`courseSchedule`. Update the date in `public/academy/llms.txt` too. The date
+does not clear itself: change or empty it once the batch has started.
 
 ## Enquiries and tracking
 - WhatsApp messages are sent exactly as written, with no `(ref: …)` tag

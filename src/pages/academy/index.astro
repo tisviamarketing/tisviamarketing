@@ -172,7 +172,7 @@ const schema = [
 
         <p class="hero__batch">
           {NEXT_BATCH.date
-            ? <>Next batch starts <b>{NEXT_BATCH.label}</b>{NEXT_BATCH.seats && <> · {NEXT_BATCH.seats} seats</>} · Morning and evening batches</>
+            ? <>Next batch starts <span class="nw"><b>{NEXT_BATCH.label}</b> ·</span>{NEXT_BATCH.seats && <> {NEXT_BATCH.seats} seats ·</>} Morning and evening batches</>
             : <>Morning and evening batches · Message us for the next start date</>}
         </p>
         {!NEXT_BATCH.date && (
@@ -318,7 +318,7 @@ const schema = [
 
         <div class="enrol reveal spot" id="enquire">
           <h3>Ask about the next batch</h3>
-          <p>Seats are limited. Three answers, and WhatsApp opens ready to send.</p>
+          <p>{NEXT_BATCH.date && <>Starts {NEXT_BATCH.label}. </>}Seats are limited. Three answers, and WhatsApp opens ready to send.</p>
           <EnquiryForm
             id="academy-enquiry"
             opener="Hi, I'm interested in the 10-day live Meta ads mentorship program."

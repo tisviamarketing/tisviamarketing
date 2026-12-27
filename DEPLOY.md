@@ -69,8 +69,11 @@ them on in a local build with `SHOW_PLACEHOLDERS=1 npm run build`.
 
 ### Next batch
 Set `NEXT_BATCH` in `src/data/academy.ts`. While `date` is empty the page
-sends people to WhatsApp for it; once set, the hero shows it and the Course
-schema gets a `courseSchedule`.
+sends people to WhatsApp for it; once set, the hero, the enquiry form and the
+"When does the next batch start?" answer show it and the Course schema gets a
+`courseSchedule`. Set `short` as well ("11 January"): it sits beside the fee in the hero.
+Update the date in `public/academy/llms.txt` too. The date
+does not clear itself: change or empty it once the batch has started.
 
 ## Enquiries and tracking
 - WhatsApp messages are sent exactly as written, with no `(ref: …)` tag
@@ -303,3 +306,14 @@ Agency: the card is a price reality check picked from the fee answer
 the audit. Academy: one ending per persona (career switchers get their own),
 with the 50% off card while the offer runs. Never promise jobs, placements or
 income: "a skill companies pay well for" is the limit.
+
+## Academy on phones (owner, 27 Dec 2026)
+Most visitors come from Meta ads on a phone, and the owner wants enquiries,
+not reading. At 720px and below the academy page shows less:
+- Hero: headline, one line, the fee and start date side by side, one WhatsApp
+  button, podcast. The hero shows the fee alone: no struck price or offer badge.
+- Curriculum: `<details>` that are open in the HTML and folded by a small
+  script on phones. Wider screens always show everything.
+- Mentor card: `brief` on `Founder.astro` (smaller video, short `xs` stat labels).
+- Chat screenshots: one swipe row at 560px and below. Form: the optional question is hidden.
+Keep new sections to this length on phones.

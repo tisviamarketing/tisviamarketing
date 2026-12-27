@@ -17,7 +17,7 @@
  *   .progress         reading-progress bar at the very top
  *   a[href^="#"]      lands its section centred below the sticky header
  *   [data-zoom]       tap opens the screenshot large; .guard blocks save
- *   .faq details      questions glide open and shut instead of jumping
+ *   .faq, .curr details  they glide open and shut instead of jumping
  *
  * Content is always in the HTML at its final value: with JS off, or with
  * reduced motion, nothing moves and nothing is hidden.
@@ -194,7 +194,7 @@
     });
 
     /* ---- questions: open and close with a smooth height glide ---- */
-    $$('.faq details').forEach(function (det) {
+    $$('.faq details, .curr details').forEach(function (det) {
       var sum = det.querySelector('summary');
       var body = sum && sum.nextElementSibling;
       var run = null;

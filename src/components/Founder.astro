@@ -9,8 +9,8 @@ import Clip from './Clip.astro';
 import Icon from './Icon.astro';
 
 type Mark = 'years' | 'lecture' | 'mic' | 'globe' | 'academy' | 'founder';
-interface Cred { icon: Mark; text: string }
-interface Stat { n: string; s: string }
+interface Cred { icon: Mark; text: string; wide?: boolean }
+interface Stat { n: string; s: string; xs?: string }
 interface Props {
   eyebrow: string;
   heading: string;
@@ -22,8 +22,10 @@ interface Props {
   clip: { name: string; title: string; length: string };
   tag: string;
   link: { href: string; label: string };
+  /** Phones get the short version: smaller video, short stat labels, no repeated lines. */
+  brief?: boolean;
 }
-const { eyebrow, heading, name, role, lede, creds, stats = [], clip, tag, link } = Astro.props;
+const { eyebrow, heading, name, role, lede, creds, stats = [], clip, tag, link, brief = false } = Astro.props;
 
 const marks: Record<Mark, string> = {
   years: 'M12 2a10 10 0 110 20 10 10 0 010-20zm0 2a8 8 0 100 16 8 8 0 000-16zm1 3v4.6l3.2 1.9-1 1.7L11 12.7V7h2z',
@@ -34,7 +36,7 @@ const marks: Record<Mark, string> = {
   founder: 'M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 16.8 6.1 20l1.3-6.5L2.5 8.9l6.6-.8L12 2z',
 };
 ---
-<div class="fc reveal">
+<div class:list={['fc reveal', { 'fc--brief': brief }]}>
   <span class="fc__glow fc__glow--a" aria-hidden="true" data-par="0.12"></span>
   <span class="fc__glow fc__glow--b" aria-hidden="true" data-par="-0.08"></span>
 
@@ -53,7 +55,7 @@ const marks: Record<Mark, string> = {
 
     <ul class="fc__creds reveal stagger">
       {creds.map((c) => (
-        <li class="spot">
+        <li class:list={['spot', { 'fc__wide': c.wide }]}>
           <span class="fc__ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={marks[c.icon]} /></svg></span>
           {c.text}
         </li>
@@ -63,7 +65,10 @@ const marks: Record<Mark, string> = {
     {stats.length > 0 && (
       <ul class="fc__stats">
         {stats.map((s) => (
-          <li><b data-count>{s.n}</b><span>{s.s}</span></li>
+          <li>
+            <b data-count>{s.n}</b>
+            {brief && s.xs ? <><span class="fc__l">{s.s}</span><span class="fc__xs">{s.xs}</span></> : <span>{s.s}</span>}
+          </li>
         ))}
       </ul>
     )}
@@ -240,6 +245,17 @@ const marks: Record<Mark, string> = {
     .fc { border-radius: 22px; padding: 22px 16px 26px; margin-inline: calc(-1 * var(--gut) + 8px); }
     .fc__creds li { padding: 11px 12px; gap: 12px; font-size: 15px; }
     .fc__ico { width: 30px; height: 30px; }
+  }
+  .fc__xs { display: none; }
+  @media (max-width: 720px) {
+    .fc--brief { gap: 38px; }
+    .fc--brief .fc__media { width: min(72%, 250px); }
+    .fc--brief .fc__lede, .fc--brief .fc__wide, .fc--brief .fc__l { display: none; }
+    .fc--brief .fc__xs { display: block; }
+    .fc--brief .fc__name { margin-top: 14px; }
+    .fc--brief .fc__creds { margin-top: 18px; }
+    .fc--brief .fc__stats li { padding: 13px 14px; gap: 4px; }
+    .fc--brief .fc__link { margin-top: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .fc__ring { animation: none; }

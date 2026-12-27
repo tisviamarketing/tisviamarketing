@@ -91,20 +91,21 @@ export const INCLUDED = [
  * switchers. One line each, no promises of income or jobs.
  */
 export const AUDIENCE = [
-  { t: 'Business owners', d: 'Know exactly what your ads, or your agency, should be doing.' },
-  { t: 'Marketers', d: 'Get ahead on Meta’s AI and Claude before the rest catch up.' },
-  { t: 'Newcomers', d: 'Start at zero. Finish running live campaigns.' },
-  { t: 'Career switchers', d: 'Build a new career on a skill every business needs.' },
+  { t: 'Business owners', d: 'Know what your agency should be doing.' },
+  { t: 'Marketers', d: 'Get ahead on Meta’s AI and Claude.' },
+  { t: 'Newcomers', d: 'Go from zero to live campaigns.' },
+  { t: 'Career switchers', d: 'Learn a skill every business needs.' },
 ] as const;
 
 /**
  * The next batch. Leave `date` empty until it is fixed: the page then sends
  * people to WhatsApp for it, and previews show a placeholder.
- * Example: { date: '2027-01-12', label: 'Tuesday 12 January 2027', seats: 20 }
+ * Example: { date: '2027-01-12', label: 'Tuesday 12 January 2027', short: '12 January', seats: 20 }
  */
-export const NEXT_BATCH: { date: string; label: string; seats?: number } = {
+export const NEXT_BATCH: { date: string; label: string; short: string; seats?: number } = {
   date: '2027-01-11',
   label: 'Monday 11 January 2027',
+  short: '11 January',
 };
 
 export const ENQUIRY_FIELDS = [
@@ -181,10 +182,10 @@ export const ENROLMENT = {
 
 /** Founder and mentor figures, owner's own wording (17 Dec 2026). Shared by both sites. */
 export const MENTOR_STATS = [
-  { n: '4+', s: 'Years of live Meta ads, across regions and currencies' },
-  { n: '50+', s: 'Brands worked on, from local to global' },
-  { n: '₹10 Cr+', s: 'In ad spend, run by his team under his lead' },
-  { n: '100+', s: 'Mentees: business owners, marketers and beginners' },
+  { n: '4+', s: 'Years of live Meta ads, across regions and currencies', xs: 'Years of live Meta ads' },
+  { n: '50+', s: 'Brands worked on, from local to global', xs: 'Brands worked on' },
+  { n: '₹10 Cr+', s: 'In ad spend, run by his team under his lead', xs: 'Team ad spend, under his lead' },
+  { n: '100+', s: 'Mentees: business owners, marketers and beginners', xs: 'People mentored' },
 ] as const;
 
 /**
@@ -193,6 +194,14 @@ export const MENTOR_STATS = [
  * cropped file; do not re-crop from the originals without redacting it again.
  */
 export const TESTIMONIALS = [
+  {
+    src: '/t/t3',
+    w: 342,
+    h: 605,
+    // A student's chat (owner, Dec 2026), not an agency client. Academy only.
+    alt: 'WhatsApp chat with a student who used a creative the mentor suggested, reporting cost per result falling from ₹23 to ₹7 and 74 enquiries from ₹550 spent.',
+    cap: 'A student, after trying a creative the mentor suggested.',
+  },
   {
     src: '/t/t1',
     w: 620,
@@ -208,14 +217,6 @@ export const TESTIMONIALS = [
     h: 954,
     alt: 'WhatsApp class group showing a session reminder and a student replying "It was great session. Great insights."',
     cap: 'Inside a live class group.',
-  },
-  {
-    src: '/t/t3',
-    w: 342,
-    h: 605,
-    // A student's chat (owner, Dec 2026), not an agency client. Academy only.
-    alt: 'WhatsApp chat with a student who used a creative the mentor suggested, reporting cost per result falling from ₹23 to ₹7 and 74 enquiries from ₹550 spent.',
-    cap: 'A student, after trying a creative the mentor suggested.',
   },
 ] as const;
 

@@ -160,21 +160,22 @@ const schema = [
         <h1 class="split">Learn Meta ads.<br />Run ads that bring <span class="nw">sales &amp; leads.</span></h1>
 
         <p class="hero__sub">
-          A <span class="nw">10-day</span> live Meta ads mentorship program, from a mentor who runs ads every day.
+          A <span class="nw">10-day</span> live Meta ads mentorship program<span class="wide">, from a mentor who runs ads every day</span>.
         </p>
+
+        <!-- the two things people ask first: what it costs, when it starts -->
+        <dl class="hero__facts">
+          <div><dt>Program fee</dt><dd class="hero__fee">{ENROLMENT.fee}</dd></div>
+          <div><dt>Next batch</dt><dd>{NEXT_BATCH.date ? NEXT_BATCH.short : 'Ask us'}</dd></div>
+        </dl>
 
         <div class="hero__cta">
           <a class="btn btn--solid magnet" href={enquiry} data-cta="academy-hero" target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Ask for the next batch
           </a>
-          <a class="btn btn--line" href="#learn">See what you learn</a>
+          <a class="btn btn--line hero__more" href="#learn">See what you learn</a>
         </div>
 
-        <p class="hero__batch">
-          {NEXT_BATCH.date
-            ? <>Next batch starts <span class="nw"><b>{NEXT_BATCH.label}</b> ·</span>{NEXT_BATCH.seats && <> {NEXT_BATCH.seats} seats ·</>} Morning and evening batches</>
-            : <>Morning and evening batches · Message us for the next start date</>}
-        </p>
         {!NEXT_BATCH.date && (
           <div class="hero__ph"><Placeholder dark label="Next batch date, times and seats" need="Set NEXT_BATCH in src/data/academy.ts (or send me the date, morning/evening times and seat limit)." /></div>
         )}
@@ -210,15 +211,37 @@ const schema = [
           {MODULES.map((m, i) => (
             <li class:list={['stage reveal', { 'stage--hot': 'tag' in m }]} style={`--k:${i / (MODULES.length - 1)}`}>
               <span class="stage__n">{String(i + 1).padStart(2, '0')}</span>
-              <div class="stage__body spot">
-                <h3>{m.t}{'tag' in m && <small>{m.tag}</small>}</h3>
-                <ul>
-                  {m.items.map((it) => <li>{it}</li>)}
-                </ul>
-              </div>
+              <!-- open in the HTML; phones fold it to the title (script below) -->
+              <details class="stage__body spot" open>
+                <summary>
+                  <h3>{m.t}{'tag' in m && <small>{m.tag}</small>}</h3>
+                  <span class="faq__i" aria-hidden="true"><Icon name="plus" /></span>
+                </summary>
+                <div class="stage__in">
+                  <ul>
+                    {m.items.map((it) => <li>{it}</li>)}
+                  </ul>
+                </div>
+              </details>
             </li>
           ))}
         </ol>
+        <script is:inline>
+          (function () {
+            // phones: six short titles, tap one to see inside. Wider screens
+            // show everything, so there the title is not a control.
+            var phone = window.matchMedia('(max-width: 720px)');
+            var all = document.querySelectorAll('.curr details');
+            var set = function () {
+              all.forEach(function (d) {
+                d.open = !phone.matches;
+                d.querySelector('summary').tabIndex = phone.matches ? 0 : -1;
+              });
+            };
+            set();
+            if (phone.addEventListener) phone.addEventListener('change', set);
+          })();
+        </script>
         <div class="nudge reveal">
           <p><b>Meta changed how ads work.</b> Learn the new rules before your competitors do.</p>
           <a class="btn btn--solid magnet" href={enquiry} data-cta="academy-curriculum" target="_blank" rel="noopener">
@@ -244,18 +267,19 @@ const schema = [
           lede="Four years running Meta ads for brands in India and abroad."
           creds={[
             { icon: 'lecture', text: 'Guest lecturer and Meta ads mentor, HACA Marketing School' },
-            { icon: 'mic', text: 'Featured on the HACA podcast' },
+            { icon: 'mic', text: 'Featured on the HACA podcast', wide: true },
             { icon: 'founder', text: 'Founder of Tisvia Marketing, a Meta ads agency' },
           ]}
           stats={MENTOR_STATS}
           clip={{ name: 'mentor', title: VIDEOS.mentor.name, length: '0:59' }}
           tag="Your mentor"
           link={{ href: CONTACT.linkedin, label: 'Tismin on LinkedIn' }}
+          brief
         />
 
         <h3 class="sub-h reveal" id="reviews">Reviews</h3>
         <Quotes quotes={MENTEE_QUOTES} />
-        <div class="shots reveal stagger">
+        <div class="shots reveal stagger" role="region" aria-label="Mentee screenshots" tabindex="0">
           {TESTIMONIALS.map((t) => (
             <figure>
               <button type="button" class="shot guard" data-zoom data-cursor="Zoom" aria-label={`Enlarge: ${t.alt}`}>
@@ -581,8 +605,9 @@ const schema = [
     .hero__sub { margin-top: 12px; font-size: 16px; line-height: 1.5; }
     .hero__cta { margin-top: 20px; gap: 10px; }
     .hero__cta :global(.btn) { min-height: 48px; }
-    .hero__batch { margin-top: 12px; font-size: 13px; line-height: 1.45; }
-    .hero__pod { margin-top: 18px; }
+    .hero__pod { margin-top: 24px; }
+    /* one clear action on the first screen; the menu still reaches the rest */
+    .hero__more, .hero__sub .wide { display: none; }
   }
 
   /* ---- headings ---- */
@@ -608,8 +633,18 @@ const schema = [
     .hero__pod { margin-top: 0; }
     .hero__pod :global(.pod--hero) { max-width: none; }
   }
-  .hero__batch { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .72); }
-  .hero__batch b { color: #fff; }
+
+  /* fee and start date, side by side under the promise */
+  .hero__facts { display: flex; justify-content: center; align-items: stretch; margin: clamp(18px, 3vh, 28px) 0 0; }
+  .hero__facts div { padding-inline: 22px; text-align: left; }
+  .hero__facts div + div { border-left: 1px solid rgba(255, 255, 255, .24); }
+  .hero__facts dt { font-size: 13px; line-height: 1.3; color: rgba(255, 255, 255, .78); }
+  .hero__facts dd { margin: 3px 0 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hero__facts .hero__fee { color: #facc15; }
+  @media (min-width: 901px) {
+    .hero__facts { justify-content: flex-start; }
+    .hero__facts div:first-child { padding-left: 0; }
+  }
   .hero__ph { max-width: 520px; margin: 16px auto 0; text-align: left; }
 
   /* ---- who it is for ---- */
@@ -634,6 +669,13 @@ const schema = [
     line-height: 1.5;
   }
   .aud b { color: var(--ink); font-size: 16px; }
+  /* phones: one card with four short rows instead of four cards */
+  @media (max-width: 480px) {
+    .aud { gap: 0; border: 1px solid var(--glass-l-line); border-radius: 16px; background: var(--glass-l); box-shadow: var(--glass-l-shadow); }
+    .aud li { padding: 13px 18px; gap: 1px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .aud li + li { border-top: 1px solid var(--line); }
+    .aud li:hover { transform: none; box-shadow: none; }
+  }
 
   .aud li { transition: border-color .2s ease, box-shadow .2s ease, transform .25s ease; }
   .aud li:hover { border-color: #c7d0ff; box-shadow: 0 12px 30px rgba(35, 64, 217, .08); transform: translateY(-3px); }
@@ -695,6 +737,23 @@ const schema = [
   .stage__body:hover { border-color: rgba(169, 188, 255, .45); transform: translateX(6px); }
   .stage h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: #fff; font-size: clamp(19px, 2.2vw, 23px); }
   .stage h3 small { white-space: nowrap; }
+  .stage summary { display: flex; align-items: center; gap: 12px; list-style: none; }
+  .stage summary::-webkit-details-marker { display: none; }
+  .stage .faq__i { display: none; color: #fff; border-color: rgba(255, 255, 255, .3); }
+  @media (min-width: 721px) { .stage summary { pointer-events: none; } }
+  @media (max-width: 720px) {
+    .curr { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+    .stage__body { padding: 0; border-radius: 16px; }
+    .stage__body:hover { transform: none; }
+    .stage summary { padding: 14px 16px; cursor: pointer; }
+    .stage h3 { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 18px; }
+    /* plain yellow line, no pill, so the list stays quiet */
+    .stage summary h3 small { padding: 0; white-space: normal; background: none; color: #facc15; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+    .stage .faq__i { display: grid; }
+    .stage summary h3 { flex: 1; min-width: 0; }
+    .stage__in { padding: 0 16px 16px; }
+    .stage ul { margin-top: 0; }
+  }
   .stage h3 small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0a0f1f; background: #facc15; padding: 4px 9px; border-radius: 6px; }
   @media (max-width: 600px) { .stage h3 small { letter-spacing: .04em; font-size: 10.5px; } }
   .stage ul { margin-top: 12px; display: grid; gap: 8px; }
@@ -719,7 +778,26 @@ const schema = [
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(14px, 2.5vw, 26px);
   }
-  @media (max-width: 560px) { .shots { grid-template-columns: 1fr; max-width: 400px; } }
+  /* phones: one swipe row, like the written reviews above it */
+  @media (max-width: 560px) {
+    .shots {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 72%;
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--gut));
+      padding: 4px var(--gut) 8px;
+      scroll-padding-inline: var(--gut);
+      scrollbar-width: none;
+    }
+    .shots::-webkit-scrollbar { display: none; }
+    .shots figure { scroll-snap-align: start; }
+    .shots figure:hover .shot { transform: none; }
+  }
+  .shots:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 
   .shots figure { margin: 0; }
   .shot {
@@ -801,6 +879,8 @@ const schema = [
   @media (max-width: 880px) { .fee-grid .price__inc { gap: 9px; padding-bottom: 0; } .fee-grid .price__inc li { padding-block: 0; border-bottom: 0; } }
   .fee-grid .price__btn { align-self: stretch; }
   @media (max-width: 880px) { .fee-grid { grid-template-columns: 1fr; } }
+  /* phones: three taps and send. The optional question can be typed in WhatsApp. */
+  @media (max-width: 720px) { .enrol :global(.eq__f:has(textarea)) { display: none; } }
 
   .enrol {
     border-radius: 20px;
@@ -831,6 +911,7 @@ const schema = [
     color: var(--ink);
   }
   .faq summary::-webkit-details-marker { display: none; }
+  @media (max-width: 720px) { .faq { gap: 8px; } .faq summary { padding: 14px 18px; } }
   .faq p { padding: 0 20px 20px; max-width: 62ch; font-size: 16px; line-height: 1.7; }
 
   .faq__i {
@@ -847,6 +928,7 @@ const schema = [
   }
   .faq__i :global(svg) { width: 13px; height: 13px; }
   details[open] .faq__i { transform: rotate(45deg); border-color: var(--blue); color: var(--blue); }
+  .stage details[open] .faq__i { color: #facc15; border-color: rgba(250, 204, 21, .6); }
 
   /* ---- phone dock ---- */
   .dock { display: none; }

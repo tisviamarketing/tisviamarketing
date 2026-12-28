@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  Watermark for Meta Ads Manager result screenshots (public/r).
+  Serve the repo root and open
+    tools/watermark.html?src=/path/to/raw.png&h=<height to keep, in raw pixels>
+  at 900 px wide, then screenshot #out and save it as rN.jpg and rN.webp
+  (900 px) and rN-sm.webp (640 px). Never edit a figure: this page only crops
+  below the chart, adds a white strip for the badge, and draws the mark.
+-->
+<html lang="en">
+<meta charset="utf-8" />
+<title>Tisvia result watermark</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 400 800; src: url('/public/f/inter-latin.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 900px; font-family: Inter, sans-serif; background: #fff; }
+  #out { position: relative; width: 900px; overflow: hidden; background: #fff; padding-bottom: 52px; }
+  #crop { overflow: hidden; }
+  #crop img { display: block; width: 900px; }
+  #mark { position: absolute; inset: -200px; display: grid; align-content: center; gap: 74px; rotate: -24deg; color: rgba(61, 80, 170, .17); font-size: 44px; font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
+  #mark p:nth-child(even) { margin-left: -260px; }
+  #badge { position: absolute; right: 16px; bottom: 12px; padding: 9px 18px 10px; border-radius: 13px; background: #070b1a; color: #fff; font-size: 21px; font-weight: 700; }
+</style>
+<div id="out">
+  <div id="crop"><img alt="" /></div>
+  <div id="mark"></div>
+  <p id="badge">tisviamarketing.in</p>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const img = document.querySelector('img');
+  img.onload = () => { document.querySelector('#crop').style.height = Math.round(Number(q.get('h') || img.naturalHeight) * 900 / img.naturalWidth) + 'px'; document.body.dataset.ready = '1'; };
+  img.src = q.get('src');
+  document.querySelector('#mark').innerHTML = '<p>TISVIA MARKETING &nbsp; TISVIA MARKETING &nbsp; TISVIA MARKETING &nbsp; TISVIA MARKETING</p>'.repeat(9);
+</script>
+</html>

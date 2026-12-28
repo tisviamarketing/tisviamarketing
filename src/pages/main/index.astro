@@ -10,6 +10,8 @@
  */
 import Layout from '../../components/Layout.astro';
 import Icon from '../../components/Icon.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import MoreResults from '../../components/MoreResults.astro';
 import Footer from '../../components/Footer.astro';
 import Reveal from '../../components/Reveal.astro';
 import Interact from '../../components/Interact.astro';
@@ -122,6 +124,9 @@ const schema = [
   videoSchema('founder', SITES.agency),
   videoSchema('audit', SITES.agency),
 ];
+
+// result cards on the page; the rest open in their own view
+const SLIDES = 5;
 
 // floating proof in the hero: real figures from the cases below
 // each card turns over on hover to show whose result it is, and jumps to it
@@ -245,32 +250,14 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
         </div>
 
         <div class="stack">
-          {CASES.map((c, i) => (
-            <article class="case spot" id={`case-${i + 1}`} style={`--i:${i}`} data-scrub>
-              <div class="case__main">
-                <p class="case__tag">{String(i + 1).padStart(2, '0')} · {c.sector}</p>
-                <p class="case__big"><b data-count>{c.big}</b></p>
-                <h3 class="reveal">{c.unit}</h3>
-                <p class="case__line reveal">{c.line}</p>
-                <i class="case__meter" aria-hidden="true"></i>
-              </div>
-              <div class="case__side">
-                <p class="case__label">Campaigns we ran</p>
-                <ul class="runs reveal stagger">
-                  {c.runs.map((r) => (
-                    <li><span>{r.t}</span><b data-count>{r.r}</b></li>
-                  ))}
-                </ul>
-                <button type="button" class="case__shot guard reveal" data-zoom data-cursor="Zoom" aria-label={`Enlarge: ${c.img.alt}`}>
-                  <picture>
-                    <source srcset={`${c.img.src}-sm.webp 640w, ${c.img.src}.webp 900w`} sizes="(max-width: 860px) calc(100vw - 80px), 520px" type="image/webp" />
-                    <img src={`${c.img.src}.jpg`} draggable="false" width={c.img.w} height={c.img.h} alt={c.img.alt} loading="lazy" decoding="async" />
-                  </picture>
-                </button>
-              </div>
-            </article>
+          {CASES.slice(0, SLIDES).map((c, i) => (
+            <CaseCard c={c} i={i} />
           ))}
         </div>
+
+        <button type="button" class="btn btn--line btn--lg results__all" data-more-open aria-haspopup="dialog">
+          See {CASES.length - SLIDES} more results <Icon name="arrow" />
+        </button>
 
         <p class="results__note">Past results for specific businesses. Not a promise of yours.</p>
         <div class="nudge reveal">
@@ -449,6 +436,8 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
     <Icon name="whatsapp" /> Talk to us on WhatsApp
   </a>
 
+  <MoreResults cases={CASES.slice(SLIDES)} from={SLIDES} />
+
   <Reveal />
   <Quiz config={AGENCY_QUIZ} />
   <Interact />
@@ -458,15 +447,20 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
        screen (phones) first scrolls until its bottom is in view, then stops,
        so the next card never covers anything unread. */
     (function () {
-      var cards = document.querySelectorAll('.case');
-      if (!cards.length) return;
-      var head = document.querySelector('.bar');
-      function place() {
-        var vh = window.innerHeight;
-        var hb = head ? head.offsetHeight : 64;
-        var dock = window.innerWidth <= 720 ? 84 : 16;
-        var step = window.innerWidth <= 720 ? 10 : 18;
-        var low = 0, n = cards.length, last = cards[n - 1], stop = 0;
+      var stacks = document.querySelectorAll('.stack');
+      if (!stacks.length) return;
+      var bar = document.querySelector('.bar');
+      function place(stack) {
+        var cards = stack.querySelectorAll('.case'), n = cards.length;
+        // the "more results" view scrolls on its own, below its own header
+        var box = stack.closest('[data-more-scroll]');
+        if (!n || (box && !box.clientHeight)) return;
+        var phone = window.innerWidth <= 720;
+        var vh = box ? box.clientHeight : window.innerHeight;
+        var hb = box ? 0 : bar ? bar.offsetHeight : 64;
+        var dock = phone && !box ? 84 : 16;
+        var step = phone ? 10 : 18;
+        var low = 0, last = cards[n - 1], stop = 0;
         last.style.minHeight = '';
         for (var i = 0; i < n; i++) {
           var want = hb + 20 + i * step;
@@ -482,9 +476,11 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
         var need = low - stop;
         if (need > last.offsetHeight) last.style.minHeight = need + 'px';
       }
-      place();
-      window.addEventListener('resize', place);
-      window.addEventListener('load', place);
+      function all() { stacks.forEach(place); }
+      all();
+      window.addEventListener('resize', all);
+      window.addEventListener('load', all);
+      document.addEventListener('more:open', all);
     })();
   </script>
   <script is:inline>
@@ -724,65 +720,15 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
 
   .eyebrow--dark { color: #a9bcff; }
 
-  /* ---- results: cards stack as you scroll ---- */
+  /* ---- results: cards stack as you scroll (CaseCard.astro) ---- */
   /* the brands band follows the hero's stats card closely, so the top
      padding is small; the space below the band stays a full section gap */
   .results { background: var(--ink-bg); color: rgba(255, 255, 255, .78); padding-block: clamp(8px, 1.6vw, 20px) var(--sec); scroll-margin-top: 64px; }
   .results h2, .offer h2 { color: #fff; }
   .results .lede, .offer .lede { color: rgba(255, 255, 255, .72); }
   .stack { display: grid; gap: 22px; }
-  .case {
-    --spot-c: rgba(140, 160, 255, .12);
-    position: sticky;
-    /* --stick is set by the script below: where the card can stop so its
-       whole height stays in view, on any screen */
-    top: var(--stick, calc(84px + var(--i) * 18px));
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    align-content: center;
-    gap: clamp(24px, 4vw, 56px);
-    padding: clamp(24px, 4vw, 48px);
-    border-radius: 28px;
-    border: 1px solid var(--glass-d-line);
-    /* stays opaque: the cards stack over each other as you scroll */
-    background: var(--glass-d), linear-gradient(160deg, #121a36, #0b1127 60%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 -20px 60px rgba(0, 0, 0, .35);
-  }
-  @media (max-width: 860px) { .case { grid-template-columns: 1fr; } }
-  /* each card rises, sharpens and lights up as it scrolls in (--p from data-scrub) */
-  .case {
-    --q: min(1, calc(var(--p, 1) * 2.4));
-    scale: calc(.9 + .1 * var(--q));
-    transform-origin: 50% 0;
-    will-change: scale;
-  }
-  /* only the contents fade in: the card itself stays solid, so a card
-     sliding over another never lets the one underneath show through */
-  .case > * { opacity: calc(.35 + .65 * var(--q)); }
-  .case__meter { display: block; margin-top: 22px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; position: relative; }
-  .case__meter::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #3d5afe, #facc15); transform-origin: 0 50%; transform: scaleX(var(--q)); }
-  @media (prefers-reduced-motion: reduce) {
-    .case { scale: none; opacity: 1; }
-    .case__meter::after { transform: none; }
-  }
-  @media (max-height: 640px) { .case { position: relative; top: 0; } }
-  .case__tag { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a9bcff; }
-  .case__big { margin-top: 18px; }
-  .case__big b { font-size: clamp(64px, 10vw, 128px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; padding-bottom: .06em; background: linear-gradient(180deg, #fff, #a9bcff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-  .case h3 { margin-top: 10px; color: #fff; font-size: clamp(20px, 2.4vw, 26px); }
-  .case__line { margin-top: 10px; font-size: 16.5px; color: rgba(255, 255, 255, .74); }
-  .case__label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
-  .runs { margin-top: 10px; }
-  .runs li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 15px; }
-  .runs span { color: rgba(255, 255, 255, .74); }
-  .runs b { color: #facc15; font-weight: 700; }
-  /* every screenshot sits in the same 2:1 glass frame, whatever its own
-     shape, so the four cards line up; tap opens it full size */
-  .case__shot { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 1; padding: 10px; cursor: zoom-in; margin-top: 18px; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-d-line); background: var(--glass-d), #0b1127; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
-  .case__shot picture { display: contents; }
-  .case__shot { position: relative; }
-  .case__shot img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: contain; border-radius: 8px; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
-  .case__shot:hover img { transform: scale(1.03); }
+  .results__all { display: flex; width: fit-content; margin: 30px auto 0; border-color: rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .08); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+  .results__all:hover { border-color: #fff; background: rgba(255, 255, 255, .14); }
   .results__note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); }
 
   /* client names: two rows drifting in opposite directions, wordmarks only */

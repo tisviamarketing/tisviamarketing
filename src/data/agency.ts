@@ -141,6 +141,8 @@ export const ENQUIRY_FIELDS = [
  * Clients stay anonymous (owner's decision, 16 Dec 2026): describe each by
  * sector only on the case cards and never in the screenshots. Named
  * testimonials (owner's choice, 16 Dec 2026) are the only place names appear.
+ * The first five show on the page; the rest open in the "more results" view
+ * (owner, 28 Dec 2026), so the page never gets longer.
  */
 export const CASES = [
   {
@@ -189,6 +191,72 @@ export const CASES = [
       { t: 'Interest based, Kochi', r: '87,981 local people reached' },
     ],
     img: { src: '/r/r4', w: 900, h: 274, alt: 'Meta Ads Manager results: 500 messaging conversations started at ₹11.88 each, ₹5,939.25 spent, 87,981 people reached.' },
+  },
+  {
+    sector: 'Event company',
+    big: '4,053',
+    unit: 'chat enquiries',
+    line: 'From one campaign, at ₹77.17 a chat.',
+    runs: [
+      { t: 'Click to message', r: '4,053 chats on ₹312,757' },
+      { t: 'Always on, 14 months', r: '429,106 people reached' },
+    ],
+    img: { src: '/r/r5', w: 900, h: 399, alt: 'Meta Ads Manager performance overview: 4,053 messaging conversations started at ₹77.17 each, ₹312,757.09 spent between 15 January 2024 and 14 April 2025.' },
+  },
+  {
+    sector: 'Event company',
+    big: '3,295',
+    unit: 'WhatsApp enquiries',
+    line: 'A steady flow of enquiries, at ₹89.13 a chat.',
+    runs: [
+      { t: 'Click to WhatsApp', r: '3,295 chats on ₹293,686' },
+      { t: 'Carousels and reels', r: '352,649 people reached' },
+    ],
+    img: { src: '/r/r6', w: 900, h: 399, alt: 'Meta Ads Manager performance overview: 3,295 messaging conversations started at ₹89.13 each, ₹293,685.84 spent between 16 May 2025 and 27 December 2026.' },
+  },
+  {
+    sector: 'Ticketed music event, Kerala',
+    big: '1.27M',
+    unit: 'people reached',
+    line: 'In three weeks, at ₹15.52 per 1,000 people.',
+    runs: [
+      { t: 'Awareness, high frequency', r: '1.27M people on ₹19,753' },
+      { t: 'Average views per person', r: '3.1 times' },
+    ],
+    img: { src: '/r/r8', w: 900, h: 399, alt: 'Meta Ads Manager performance overview: 1,272,804 people reached at ₹15.52 per 1,000, ₹19,753.00 spent between 6 and 27 December 2026.' },
+  },
+  {
+    sector: 'Ticketed music event, Kerala',
+    big: '1,943',
+    unit: 'booking page visits',
+    line: 'In two days, at ₹2.77 a visit.',
+    runs: [
+      { t: 'Local, ages 18 to 45', r: '1,943 visits at ₹2.77' },
+      { t: 'Retargeting', r: '1,458 visits at ₹2.62' },
+    ],
+    img: { src: '/r/r9', w: 900, h: 399, alt: 'Meta Ads Manager performance overview: 1,943 landing page views at ₹2.77 each, ₹5,376.52 spent on 22 and 23 December 2026.' },
+  },
+  {
+    sector: 'Event company',
+    big: '1.3M',
+    unit: 'people reached',
+    line: 'In seven weeks, at ₹2.90 per 1,000 people.',
+    runs: [
+      { t: 'Awareness, max reach', r: '1.3M people on ₹3,767' },
+      { t: 'Second awareness campaign', r: '764,916 people on ₹2,591' },
+    ],
+    img: { src: '/r/r7', w: 900, h: 379, alt: 'Meta Ads Manager performance overview: 1,300,323 people reached at ₹2.90 per 1,000, ₹3,767.32 spent between 17 January and 4 March 2024.' },
+  },
+  {
+    sector: 'Business automation company, UAE',
+    big: '80',
+    unit: 'WhatsApp enquiries',
+    line: 'From UAE businesses, at AED 26.97 a chat.',
+    runs: [
+      { t: 'Click to WhatsApp', r: '80 chats on AED 2,158' },
+      { t: 'Clinics, FMCG, real estate', r: '19,541 people reached' },
+    ],
+    img: { src: '/r/r10', w: 900, h: 399, alt: 'Meta Ads Manager performance overview: 80 messaging conversations started at AED 26.97 each, AED 2,157.99 spent between 5 September and 27 December 2026.' },
   },
 ] as const;
 

@@ -317,3 +317,7 @@ not reading. At 720px and below the academy page shows less:
 - Mentor card: `brief` on `Founder.astro` (smaller video, short `xs` stat labels).
 - Chat screenshots: one swipe row at 560px and below. Form: the optional question is hidden.
 Keep new sections to this length on phones.
+
+## More results view (owner, 28 Dec 2026)
+- Agency page only. The first five `CASES` (agency.ts) stack on the page; the rest open in `MoreResults.astro`, a full-screen view with the same sliding cards, so the page never gets longer. `SLIDES` in `src/pages/main/index.astro` sets the split. The academy never shows these.
+- New result screenshots: use `tools/watermark.html` (steps in its first comment). Take them only from ad accounts the owner has approved, cropped to the numbers and the chart, with no account or campaign names in the picture.

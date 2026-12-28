@@ -254,9 +254,10 @@
       }
       if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? top / max : 0) + ')';
     };
-    window.addEventListener('scroll', function () {
+    // capture: also hears the results view, which scrolls inside itself
+    document.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(frame); }
-    }, { passive: true });
+    }, { passive: true, capture: true });
     window.addEventListener('resize', frame);
     requestAnimationFrame(frame);
 

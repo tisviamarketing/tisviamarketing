@@ -1,0 +1,84 @@
+---
+/**
+ * The rest of the results, in a full-screen view of their own (owner, 28 Dec
+ * 2026: five cards on the page, the others one tap away, same sliding cards).
+ * A native <dialog>: Escape, the close button and the phone's back button
+ * all return to the same spot on the page.
+ */
+import type { CASES } from '../data/agency';
+import CaseCard from './CaseCard.astro';
+interface Props { cases: (typeof CASES)[number][]; from: number }
+const { cases, from } = Astro.props;
+---
+<dialog class="more" id="more-results" aria-labelledby="more-h">
+  <div class="more__bar">
+    <h2 id="more-h">More results</h2>
+    <button type="button" class="more__x" data-more-close aria-label="Close more results">×</button>
+  </div>
+  <div class="more__scroll" data-more-scroll tabindex="-1">
+    <div class="wrap">
+      <div class="stack">
+        {cases.map((c, i) => <CaseCard c={c} i={i} no={from + i + 1} />)}
+      </div>
+      <p class="more__note">Past results for specific businesses. Not a promise of yours.</p>
+      <button type="button" class="btn btn--line more__back" data-more-close>Back to the page</button>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var d = document.getElementById('more-results');
+    var open = document.querySelector('[data-more-open]');
+    if (!d || !open) return;
+    if (!d.showModal) { open.hidden = true; return; }
+    var root = document.documentElement;
+    var box = d.querySelector('[data-more-scroll]');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var shutting = false;
+
+    var hide = function () {
+      if (!d.open || shutting) return;
+      var done = function () { d.close(); d.classList.remove('is-out'); shutting = false; root.classList.remove('more-open'); };
+      if (calm || !d.animate) { done(); return; }
+      shutting = true;
+      d.classList.add('is-out');
+      var a = d.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(40px)', opacity: 0 }], { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+      a.onfinish = function () { done(); a.cancel(); };
+    };
+    // closing goes through history, so Back and the close button agree
+    var close = function () {
+      if (history.state && history.state.more) history.back(); else hide();
+    };
+
+    open.addEventListener('click', function () {
+      if (d.open) return;
+      root.classList.add('more-open');
+      d.showModal();
+      box.scrollTop = 0;
+      box.focus({ preventScroll: true });
+      document.dispatchEvent(new Event('more:open'));
+      if (history.pushState) history.pushState({ more: 1 }, '');
+      if (window.tvTrack) window.tvTrack('more_results_open', {});
+      if (!calm && d.animate) d.animate([{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    });
+    d.addEventListener('click', function (e) { if (e.target.closest('[data-more-close]')) close(); });
+    d.addEventListener('cancel', function (e) { if (e.target !== d) return; e.preventDefault(); close(); });
+    window.addEventListener('popstate', hide);
+  })();
+</script>
+
+<style>
+  .more { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #070b1a; color: rgba(255, 255, 255, .78); }
+  .more[open] { display: flex; flex-direction: column; }
+  .more::backdrop { background: rgba(7, 11, 26, .86); }
+  .more__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding-inline: max(20px, calc((100vw - 1120px) / 2)); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .more__bar h2 { color: #fff; font-size: 20px; letter-spacing: -0.01em; }
+  .more__x { width: 44px; height: 44px; border: 1px solid var(--glass-d-line); border-radius: 50%; background: var(--glass-d); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .more__scroll { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-block: 20px 40px; }
+  .more__scroll:focus { outline: none; }
+  .stack { display: grid; gap: 22px; }
+  .more__note { margin-top: 26px; font-size: 13px; color: rgba(255, 255, 255, .6); text-align: center; }
+  .more__back { display: flex; width: fit-content; margin: 18px auto 0; border-color: rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none; }
+  :global(html.more-open) { overflow: hidden; scrollbar-gutter: stable; }
+</style>

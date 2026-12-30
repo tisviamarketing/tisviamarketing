@@ -287,13 +287,19 @@ export const AUDIT = {
 /**
  * A client's own review, sent on WhatsApp right after their audit and growth
  * consultation (owner, 30 Dec 2026). Word for word: do not edit the quote.
- * Never add the client's phone number or photo.
+ * The website and ad spend come from the owner (30 Dec 2026); the spend is
+ * the client's own budget, not a result of the audit. The chat image is
+ * cropped so the client's phone number and photo are not in it: never
+ * re-crop it from the original with the top bar showing.
  */
 export const AUDIT_REVIEW = {
   quote: 'Thank you for the wonderful session. The audit and consultation were very informative and helpful. I learned a lot about how to analyse my ads, identify mistakes, and improve targeting to get better results. Definitely, I would recommend this session to other business owners. It was worth the time.',
   who: 'Raoof',
-  role: 'Audit and growth consultation client',
-  source: 'Sent on WhatsApp after the session',
+  brand: 'FOSA, online jewellery store',
+  site: { href: 'https://fosaofficial.com', label: 'fosaofficial.com' },
+  spend: 'Ad spend up to ₹2 lakh a month',
+  img: { src: '/t/t4', w: 1000, h: 597, alt: 'WhatsApp chat after a 3-hour session: asked how the audit and consultation was, the client replies with the review quoted here.' },
+  cap: 'The real chat, after the session.',
 } as const;
 
 /**

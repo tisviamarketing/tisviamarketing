@@ -325,12 +325,25 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
         <div class="offer__audit">
           <Audit dark cta="agency-audit" />
           <figure class="areview reveal">
+            <div class="areview__text">
             <span class="areview__mark" aria-hidden="true">“</span>
             <blockquote>{AUDIT_REVIEW.quote.replace(/[^.]+\.$/, (last) => ' ' + last.trim().replace(/ /g, '\u00a0'))}</blockquote>
             <figcaption>
-              <span><b>{AUDIT_REVIEW.who}</b>{AUDIT_REVIEW.role}</span>
-              <span class="areview__src"><Icon name="whatsapp" />{AUDIT_REVIEW.source}</span>
+              <b>{AUDIT_REVIEW.who}</b>
+              <span>{AUDIT_REVIEW.brand}</span>
+              <a href={AUDIT_REVIEW.site.href} target="_blank" rel="noopener">{AUDIT_REVIEW.site.label}</a>
+              <span class="areview__spend">{AUDIT_REVIEW.spend}</span>
             </figcaption>
+            </div>
+            <div class="areview__chat">
+              <button type="button" class="areview__shot guard" data-zoom data-cursor="Zoom" aria-label={`Enlarge: ${AUDIT_REVIEW.img.alt}`}>
+                <picture>
+                  <source srcset={`${AUDIT_REVIEW.img.src}.webp`} type="image/webp" />
+                  <img src={`${AUDIT_REVIEW.img.src}.jpg`} draggable="false" width={AUDIT_REVIEW.img.w} height={AUDIT_REVIEW.img.h} alt={AUDIT_REVIEW.img.alt} loading="lazy" decoding="async" />
+                </picture>
+              </button>
+              <p class="areview__cap"><Icon name="whatsapp" />{AUDIT_REVIEW.cap}</p>
+            </div>
           </figure>
           <Clip name="audit" title={VIDEOS.audit.name} length="0:45" class="offer__clip reveal" />
           <p class="offer__cap">A real audit, and what happened after it.</p>
@@ -841,13 +854,18 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
      the audit card on small ones */
   .areview { grid-row: 3; grid-column: 1 / -1; margin: 18px 0 0; padding: clamp(24px, 3.5vw, 36px) clamp(24px, 3.5vw, 40px); border-radius: 24px; border: 1px solid var(--glass-d-line); background: var(--glass-d); box-shadow: var(--glass-d-shadow); }
   .areview__mark { display: block; height: 26px; font-size: 54px; line-height: .6; font-weight: 800; color: #facc15; }
-  .areview blockquote { margin: 10px 0 0; color: #fff; font-size: clamp(17px, 1.9vw, 20px); line-height: 1.55; font-weight: 500; }
-  .areview figcaption { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .7); }
-  .areview b { display: block; color: #fff; font-size: 15px; }
-  .areview__src { display: inline-flex; align-items: center; gap: 8px; }
-  .areview__src :global(svg) { width: 16px; height: 16px; flex: none; }
+  .areview blockquote { margin: 10px 0 0; color: #fff; font-size: clamp(17px, 1.4vw, 18px); line-height: 1.55; font-weight: 500; }
+  .areview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px clamp(24px, 3.5vw, 40px); align-items: center; }
+  .areview figcaption { margin-top: 18px; display: grid; justify-items: start; gap: 3px; font-size: 14.5px; line-height: 1.45; color: rgba(255, 255, 255, .74); }
+  .areview b { color: #fff; font-size: 16px; }
+  .areview a { color: #a9bcff; text-decoration: underline; text-underline-offset: 3px; }
+  .areview__spend { margin-top: 6px; color: #facc15; font-weight: 600; }
+  .areview__shot { display: block; width: 100%; padding: 0; border: 1px solid var(--glass-d-line); border-radius: 16px; overflow: hidden; background: #161717; cursor: zoom-in; }
+  .areview__shot img { display: block; width: 100%; height: auto; }
+  .areview__cap { margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  .areview__cap :global(svg) { width: 16px; height: 16px; flex: none; }
   @media (max-width: 860px) {
-    .areview { grid-row: 2; margin-top: 16px; }
+    .areview { grid-row: 2; grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
     /* balance gives up on long text, so phones use pretty (the last sentence
        is also kept on one line in the markup): no lone last words */
     .areview blockquote { text-wrap: pretty; }

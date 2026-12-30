@@ -285,6 +285,24 @@ export const AUDIT = {
 } as const;
 
 /**
+ * A client's own review, sent on WhatsApp right after their audit and growth
+ * consultation (owner, 30 Dec 2026). Word for word: do not edit the quote.
+ * The website and ad spend come from the owner (30 Dec 2026); the spend is
+ * the client's own budget, not a result of the audit. The chat image is
+ * cropped so the client's phone number and photo are not in it: never
+ * re-crop it from the original with the top bar showing.
+ */
+export const AUDIT_REVIEW = {
+  quote: 'Thank you for the wonderful session. The audit and consultation were very informative and helpful. I learned a lot about how to analyse my ads, identify mistakes, and improve targeting to get better results. Definitely, I would recommend this session to other business owners. It was worth the time.',
+  who: 'Raoof',
+  brand: 'FOSA, Online Jewellery Store',
+  site: { href: 'https://fosaofficial.com', label: 'fosaofficial.com' },
+  spend: 'Ad spend up to ₹2 lakh a month',
+  img: { src: '/t/t4', w: 1000, h: 597, alt: 'WhatsApp chat after a 3-hour session: asked how the audit and consultation was, the client replies with the review quoted here.' },
+  cap: 'The real chat, after the session.',
+} as const;
+
+/**
  * Client testimonials. The owner confirmed (16 Dec 2026) that every client
  * consented to these words. A quote is published only once `who` holds the
  * name the owner gives for it; until then it shows on previews only, marked

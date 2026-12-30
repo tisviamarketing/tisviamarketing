@@ -295,7 +295,7 @@ export const AUDIT = {
 export const AUDIT_REVIEW = {
   quote: 'Thank you for the wonderful session. The audit and consultation were very informative and helpful. I learned a lot about how to analyse my ads, identify mistakes, and improve targeting to get better results. Definitely, I would recommend this session to other business owners. It was worth the time.',
   who: 'Raoof',
-  brand: 'FOSA, online jewellery store',
+  brand: 'FOSA, Online Jewellery Store',
   site: { href: 'https://fosaofficial.com', label: 'fosaofficial.com' },
   spend: 'Ad spend up to ₹2 lakh a month',
   img: { src: '/t/t4', w: 1000, h: 597, alt: 'WhatsApp chat after a 3-hour session: asked how the audit and consultation was, the client replies with the review quoted here.' },

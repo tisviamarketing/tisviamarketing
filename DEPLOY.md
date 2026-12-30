@@ -50,7 +50,9 @@ Academy naming: always "10-day live Meta ads mentorship program", never
 single payment by bank transfer, UPI or card, with no EMI.
 
 Testimonials: `CLIENT_QUOTES` in `agency.ts` holds only words a client has
-approved; the section is hidden while it is empty.
+approved; the section is hidden while it is empty. `AUDIT_REVIEW` is an audit
+client's own WhatsApp message, word for word, shown in the agency's audit
+section. Never commit the chat screenshot: it shows a phone number and photo.
 
 The academy curriculum is `MODULES` in `academy.ts`, in stages (including
 Meta's Andromeda, GEM and Lattice, and Claude with Meta). Match it to the

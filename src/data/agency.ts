@@ -285,6 +285,18 @@ export const AUDIT = {
 } as const;
 
 /**
+ * A client's own review, sent on WhatsApp right after their audit and growth
+ * consultation (owner, 30 Dec 2026). Word for word: do not edit the quote.
+ * Never add the client's phone number or photo.
+ */
+export const AUDIT_REVIEW = {
+  quote: 'Thank you for the wonderful session. The audit and consultation were very informative and helpful. I learned a lot about how to analyse my ads, identify mistakes, and improve targeting to get better results. Definitely, I would recommend this session to other business owners. It was worth the time.',
+  who: 'Raoof',
+  role: 'Audit and growth consultation client',
+  source: 'Sent on WhatsApp after the session',
+} as const;
+
+/**
  * Client testimonials. The owner confirmed (16 Dec 2026) that every client
  * consented to these words. A quote is published only once `who` holds the
  * name the owner gives for it; until then it shows on previews only, marked

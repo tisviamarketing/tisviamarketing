@@ -27,7 +27,7 @@ import { AGENCY_QUIZ } from '../../data/quiz';
 import EnquiryForm, { type Field } from '../../components/EnquiryForm.astro';
 import { CONTACT, SITES, SHOW_PLACEHOLDERS, VIDEOS, videoSchema, wa } from '../../data/site';
 import {
-  AUDIT, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, CLIENTS,
+  AUDIT, AUDIT_REVIEW, CASES, CLIENT_QUOTES, ENQUIRY_FIELDS, FAQS, FINE, JOURNEY, OFFER, ROLES, STATS, CLIENTS,
 } from '../../data/agency';
 
 const title = 'Tisvia Marketing | Meta Ads Agency in Kerala';
@@ -324,6 +324,14 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
       <div class="wrap">
         <div class="offer__audit">
           <Audit dark cta="agency-audit" />
+          <figure class="areview reveal">
+            <span class="areview__mark" aria-hidden="true">“</span>
+            <blockquote>{AUDIT_REVIEW.quote.replace(/[^.]+\.$/, (last) => ' ' + last.trim().replace(/ /g, '\u00a0'))}</blockquote>
+            <figcaption>
+              <span><b>{AUDIT_REVIEW.who}</b>{AUDIT_REVIEW.role}</span>
+              <span class="areview__src"><Icon name="whatsapp" />{AUDIT_REVIEW.source}</span>
+            </figcaption>
+          </figure>
           <Clip name="audit" title={VIDEOS.audit.name} length="0:45" class="offer__clip reveal" />
           <p class="offer__cap">A real audit, and what happened after it.</p>
         </div>
@@ -829,11 +837,24 @@ const floats: { n: string; s: string; sm?: string; xs: string; c: string; d: num
   .offer__audit > :global(.audit) { margin-top: 0; grid-row: 1; grid-column: 1; align-content: center; }
   .offer__audit > :global(.offer__clip) { grid-row: 1; grid-column: 2; align-self: center; }
   .offer__cap { grid-row: 2; grid-column: 2; text-align: center; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  /* the audit client's review: under both on wide screens, straight after
+     the audit card on small ones */
+  .areview { grid-row: 3; grid-column: 1 / -1; margin: 18px 0 0; padding: clamp(24px, 3.5vw, 36px) clamp(24px, 3.5vw, 40px); border-radius: 24px; border: 1px solid var(--glass-d-line); background: var(--glass-d); box-shadow: var(--glass-d-shadow); }
+  .areview__mark { display: block; height: 26px; font-size: 54px; line-height: .6; font-weight: 800; color: #facc15; }
+  .areview blockquote { margin: 10px 0 0; color: #fff; font-size: clamp(17px, 1.9vw, 20px); line-height: 1.55; font-weight: 500; }
+  .areview figcaption { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .7); }
+  .areview b { display: block; color: #fff; font-size: 15px; }
+  .areview__src { display: inline-flex; align-items: center; gap: 8px; }
+  .areview__src :global(svg) { width: 16px; height: 16px; flex: none; }
   @media (max-width: 860px) {
+    .areview { grid-row: 2; margin-top: 16px; }
+    /* balance gives up on long text, so phones use pretty (the last sentence
+       is also kept on one line in the markup): no lone last words */
+    .areview blockquote { text-wrap: pretty; }
     .offer__audit { grid-template-columns: 1fr; row-gap: 0; }
     .offer__audit > :global(.offer__clip), .offer__cap { grid-column: 1; width: min(100%, 300px); margin-inline: auto; }
-    .offer__audit > :global(.offer__clip) { grid-row: 2; margin-top: 28px; }
-    .offer__cap { grid-row: 3; margin-top: 10px; }
+    .offer__audit > :global(.offer__clip) { grid-row: 3; margin-top: 28px; }
+    .offer__cap { grid-row: 4; margin-top: 10px; }
   }
   .offer__cta { margin-top: 32px; display: flex; justify-content: center; }
   .offer__cta :global(.btn--solid), .hero__cta :global(.btn--solid) { background: #fff; color: var(--ink); }
